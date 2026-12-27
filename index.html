@@ -21,7 +21,25 @@
 <section id="medias"><div class="section-head"><div><h2>📸 Ajoute ta photo de game</h2><p class="sub">Tout le monde peut proposer une photo. Elle apparaîtra dans la galerie après approbation par l’équipe.</p></div><span class="eyebrow">COMMUNAUTÉ</span></div><div class="card form-card"><ol class="steps"><li>Écris ton pseudo Fortnite et le titre de ta photo.</li><li>Choisis ta capture de game.</li><li>Envoie-la : elle part en modération, sans compte GitHub.</li><li>Après approbation, elle apparaît automatiquement dans la galerie.</li></ol><form id="photoForm"><div class="field"><label for="pseudo">Ton pseudo Fortnite</label><input id="pseudo" name="pseudo" maxlength="40" minlength="2" required autocomplete="nickname" placeholder="Ex. Joueur123"></div><div class="field"><label for="category">Catégorie</label><select id="category" name="category" required><option value="moments">⚡ Moments épiques</option><option value="creations">🌌 Univers des joueurs</option><option value="vedette">👑 Joueur vedette</option></select></div><div class="field"><label for="mediaTitle">Titre de la photo</label><input id="mediaTitle" name="mediaTitle" maxlength="80" minlength="3" required placeholder="Ex. Victoire royale au dernier cercle"></div><div class="field"><label for="caption">Description (optionnel)</label><textarea id="caption" name="caption" maxlength="500" placeholder="Raconte ce qui se passe dans ta photo…"></textarea></div><div class="field"><label for="file">Ta photo de game</label><input id="file" name="file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required><p class="note">Formats acceptés : JPG, PNG, WebP ou GIF. Maximum 10 Mo. La photo sera optimisée automatiquement avant l’envoi.</p></div><div class="preview" id="preview" aria-live="polite"></div><div class="hide" aria-hidden="true"><label for="website">Ne pas remplir</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div><label class="check"><input id="consent" type="checkbox" required><span>Je confirme que je peux partager cette photo, qu’elle ne contient pas d’information personnelle sensible et je comprends qu’elle sera vérifiée avant publication.</span></label><button class="btn" id="photoSubmit" type="submit">📸 Envoyer ma photo en modération</button><p class="status" id="mediaStatus" role="status"></p></form></div></section>
 <section id="communaute"><div class="banner">⚡ ENSEMBLE, DÉPASSONS NOS LIMITES ! 👑<br><a class="btn" href="communaute.html" style="margin-top:16px;font-size:16px">👥 Écrire mon moment de jeu ›</a></div></section>
 <section id="signalement"><div class="section-head"><div><h2>🚨 Signalement</h2><p class="sub">Aide-nous à garder une communauté respectueuse.</p></div></div><div class="card form-card"><form id="report"><div class="field"><label for="kind">Motif du signalement</label><select id="kind"><option>Comportement inapproprié</option><option>Contenu offensant</option><option>Triche ou fraude</option><option>Harcèlement</option><option>Autre</option></select></div><div class="field"><label for="reporter">Ton pseudo (optionnel)</label><input id="reporter" maxlength="60" autocomplete="nickname"></div><div class="field"><label for="concerned">Pseudo ou contenu concerné</label><input id="concerned" maxlength="120" required></div><div class="field"><label for="reportLink">Lien vers le contenu (optionnel)</label><input id="reportLink" type="url" maxlength="500" placeholder="https://…"></div><div class="field"><label for="details">Description</label><textarea id="details" maxlength="3000" required placeholder="Décris le problème, la date et les détails utiles…"></textarea></div><button class="btn" type="submit">🚨 Envoyer le signalement par courriel</button><p class="status" id="reportStatus" role="status"></p></form><p class="note">Pour garder le signalement privé, ton application de courriel s’ouvrira avec le message prérempli. Vérifie-le, puis appuie sur Envoyer. N’inclus jamais ton mot de passe.</p></div></section>
-<section id="equipe"><div class="section-head"><div><h2>🛡️ Espaces de <span class="accent">l’équipe</span></h2><p class="sub">Connecte-toi avec ton compte d’équipe pour accéder aux outils selon ton rôle.</p></div><span class="eyebrow">ÉQUIPE</span></div><div class="grid two"><article class="card team"><div class="icon gold">👑</div><h3>Administration</h3><p>Gère les fichiers du site, la galerie approuvée et les accès de l’équipe dans le dépôt GitHub.</p><a class="btn admin" href="admin.html">🔐 Connexion administrateur</a></article><article class="card team mod"><div class="icon">🛡️</div><h3>Modérateurs</h3><p>Vérifie les photos et vidéos proposées par la communauté avant leur publication dans la galerie.</p><a class="btn moderator" href="admin.html">🛡️ Connexion modérateur</a></article></div><p class="access-note">L’identification est gérée par Supabase Auth. Le rôle admin ou modérateur est vérifié dans la base de données avant d’afficher l’espace équipe.</p></section>
+<section id="equipe"><div class="section-head"><div><h2>🛡️ Notre <span class="accent">équipe</span></h2><p class="sub">Les personnes qui font vivre Fortnite Gamer et gardent la communauté accueillante.</p></div><span class="eyebrow">ÉQUIPE</span></div>
+<div class="grid two">
+<article class="card team"><div class="icon gold">👑</div><span class="tag">Fondateur • Administrateur</span><h3>Sylvain</h3><p><strong>Pseudo Fortnite :</strong> Sylverstart</p><p>Crée le site, organise la communauté et s’occupe de l’administration générale de Fortnite Gamer.</p><a class="btn admin" href="admin.html">🔐 Connexion administrateur</a></article>
+<article class="card team mod"><div class="icon">🛡️</div><span class="tag">Recrutement ouvert</span><h3>Modérateurs</h3><p>Les modérateurs vérifient les photos et les messages avant publication, aident les membres et gardent la communauté respectueuse.</p><p><strong>Une place pourrait être pour toi!</strong></p><a class="btn moderator" href="#rejoindre-equipe">🛡️ Postuler comme modérateur</a></article>
+</div>
+<div class="card form-card" id="rejoindre-equipe" style="margin-top:18px"><h3>🤝 Rejoindre l’équipe</h3><p>Tu veux aider Fortnite Gamer? Envoie ta candidature. Elle restera privée et sera lue seulement par l’équipe.</p>
+<form id="teamApplicationForm">
+<div class="field"><label for="teamPseudo">Ton pseudo Fortnite</label><input id="teamPseudo" maxlength="40" minlength="2" required autocomplete="nickname" placeholder="Ex. Joueur123"></div>
+<div class="field"><label for="teamEmail">Ton courriel de contact</label><input id="teamEmail" type="email" maxlength="120" required autocomplete="email" placeholder="ton@courriel.com"></div>
+<div class="field"><label for="teamRole">Rôle souhaité</label><select id="teamRole" required><option value="moderateur">🛡️ Modérateur</option><option value="aide-communaute">🤝 Aide à la communauté</option><option value="createur-contenu">🎮 Créateur de contenu</option></select></div>
+<div class="field"><label for="teamAvailability">Tes disponibilités</label><input id="teamAvailability" maxlength="120" minlength="3" required placeholder="Ex. Les soirs et la fin de semaine"></div>
+<div class="field"><label for="teamExperience">Ton expérience (optionnel)</label><textarea id="teamExperience" maxlength="600" placeholder="As-tu déjà aidé une communauté, un serveur ou une page de jeux?"></textarea></div>
+<div class="field"><label for="teamMotivation">Pourquoi veux-tu rejoindre l’équipe?</label><textarea id="teamMotivation" maxlength="1000" minlength="20" required placeholder="Parle-nous de ta motivation et de ce que tu aimerais apporter à Fortnite Gamer…"></textarea></div>
+<div class="hide" aria-hidden="true"><label for="teamWebsite">Ne pas remplir</label><input id="teamWebsite" tabindex="-1" autocomplete="off"></div>
+<label class="check"><input id="teamConsent" type="checkbox" required><span>Je comprends que ma candidature est privée, que l’équipe peut me contacter par courriel et qu’aucun mot de passe ne doit être envoyé dans ce formulaire.</span></label>
+<button class="btn" id="teamSubmit" type="submit">🤝 Envoyer ma candidature</button>
+<p class="status" id="teamStatus" role="status"></p>
+</form></div>
+<p class="access-note">Déjà membre de l’équipe? <a href="admin.html" style="text-decoration:underline">Connecte-toi à l’espace équipe</a>. L’identification est gérée par Supabase Auth et ton rôle est vérifié dans la base de données.</p></section>
 </main>
 <footer><strong>⚡ FORTNITE GAMER</strong> — Communauté indépendante de fans.<br><span class="note">Fortnite est une marque d’Epic Games. Ce site n’est ni officiel ni approuvé par Epic Games.</span></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -84,6 +102,30 @@ document.getElementById('photoForm').addEventListener('submit',async event=>{
     mediaStatus.textContent='L’envoi n’a pas fonctionné. Vérifie ta connexion et réessaie. Si ça continue, avise l’équipe.';
   }finally{button.disabled=false}
 });
+
+const teamForm=document.getElementById('teamApplicationForm');
+if(teamForm){teamForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  const status=document.getElementById('teamStatus'),submit=document.getElementById('teamSubmit');
+  if(document.getElementById('teamWebsite').value){status.textContent='✅ Candidature envoyée. Merci!';teamForm.reset();return}
+  if(!supabaseClient){status.textContent='Le formulaire est temporairement indisponible. Réessaie plus tard.';return}
+  submit.disabled=true;status.textContent='Envoi de ta candidature…';
+  const payload={
+    pseudo:document.getElementById('teamPseudo').value.trim(),
+    email:document.getElementById('teamEmail').value.trim(),
+    desired_role:document.getElementById('teamRole').value,
+    availability:document.getElementById('teamAvailability').value.trim(),
+    experience:document.getElementById('teamExperience').value.trim()||null,
+    motivation:document.getElementById('teamMotivation').value.trim(),
+    status:'pending'
+  };
+  const {error}=await supabaseClient.from('team_applications').insert(payload);
+  submit.disabled=false;
+  if(error){status.textContent='La candidature n’a pas pu être envoyée. Vérifie tes informations et réessaie.';return}
+  teamForm.reset();
+  status.textContent='✅ Candidature envoyée! L’équipe pourra te contacter par courriel.';
+});}
+
 document.getElementById('report').addEventListener('submit',event=>{event.preventDefault();const kind=document.getElementById('kind').value,reporter=document.getElementById('reporter').value.trim(),concerned=document.getElementById('concerned').value.trim(),link=document.getElementById('reportLink').value.trim(),details=document.getElementById('details').value.trim();const subject='Signalement Fortnite Gamer — '+kind;const body=['Motif : '+kind,'Pseudo de la personne qui signale : '+(reporter||'Non précisé'),'Pseudo ou contenu concerné : '+concerned,'Lien : '+(link||'Non précisé'),'','Description :',details].join('\n');document.getElementById('reportStatus').textContent='Ton application de courriel va s’ouvrir. Vérifie le message, puis appuie sur Envoyer.';location.href='mailto:blaster118@hotmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)});
 </script>
 </body></html>

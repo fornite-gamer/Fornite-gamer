@@ -49,6 +49,7 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <div class="queue" id="publishedPhotoQueue"><div class="row"><div><h2>🖼️ Photos publiées</h2><p class="sub">Retire une photo déjà approuvée : elle disparaîtra de la galerie et le fichier sera supprimé.</p></div><button class="secondary" id="refreshPublishedPhotos" type="button">Actualiser</button></div><div class="queue-list" id="publishedPhotoList"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="postQueue"><div class="row"><div><h2>💬 Messages en attente</h2><p class="sub">Approuve seulement les moments de jeu appropriés pour la page communauté.</p></div><button class="secondary" id="refreshPosts" type="button">Actualiser</button></div><div class="queue-list" id="postQueueList"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="publishedPostQueue"><div class="row"><div><h2>💬 Messages publiés</h2><p class="sub">Retire un commentaire déjà approuvé : il disparaîtra de la page communauté.</p></div><button class="secondary" id="refreshPublishedPosts" type="button">Actualiser</button></div><div class="queue-list" id="publishedPostList"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="teamApplicationQueue"><div class="row"><div><h2>🤝 Candidatures pour l’équipe</h2><p class="sub">Candidatures privées reçues depuis la section Équipe. Approuver ne crée pas automatiquement un compte.</p></div><button class="secondary" id="refreshTeamApplications" type="button">Actualiser</button></div><div class="queue-list" id="teamApplicationList"><p class="sub">Chargement…</p></div></div>
 <p class="status" id="dashboardStatus" role="status"></p>
 </section>
 </main>
@@ -84,6 +85,7 @@ async function showSession(session){
   await loadPublishedPhotos();
   await loadPendingPosts();
   await loadPublishedPosts();
+  await loadTeamApplications();
 }
 
 let currentUserId=null;
@@ -248,6 +250,46 @@ async function loadPublishedPosts(){
   }
 }
 document.getElementById('refreshPublishedPosts').addEventListener('click',loadPublishedPosts);
+
+const TEAM_ROLE_LABELS={moderateur:'🛡️ Modérateur','aide-communaute':'🤝 Aide à la communauté','createur-contenu':'🎮 Créateur de contenu'};
+async function reviewTeamApplication(item,decision,button){
+  button.disabled=true;
+  const {error}=await client.from('team_applications').update({status:decision,reviewed_at:new Date().toISOString(),reviewed_by:currentUserId}).eq('id',item.id).eq('status','pending');
+  if(error){dashboardStatus.textContent='La candidature n’a pas pu être mise à jour. Actualise la liste et réessaie.';button.disabled=false;return}
+  dashboardStatus.textContent=decision==='approved'?'✅ Candidature approuvée. Contacte la personne par courriel pour la suite.':'Candidature refusée.';
+  await loadTeamApplications();
+}
+async function loadTeamApplications(){
+  const list=document.getElementById('teamApplicationList');
+  list.replaceChildren();
+  const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
+  const {data,error}=await client.from('team_applications').select('id,pseudo,email,desired_role,availability,experience,motivation,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(50);
+  list.replaceChildren();
+  if(error){
+    const p=document.createElement('p');p.className='sub';p.textContent='Les candidatures sont temporairement indisponibles.';list.append(p);return;
+  }
+  if(!data||!data.length){
+    const p=document.createElement('p');p.className='sub';p.textContent='Aucune candidature en attente pour le moment.';list.append(p);return;
+  }
+  for(const item of data){
+    const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
+    const body=document.createElement('div');
+    const h=document.createElement('h3');h.textContent=item.pseudo+' — '+(TEAM_ROLE_LABELS[item.desired_role]||item.desired_role);
+    const meta=document.createElement('p');meta.textContent=(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+' • Disponibilités : '+item.availability;
+    const contact=document.createElement('p');const mail=document.createElement('a');mail.href='mailto:'+encodeURIComponent(item.email);mail.textContent='✉️ '+item.email;contact.append(mail);
+    const motivation=document.createElement('p');motivation.textContent=item.motivation;motivation.style.whiteSpace='pre-wrap';
+    body.append(h,meta,contact,motivation);
+    if(item.experience){const exp=document.createElement('p');exp.textContent='Expérience : '+item.experience;exp.style.whiteSpace='pre-wrap';body.append(exp)}
+    const actions=document.createElement('div');actions.className='actions';
+    const approve=document.createElement('button');approve.type='button';approve.className='approve';approve.textContent='✅ Approuver';
+    const reject=document.createElement('button');reject.type='button';reject.className='reject';reject.textContent='Refuser';
+    approve.addEventListener('click',()=>reviewTeamApplication(item,'approved',approve));
+    reject.addEventListener('click',()=>{if(confirm('Refuser cette candidature?'))reviewTeamApplication(item,'rejected',reject)});
+    actions.append(approve,reject);body.append(actions);card.append(body);list.append(card);
+  }
+}
+document.getElementById('refreshTeamApplications').addEventListener('click',loadTeamApplications);
+
 
 document.getElementById('loginForm').addEventListener('submit',async event=>{
   event.preventDefault();

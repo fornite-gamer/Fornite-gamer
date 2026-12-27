@@ -45,3 +45,8 @@ https://fornite-gamer.github.io/Fornite-gamer/
 Ne publie jamais de mot de passe, de clé privée ou d’information personnelle dans ce dépôt. L’accès d’administration et de modération dépend des permissions GitHub.
 
 Communauté indépendante de fans — non affiliée à Epic Games.
+
+
+## Section Équipe et candidatures
+
+La section « Notre équipe » présente l’administrateur et les rôles recherchés. Le formulaire « Rejoindre l’équipe » envoie des candidatures privées dans `public.team_applications`; seuls les comptes admin et modérateur peuvent les lire dans `admin.html`, sous « Candidatures pour l’équipe ». Approuver une candidature ne crée pas automatiquement un compte : l’administrateur doit ensuite contacter la personne et créer son accès dans Supabase si elle est retenue. Le schéma à installer une fois se trouve dans `supabase/team.sql`.
