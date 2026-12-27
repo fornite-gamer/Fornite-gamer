@@ -93,7 +93,7 @@ La section « Abonnement gratuit » présente les avantages du membre gratuit, s
 
 ## GTA 6 Gamer bientôt
 
-La page d’accueil relie le nouveau site « GTA 6 Gamer » avec un bouton dans la section principale, un lien dans la navigation et une carte rouge, jaune et bleu à `#gta6-gamer`. Sa première page communautaire et actualités est publiée dans `gta-6-gamer/index.html`.
+La page d’accueil relie le nouveau site « GTA 6 Gamer » avec un bouton dans la section principale, un lien dans la navigation et une carte rouge, jaune et bleu à `#gta6-gamer`. Sa première page communautaire et actualités est publiée dans `gta-6-gamer/index.html`. Les actualités GTA 6 publiées par l’équipe sont chargées depuis Supabase (`supabase/gta-news.sql`) et gérées dans la section « 🌴 Actualités GTA 6 Gamer » de l’admin.
 
 ## Modérateurs
 

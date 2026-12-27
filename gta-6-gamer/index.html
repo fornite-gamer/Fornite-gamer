@@ -166,7 +166,8 @@
       <section class="wrap" id="actualites">
         <h2>📰 <span>Actualités</span> GTA 6</h2>
         <p class="intro">Le site vient de démarrer&nbsp;! Ici, on suivra les vraies nouvelles du jeu au fur et à mesure qu'elles seront annoncées. En attendant les premières publications, voici ce qui s'en vient — sans fausses nouvelles, promis.</p>
-        <div class="cartes">
+        <p class="intro" id="gta-news-status" aria-live="polite">Chargement des actualités publiées par l’équipe…</p>
+        <div class="cartes" id="gta-news-list">
           <article class="carte rouge">
             <span class="etiquette">🎉 Lancement du site</span>
             <div class="picto" aria-hidden="true">🌴</div>
@@ -408,6 +409,38 @@
         animation = requestAnimationFrame(pas);
         setTimeout(function () { hero.classList.remove("vite"); hero.classList.remove("secouer"); boutonTexte.textContent = "🔫💥 Tout détruire"; enCours = false; }, 3400);
       });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      (async function () {
+        var status = document.getElementById("gta-news-status");
+        var list = document.getElementById("gta-news-list");
+        if (!status || !list || !window.supabase) { if (status) status.textContent = "Les actualités publiées par l’équipe apparaîtront ici."; return; }
+        var client = window.supabase.createClient("https://bnwehnmiucxeddrzhidm.supabase.co", 'sb_publishable_IPsj-G6jALrsONkBpc042w_cPp1NXif');
+        var labels = {annonce:"📣 Annonce","bande-annonce":"🎬 Bande-annonce",ville:"🗺️ Ville et secrets",voitures:"🏎️ Voitures",armes:"🔫 Armes",evenement:"🏆 Événement",astuce:"💡 Astuce"};
+        var icons = {annonce:"🌴","bande-annonce":"🎬",ville:"🗺️",voitures:"🏎️",armes:"🔫",evenement:"🏆",astuce:"💡"};
+        var colors = ["rouge","jaune","bleue"];
+        var result = await client.from("gta_news_posts").select("id,title,category,summary,content,image_url,source_url,pinned,author_name,created_at").eq("published",true).order("pinned",{ascending:false}).order("created_at",{ascending:false}).limit(12);
+        if (result.error || !result.data || !result.data.length) {
+          status.textContent = "Les actualités publiées par l’équipe apparaîtront ici. En attendant, voici ce qui s’en vient.";
+          return;
+        }
+        status.textContent = "Les dernières actualités publiées par l’équipe GTA 6 Gamer.";
+        list.replaceChildren();
+        result.data.forEach(function (item, index) {
+          var card = document.createElement("article"); card.className = "carte " + colors[index % colors.length];
+          var tag = document.createElement("span"); tag.className = "etiquette"; tag.textContent = (item.pinned ? "📌 " : "") + (labels[item.category] || item.category); card.append(tag);
+          if (item.image_url) { var img = document.createElement("img"); img.src = item.image_url; img.alt = ""; img.loading = "lazy"; img.style.cssText = "width:100%;border-radius:14px;margin:12px 0;aspect-ratio:16/9;object-fit:cover"; card.append(img); }
+          else { var icon = document.createElement("div"); icon.className = "picto"; icon.setAttribute("aria-hidden","true"); icon.textContent = icons[item.category] || "📰"; card.append(icon); }
+          var title = document.createElement("h3"); title.textContent = item.title; card.append(title);
+          var meta = document.createElement("p"); meta.textContent = "Par " + item.author_name + " • " + new Date(item.created_at).toLocaleDateString("fr-CA"); card.append(meta);
+          var summary = document.createElement("p"); summary.textContent = item.summary; card.append(summary);
+          var details = document.createElement("details"); var more = document.createElement("summary"); more.textContent = "Lire la suite"; more.style.cssText = "cursor:pointer;font-weight:800"; var content = document.createElement("p"); content.textContent = item.content; content.style.whiteSpace = "pre-line"; details.append(more, content); card.append(details);
+          if (item.source_url) { var source = document.createElement("a"); source.className = "lien"; source.href = item.source_url; source.target = "_blank"; source.rel = "noopener noreferrer"; source.textContent = "Voir la source →"; card.append(source); }
+          list.append(card);
+        });
+      })();
     </script>
   </body>
 </html>
