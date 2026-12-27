@@ -93,7 +93,7 @@ La section « Abonnement gratuit » présente les avantages du membre gratuit, s
 
 ## GTA 6 Gamer bientôt
 
-La page d’accueil annonce le futur site « GTA 6 Gamer » avec un bouton dans la section principale, un lien dans la navigation et une carte rouge, jaune et bleu à `#gta6-gamer`. Le nouveau site n’est pas encore construit; il s’agit seulement d’une annonce « bientôt ».
+La page d’accueil relie le nouveau site « GTA 6 Gamer » avec un bouton dans la section principale, un lien dans la navigation et une carte rouge, jaune et bleu à `#gta6-gamer`. Sa première page communautaire et actualités est publiée dans `gta-6-gamer/index.html`.
 
 ## Modérateurs
 
