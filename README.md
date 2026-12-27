@@ -91,9 +91,9 @@ La page d’accueil affiche les teams de joueurs approuvées dans `public.player
 La section « Abonnement gratuit » présente les avantages du membre gratuit, sans membre payant pour le moment : chat, photos de game, moments de jeu, classement, événements, teams de joueurs et actualités. Tout le monde peut envoyer une inscription gratuite avec son pseudo Fortnite, son courriel et sa plateforme; elle est enregistrée dans `public.free_members` avec le statut `pending`, puis approuvée ou refusée par l’équipe dans `admin.html`, sous « Membres gratuits ». Après approbation, seuls le pseudo, la plateforme et la date d’inscription apparaissent publiquement; le courriel et l’IP restent visibles seulement par l’équipe. Les membres bannis sont bloqués et l’activité apparaît dans le Journal du serveur. Le schéma à installer une fois, après le journal, se trouve dans `supabase/free-members.sql`.
 
 
-## GTA 6 Gamer bientôt
+## GTA 6 Gamer
 
-La page d’accueil relie le nouveau site « GTA 6 Gamer » avec un bouton dans la section principale, un lien dans la navigation et une carte rouge, jaune et bleu à `#gta6-gamer`. Sa première page communautaire et actualités est publiée dans `gta-6-gamer/index.html`. Les actualités GTA 6 publiées par l’équipe sont chargées depuis Supabase (`supabase/gta-news.sql`) et gérées dans la section « 🌴 Actualités GTA 6 Gamer » de l’admin.
+La page d’accueil relie le nouveau site « GTA 6 Gamer » avec un bouton dans la section principale, un lien dans la navigation et une carte rouge, jaune et bleu à `#gta6-gamer`. Sa première page communautaire et actualités est publiée dans `gta-6-gamer/index.html`. Les actualités GTA 6 publiées par l’équipe sont chargées depuis Supabase (`supabase/gta-news.sql`) et gérées dans la section « 🌴 Actualités GTA 6 Gamer » de l’admin. Toutes les pages publiques GTA 6 Gamer utilisent les mêmes couleurs que la première page : rouge, jaune, bleu et fond de nuit.
 
 ## Modérateurs
 
