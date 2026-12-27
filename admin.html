@@ -1118,7 +1118,7 @@ document.getElementById('gtaNewsForm').addEventListener('submit',async event=>{
   };
   const {error}=await client.from('gta_news_posts').insert(payload);
   submit.disabled=false;
-  if(error){dashboardStatus.textContent='L’actualité GTA 6 n’a pas pu être publiée. Vérifie les liens et que le script SQL des actualités GTA 6 est installé.';return}
+  if(error){dashboardStatus.textContent='L’actualité GTA 6 n’a pas pu être publiée. Détail : '+(error.message||error.code||'erreur inconnue');return}
   event.target.reset();
   document.getElementById('gtaNewsAuthor').value='Sylvain';
   document.getElementById('gtaNewsPublished').checked=true;
