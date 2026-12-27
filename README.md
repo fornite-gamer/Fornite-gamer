@@ -65,3 +65,8 @@ La page d’accueil affiche les six dernières actualités publiées dans `publi
 ## Classement des joueurs
 
 La page d’accueil affiche les dix meilleurs joueurs approuvés de `public.leaderboard_entries`. Les points sont calculés ainsi : victoires × 10 + éliminations. Tout le monde peut proposer ses statistiques (pseudo, mode, victoires, éliminations, niveau et preuve optionnels), mais le résultat reste en attente jusqu’à l’approbation de l’équipe dans `admin.html`. Les membres bannis sont bloqués et l’IP des nouveaux envois est visible seulement par l’équipe. Le schéma à installer une fois se trouve dans `supabase/leaderboard.sql`.
+
+
+## Chat des membres
+
+La page `chat.html` permet aux membres de discuter en direct avec leur pseudo Fortnite. Les 50 derniers messages approuvés de `public.chat_messages` s’affichent et la conversation se rafraîchit toutes les cinq secondes. Les messages apparaissent immédiatement, mais l’équipe peut les supprimer et bannir un membre depuis la section « Chat des membres » de `admin.html`. Les membres bannis sont bloqués et l’IP des messages est visible seulement par l’équipe. Le schéma à installer une fois se trouve dans `supabase/chat.sql`.

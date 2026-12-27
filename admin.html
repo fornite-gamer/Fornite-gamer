@@ -79,6 +79,8 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <div class="queue" id="leaderboardQueue"><div class="row"><div><h2>👑 Classement des joueurs</h2><p class="sub">Vérifie les résultats proposés avant leur publication dans le classement. Points = victoires × 10 + éliminations.</p></div><button class="secondary" id="refreshLeaderboard" type="button">Actualiser</button></div>
 <h3>⏳ Résultats en attente</h3><div class="queue-list" id="leaderboardPending"><p class="sub">Chargement…</p></div>
 <h3>✅ Joueurs classés</h3><div class="queue-list" id="leaderboardApproved"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="chatQueue"><div class="row"><div><h2>💬 Chat des membres</h2><p class="sub">Surveille la conversation des membres. Tu peux supprimer un message ou bannir un membre indésirable.</p></div><button class="secondary" id="refreshChat" type="button">Actualiser</button></div>
+<div class="queue-list" id="chatList"><p class="sub">Chargement…</p></div></div>
 <p class="status" id="dashboardStatus" role="status"></p>
 </section>
 </main>
@@ -118,6 +120,7 @@ async function showSession(session){
   await loadBans();
   await loadNewsAdmin();
   await loadLeaderboardAdmin();
+  await loadChatAdmin();
 }
 
 let currentUserId=null;
@@ -484,6 +487,41 @@ async function loadLeaderboardAdmin(){
   else approvedItems.forEach(item=>approved.append(leaderboardCard(item,true)));
 }
 document.getElementById('refreshLeaderboard').addEventListener('click',loadLeaderboardAdmin);
+
+async function deleteChatMessage(item,button){
+  if(!confirm('Supprimer ce message du chat?'))return;
+  button.disabled=true;
+  const {error}=await client.from('chat_messages').update({status:'rejected',reviewed_at:new Date().toISOString(),reviewed_by:currentUserId}).eq('id',item.id);
+  if(error){dashboardStatus.textContent='La suppression du message n’a pas fonctionné. Actualise et réessaie.';button.disabled=false;return}
+  dashboardStatus.textContent='🗑️ Message supprimé du chat.';
+  await loadChatAdmin();
+}
+async function loadChatAdmin(){
+  const list=document.getElementById('chatList');
+  list.replaceChildren();
+  const {data,error}=await client.from('chat_messages').select('id,pseudo,message,submitter_ip,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(50);
+  if(error){
+    const p=document.createElement('p');p.className='sub';p.textContent='Le chat est temporairement indisponible. Le script SQL du chat doit être installé dans Supabase.';list.append(p);return;
+  }
+  if(!data||!data.length){
+    const p=document.createElement('p');p.className='sub';p.textContent='Aucun message dans le chat pour le moment.';list.append(p);return;
+  }
+  for(const item of data){
+    const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
+    const body=document.createElement('div');
+    const h=document.createElement('h3');h.textContent=item.pseudo;
+    const meta=document.createElement('p');meta.textContent=(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP: '+item.submitter_ip:'');
+    const text=document.createElement('p');text.textContent=item.message;
+    const actions=document.createElement('div');actions.className='actions';
+    const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent='🗑️ Supprimer le message';
+    remove.addEventListener('click',()=>deleteChatMessage(item,remove));
+    const ban=document.createElement('button');ban.type='button';ban.className='reject';ban.textContent='🚫 Bannir';
+    ban.addEventListener('click',()=>banFromSubmission(item,ban));
+    actions.append(remove,ban);body.append(h,meta,text,actions);card.append(body);list.append(card);
+  }
+}
+document.getElementById('refreshChat').addEventListener('click',loadChatAdmin);
+
 
 document.getElementById('newsForm').addEventListener('submit',async event=>{
   event.preventDefault();

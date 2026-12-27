@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#03112d">
+<meta name="description" content="Chat de conversation des membres de Fortnite Gamer.">
+<title>Chat des membres | Fortnite Gamer</title>
+<style>
+:root{--bg:#020817;--cyan:#47eaff;--white:#f5fbff;--muted:#a9c8e8;--gold:#ffd45a;--line:#38bfff66}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#0758b8 0,#061735 38%,var(--bg) 78%);color:var(--white);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}.wrap{max-width:900px;margin:auto;padding:24px 18px 60px}
+header{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.brand{font-weight:1000;letter-spacing:1.2px;text-decoration:none;font-size:22px}.brand span{color:var(--cyan)}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{padding:8px 12px;border:1px solid #237bc866;border-radius:9px;background:#071b39;text-decoration:none;font-weight:800;font-size:14px}
+.hero{text-align:center;padding:44px 18px 26px}.eyebrow{display:inline-block;padding:6px 13px;border:1px solid #55dfff;border-radius:99px;background:#031d43aa;color:#baf5ff;font-size:12px;font-weight:900;letter-spacing:2px}
+h1{font-size:clamp(40px,8vw,72px);line-height:.95;margin:18px 0 12px;text-shadow:0 0 24px #00aaff88}h1 span{color:var(--cyan)}
+.hero p{color:#c6e3ff;max-width:680px;margin:auto}
+.card{border:1px solid var(--line);border-radius:20px;padding:22px;background:linear-gradient(145deg,#0b2c5bee,#04132bee);box-shadow:0 0 24px #007bff22}
+.messages{display:flex;flex-direction:column;gap:10px;max-height:55vh;min-height:260px;overflow-y:auto;padding:6px 2px}
+.bubble{max-width:82%;padding:11px 14px;border:1px solid var(--line);border-radius:16px 16px 16px 4px;background:#071f45}
+.bubble.mine{align-self:flex-end;border-radius:16px 16px 4px 16px;background:linear-gradient(135deg,#0759c9,#0099cc)}
+.bubble .who{font-weight:900;color:var(--gold);font-size:14px}
+.bubble.mine .who{color:#fff}
+.bubble .when{font-size:12px;color:#9dbbdd;margin-left:7px}
+.bubble .text{margin-top:3px;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{text-align:center;color:var(--muted);padding:34px 10px}
+form{margin-top:18px}.field{margin:12px 0}.field label{display:block;font-weight:800;margin-bottom:6px}
+input,textarea{width:100%;padding:12px 13px;border-radius:10px;background:#03132b;color:white;border:1px solid #398dcc;font:inherit}
+textarea{min-height:76px;resize:vertical}input:focus,textarea:focus{outline:2px solid #32cfff;box-shadow:0 0 15px #00aaff55}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #4adfff;border-radius:12px;padding:12px 17px;background:linear-gradient(110deg,#0759c9,#00aeea);color:white;font:inherit;font-weight:850;cursor:pointer}
+button:hover{filter:brightness(1.15)}button:disabled{opacity:.6;cursor:wait}
+.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;color:#dff7ff}.check input{width:auto;margin-top:4px;flex:0 0 auto}
+.status{min-height:26px;color:#baf5ff;font-weight:700}.hide{display:none!important}
+.rules{margin-top:18px}.rules li{margin:6px 0;color:#c1d8f3}
+footer{text-align:center;color:#9bb8d8;padding:30px 18px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<a class="brand" href="./">⚡ FORTNITE <span>GAMER</span></a>
+<nav aria-label="Navigation">
+<a href="./">⌂ Accueil</a><a href="./#actualites">📰 Actualités</a><a href="./#classement">👑 Classement</a><a href="communaute.html">👥 Communauté</a><a href="admin.html">🛡️ Équipe</a>
+</nav>
+</header>
+<section class="hero">
+<span class="eyebrow">CONVERSATION EN DIRECT</span>
+<h1>💬 Chat des <span>membres</span></h1>
+<p>Discute avec les autres joueurs Fortnite Gamer, trouve des partenaires de partie et partage tes meilleurs moments.</p>
+</section>
+<section class="card" aria-label="Chat des membres">
+<div class="messages" id="messages" aria-live="polite"><div class="empty">Chargement de la conversation…</div></div>
+<form id="chatForm">
+<div class="field"><label for="pseudo">Ton pseudo Fortnite</label><input id="pseudo" maxlength="40" minlength="2" required autocomplete="nickname" placeholder="Ex. Joueur123"></div>
+<div class="field"><label for="message">Ton message</label><textarea id="message" maxlength="280" required placeholder="Écris ton message… (280 caractères maximum)"></textarea></div>
+<div class="hide" aria-hidden="true"><label for="website">Ne pas remplir</label><input id="website" tabindex="-1" autocomplete="off"></div>
+<label class="check"><input id="rules" type="checkbox" required><span>Je respecte les autres membres. Je comprends que l’équipe peut supprimer un message et bannir un membre indésirable, et que mon adresse IP peut être enregistrée pour la modération et la sécurité. Je ne partagerai jamais mon mot de passe.</span></label>
+<button id="sendButton" type="submit">💬 Envoyer le message</button>
+<p class="status" id="status" role="status"></p>
+</form>
+</section>
+<section class="card rules">
+<h2>📜 Règles du chat</h2>
+<ul>
+<li>Respecte tous les membres : aucune insulte, aucun harcèlement.</li>
+<li>Pas de spam, de triche ni de liens suspects.</li>
+<li>Ne partage jamais ton mot de passe ni tes informations personnelles.</li>
+<li>L’équipe peut supprimer un message et bannir un membre qui ne respecte pas les règles.</li>
+</ul>
+</section>
+</main>
+<footer>Fortnite Gamer — communauté indépendante de fans, non affiliée à Epic Games.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://bnwehnmiucxeddrzhidm.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_IPsj-G6jALrsONkBpc042w_cPp1NXif';
+const client=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
+const messagesBox=document.getElementById('messages');
+const pseudoInput=document.getElementById('pseudo');
+const messageInput=document.getElementById('message');
+const status=document.getElementById('status');
+let lastSentAt=0;
+pseudoInput.value=localStorage.getItem('fortnite-gamer-pseudo')||'';
+function renderMessages(items){
+  const wasNearBottom=messagesBox.scrollHeight-messagesBox.scrollTop-messagesBox.clientHeight<120;
+  messagesBox.replaceChildren();
+  if(!items.length){
+    const empty=document.createElement('div');empty.className='empty';
+    empty.textContent='Aucun message pour le moment. Écris le premier message de la communauté! 🎮';
+    messagesBox.append(empty);return;
+  }
+  const myPseudo=pseudoInput.value.trim().toLowerCase();
+  for(const item of items){
+    const bubble=document.createElement('article');
+    bubble.className='bubble'+(item.pseudo.trim().toLowerCase()===myPseudo&&myPseudo?' mine':'');
+    const head=document.createElement('div');
+    const who=document.createElement('span');who.className='who';who.textContent=item.pseudo;
+    const when=document.createElement('span');when.className='when';
+    when.textContent=item.created_at?new Date(item.created_at).toLocaleString('fr-CA',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+    const text=document.createElement('div');text.className='text';text.textContent=item.message;
+    head.append(who,when);bubble.append(head,text);messagesBox.append(bubble);
+  }
+  if(wasNearBottom)messagesBox.scrollTop=messagesBox.scrollHeight;
+}
+async function loadMessages(first=false){
+  if(!client){renderMessages([]);status.textContent='Le chat est en préparation. Reviens bientôt.';return}
+  const {data,error}=await client.from('chat_messages').select('id,pseudo,message,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(50);
+  if(error){
+    if(first){renderMessages([]);status.textContent='Le chat est en préparation. Reviens bientôt.'}
+    return;
+  }
+  renderMessages((data||[]).slice().reverse());
+  if(first)messagesBox.scrollTop=messagesBox.scrollHeight;
+}
+document.getElementById('chatForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(document.getElementById('website').value)return;
+  if(!client){status.textContent='Le chat est en préparation. Réessaie bientôt.';return}
+  const now=Date.now();
+  if(now-lastSentAt<3000){status.textContent='Attends quelques secondes avant d’envoyer un autre message.';return}
+  const button=document.getElementById('sendButton');
+  button.disabled=true;status.textContent='Envoi du message…';
+  const pseudo=pseudoInput.value.trim();
+  const {error}=await client.from('chat_messages').insert({pseudo,message:messageInput.value.trim(),status:'approved'});
+  button.disabled=false;
+  if(error){status.textContent='Ton message n’a pas pu être envoyé. Vérifie ton pseudo et réessaie.';return}
+  lastSentAt=now;
+  localStorage.setItem('fortnite-gamer-pseudo',pseudo);
+  messageInput.value='';
+  status.textContent='✅ Message envoyé!';
+  await loadMessages();
+  messagesBox.scrollTop=messagesBox.scrollHeight;
+});
+loadMessages(true);
+setInterval(()=>loadMessages(),5000);
+</script>
+</body>
+</html>
