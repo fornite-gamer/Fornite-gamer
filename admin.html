@@ -105,7 +105,7 @@ button:disabled{opacity:.6;cursor:wait}.secondary{background:var(--bleu);color:v
 <div><label for="newsSource">Lien source (optionnel)</label><input id="newsSource" type="url" maxlength="500" placeholder="https://…"></div>
 <label class="news-check"><input id="newsPinned" type="checkbox"> 📌 Épingler en haut des actualités</label>
 <label class="news-check"><input id="newsPublished" type="checkbox" checked> ✅ Publier immédiatement</label>
-<div class="wide"><button id="newsSubmit" type="submit">📰 Publier l’actualité</button></div>
+<div class="wide actions"><button id="newsSubmit" type="submit">📰 Publier l’actualité</button><button class="secondary hidden" id="newsCancelEdit" type="button">Annuler la modification</button></div>
 </form>
 <div class="queue-list" id="newsList"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="gtaNewsQueue"><div class="row"><div><h2>🌴 Actualités GTA 6 Gamer</h2><p class="sub">Publie des annonces, bandes-annonces, secrets de la ville, voitures, armes, événements et astuces sur la page GTA 6 Gamer.</p></div><button class="secondary" id="refreshGtaNews" type="button">Actualiser</button></div>
@@ -119,7 +119,7 @@ button:disabled{opacity:.6;cursor:wait}.secondary{background:var(--bleu);color:v
 <div><label for="gtaNewsSource">Lien source (optionnel)</label><input id="gtaNewsSource" type="url" maxlength="500" placeholder="https://…"></div>
 <label class="news-check"><input id="gtaNewsPinned" type="checkbox"> 📌 Épingler en haut des actualités GTA 6</label>
 <label class="news-check"><input id="gtaNewsPublished" type="checkbox" checked> ✅ Publier immédiatement</label>
-<div class="wide"><button id="gtaNewsSubmit" type="submit">🌴 Publier l’actualité GTA 6</button></div>
+<div class="wide actions"><button id="gtaNewsSubmit" type="submit">🌴 Publier l’actualité GTA 6</button><button class="secondary hidden" id="gtaNewsCancelEdit" type="button">Annuler la modification</button></div>
 </form>
 <div class="queue-list" id="gtaNewsList"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="leaderboardQueue"><div class="row"><div><h2>👑 Classement des joueurs — Fortnite + GTA 6</h2><p class="sub">Vérifie les résultats proposés avant leur publication dans le classement. Points = victoires × 10 + éliminations.</p></div><button class="secondary" id="refreshLeaderboard" type="button">Actualiser</button></div>
@@ -485,6 +485,33 @@ async function loadBans(){
 document.getElementById('refreshBans').addEventListener('click',loadBans);
 
 const NEWS_LABELS={annonce:'📣 Annonce','mise-a-jour':'🔄 Mise à jour',evenement:'🏆 Événement',astuce:'💡 Astuce'};
+let editingNewsId=null;
+function resetNewsForm(){
+  editingNewsId=null;
+  const form=document.getElementById('newsForm');form.reset();
+  document.getElementById('newsAuthor').value='Sylvain';
+  document.getElementById('newsPublished').checked=true;
+  document.getElementById('newsSubmit').textContent='📰 Publier l’actualité';
+  document.getElementById('newsCancelEdit').classList.add('hidden');
+}
+function editNews(item){
+  editingNewsId=item.id;
+  document.getElementById('newsTitle').value=item.title||'';
+  document.getElementById('newsCategory').value=item.category||'annonce';
+  document.getElementById('newsAuthor').value=item.author_name||'Sylvain';
+  document.getElementById('newsSummary').value=item.summary||'';
+  document.getElementById('newsContent').value=item.content||'';
+  document.getElementById('newsImage').value=item.image_url||'';
+  document.getElementById('newsSource').value=item.source_url||'';
+  document.getElementById('newsPinned').checked=Boolean(item.pinned);
+  document.getElementById('newsPublished').checked=Boolean(item.published);
+  document.getElementById('newsSubmit').textContent='💾 Enregistrer les modifications';
+  document.getElementById('newsCancelEdit').classList.remove('hidden');
+  dashboardStatus.textContent='✏️ Modification de l’actualité : corrige le titre, puis touche « Enregistrer les modifications ».';
+  document.getElementById('newsQueue').scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('newsTitle').focus();
+}
+document.getElementById('newsCancelEdit').addEventListener('click',()=>{resetNewsForm();dashboardStatus.textContent='Modification annulée.';});
 async function updateNews(item,changes,button,message){
   button.disabled=true;
   const {error}=await client.from('news_posts').update({...changes,updated_at:new Date().toISOString()}).eq('id',item.id);
@@ -504,7 +531,7 @@ async function loadNewsAdmin(){
   const list=document.getElementById('newsList');
   list.replaceChildren();
   const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
-  const {data,error}=await client.from('news_posts').select('id,title,category,summary,pinned,published,author_name,created_at').order('pinned',{ascending:false}).order('created_at',{ascending:false}).limit(50);
+  const {data,error}=await client.from('news_posts').select('id,title,category,summary,content,image_url,source_url,pinned,published,author_name,created_at').order('pinned',{ascending:false}).order('created_at',{ascending:false}).limit(50);
   list.replaceChildren();
   if(error){
     const p=document.createElement('p');p.className='sub';p.textContent='Les actualités sont temporairement indisponibles. Le script SQL des actualités doit être installé dans Supabase.';list.append(p);return;
@@ -523,14 +550,43 @@ async function loadNewsAdmin(){
     toggle.addEventListener('click',()=>updateNews(item,{published:!item.published},toggle,item.published?'Actualité masquée.':'✅ Actualité publiée.'));
     const pin=document.createElement('button');pin.type='button';pin.className='secondary';pin.textContent=item.pinned?'Désépingler':'📌 Épingler';
     pin.addEventListener('click',()=>updateNews(item,{pinned:!item.pinned},pin,item.pinned?'Actualité désépinglée.':'📌 Actualité épinglée.'));
+    const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='✏️ Modifier';
+    edit.addEventListener('click',()=>editNews(item));
     const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent='🗑️ Supprimer';
     remove.addEventListener('click',()=>deleteNews(item,remove));
-    actions.append(toggle,pin,remove);body.append(h,meta,summary,actions);card.append(body);list.append(card);
+    actions.append(edit,toggle,pin,remove);body.append(h,meta,summary,actions);card.append(body);list.append(card);
   }
 }
 document.getElementById('refreshNews').addEventListener('click',loadNewsAdmin);
 
 const GTA_NEWS_LABELS={annonce:'📣 Annonce','bande-annonce':'🎬 Bande-annonce',ville:'🗺️ Ville et secrets',voitures:'🏎️ Voitures',armes:'🔫 Armes',evenement:'🏆 Événement',astuce:'💡 Astuce'};
+let editingGtaNewsId=null;
+function resetGtaNewsForm(){
+  editingGtaNewsId=null;
+  const form=document.getElementById('gtaNewsForm');form.reset();
+  document.getElementById('gtaNewsAuthor').value='Sylvain';
+  document.getElementById('gtaNewsPublished').checked=true;
+  document.getElementById('gtaNewsSubmit').textContent='🌴 Publier l’actualité GTA 6';
+  document.getElementById('gtaNewsCancelEdit').classList.add('hidden');
+}
+function editGtaNews(item){
+  editingGtaNewsId=item.id;
+  document.getElementById('gtaNewsTitle').value=item.title||'';
+  document.getElementById('gtaNewsCategory').value=item.category||'annonce';
+  document.getElementById('gtaNewsAuthor').value=item.author_name||'Sylvain';
+  document.getElementById('gtaNewsSummary').value=item.summary||'';
+  document.getElementById('gtaNewsContent').value=item.content||'';
+  document.getElementById('gtaNewsImage').value=item.image_url||'';
+  document.getElementById('gtaNewsSource').value=item.source_url||'';
+  document.getElementById('gtaNewsPinned').checked=Boolean(item.pinned);
+  document.getElementById('gtaNewsPublished').checked=Boolean(item.published);
+  document.getElementById('gtaNewsSubmit').textContent='💾 Enregistrer les modifications';
+  document.getElementById('gtaNewsCancelEdit').classList.remove('hidden');
+  dashboardStatus.textContent='✏️ Modification de l’actualité GTA 6.';
+  document.getElementById('gtaNewsQueue').scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('gtaNewsTitle').focus();
+}
+document.getElementById('gtaNewsCancelEdit').addEventListener('click',()=>{resetGtaNewsForm();dashboardStatus.textContent='Modification annulée.';});
 async function updateGtaNews(item,changes,button,message){
   button.disabled=true;
   const {error}=await client.from('gta_news_posts').update({...changes,updated_at:new Date().toISOString()}).eq('id',item.id);
@@ -550,7 +606,7 @@ async function loadGtaNewsAdmin(){
   const list=document.getElementById('gtaNewsList');
   list.replaceChildren();
   const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
-  const {data,error}=await client.from('gta_news_posts').select('id,title,category,summary,pinned,published,author_name,created_at').order('pinned',{ascending:false}).order('created_at',{ascending:false}).limit(50);
+  const {data,error}=await client.from('gta_news_posts').select('id,title,category,summary,content,image_url,source_url,pinned,published,author_name,created_at').order('pinned',{ascending:false}).order('created_at',{ascending:false}).limit(50);
   list.replaceChildren();
   if(error){
     const p=document.createElement('p');p.className='sub';p.textContent='Les actualités GTA 6 sont temporairement indisponibles. Le script SQL des actualités GTA 6 doit être installé dans Supabase.';list.append(p);return;
@@ -569,9 +625,11 @@ async function loadGtaNewsAdmin(){
     toggle.addEventListener('click',()=>updateGtaNews(item,{published:!item.published},toggle,item.published?'Actualité GTA 6 masquée.':'✅ Actualité GTA 6 publiée.'));
     const pin=document.createElement('button');pin.type='button';pin.className='secondary';pin.textContent=item.pinned?'Désépingler':'📌 Épingler';
     pin.addEventListener('click',()=>updateGtaNews(item,{pinned:!item.pinned},pin,item.pinned?'Actualité GTA 6 désépinglée.':'📌 Actualité GTA 6 épinglée.'));
+    const edit=document.createElement('button');edit.type='button';edit.className='secondary';edit.textContent='✏️ Modifier';
+    edit.addEventListener('click',()=>editGtaNews(item));
     const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent='🗑️ Supprimer';
     remove.addEventListener('click',()=>deleteGtaNews(item,remove));
-    actions.append(toggle,pin,remove);body.append(h,meta,summary,actions);card.append(body);list.append(card);
+    actions.append(edit,toggle,pin,remove);body.append(h,meta,summary,actions);card.append(body);list.append(card);
   }
 }
 document.getElementById('refreshGtaNews').addEventListener('click',loadGtaNewsAdmin);
@@ -1110,13 +1168,14 @@ document.getElementById('newsForm').addEventListener('submit',async event=>{
     published:document.getElementById('newsPublished').checked,
     created_by:currentUserId
   };
-  const {error}=await client.from('news_posts').insert(payload);
+  const wasEditing=Boolean(editingNewsId);
+  const result=wasEditing
+    ? await client.from('news_posts').update({...payload,updated_at:new Date().toISOString()}).eq('id',editingNewsId)
+    : await client.from('news_posts').insert(payload);
   submit.disabled=false;
-  if(error){dashboardStatus.textContent='L’actualité n’a pas pu être publiée. Vérifie les liens et que le script SQL des actualités est installé.';return}
-  event.target.reset();
-  document.getElementById('newsAuthor').value='Sylvain';
-  document.getElementById('newsPublished').checked=true;
-  dashboardStatus.textContent=payload.published?'📰 Actualité publiée sur la page d’accueil.':'📝 Actualité enregistrée comme brouillon.';
+  if(result.error){dashboardStatus.textContent='L’actualité n’a pas pu être '+(wasEditing?'modifiée':'publiée')+'. Vérifie les liens et que le script SQL des actualités est installé. Détail : '+(result.error.message||'erreur inconnue');return}
+  resetNewsForm();
+  dashboardStatus.textContent=wasEditing?'✅ Actualité modifiée.':(payload.published?'📰 Actualité publiée sur la page d’accueil.':'📝 Actualité enregistrée comme brouillon.');
   await loadNewsAdmin();
 });
 
@@ -1136,13 +1195,14 @@ document.getElementById('gtaNewsForm').addEventListener('submit',async event=>{
     published:document.getElementById('gtaNewsPublished').checked,
     created_by:currentUserId
   };
-  const {error}=await client.from('gta_news_posts').insert(payload);
+  const wasEditing=Boolean(editingGtaNewsId);
+  const result=wasEditing
+    ? await client.from('gta_news_posts').update({...payload,updated_at:new Date().toISOString()}).eq('id',editingGtaNewsId)
+    : await client.from('gta_news_posts').insert(payload);
   submit.disabled=false;
-  if(error){dashboardStatus.textContent='L’actualité GTA 6 n’a pas pu être publiée. Détail : '+(error.message||error.code||'erreur inconnue');return}
-  event.target.reset();
-  document.getElementById('gtaNewsAuthor').value='Sylvain';
-  document.getElementById('gtaNewsPublished').checked=true;
-  dashboardStatus.textContent=payload.published?'🌴 Actualité GTA 6 publiée sur la page GTA 6 Gamer.':'📝 Actualité GTA 6 enregistrée comme brouillon.';
+  if(result.error){dashboardStatus.textContent='L’actualité GTA 6 n’a pas pu être '+(wasEditing?'modifiée':'publiée')+'. Vérifie les liens et que le script SQL des actualités GTA 6 est installé.'+(result.error.message?' Détail : '+result.error.message:'');return}
+  resetGtaNewsForm();
+  dashboardStatus.textContent=wasEditing?'✅ Actualité GTA 6 modifiée.':(payload.published?'🌴 Actualité GTA 6 publiée sur la page GTA 6 Gamer.':'📝 Actualité GTA 6 enregistrée comme brouillon.');
   await loadGtaNewsAdmin();
 });
 document.getElementById('banForm').addEventListener('submit',async event=>{
