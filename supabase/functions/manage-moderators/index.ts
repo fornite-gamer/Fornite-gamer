@@ -53,6 +53,24 @@ function getPublishableKey() {
   );
 }
 
+function createApiKeyFetch(apiKey: string) {
+  // Les nouvelles clés sb_secret_ ne sont pas des JWT. Elles doivent
+  // partir seulement dans l'en-tête apikey, jamais dans Authorization.
+  // supabase-js ajoute parfois la clé comme Bearer; on retire cet
+  // en-tête avant l'appel à Supabase.
+  return async (input: RequestInfo | URL, init?: RequestInit) => {
+    const headers = new Headers(
+      init?.headers ||
+        (input instanceof Request ? input.headers : undefined),
+    );
+    if (headers.get("Authorization") === `Bearer ${apiKey}`) {
+      headers.delete("Authorization");
+    }
+    headers.set("apikey", apiKey);
+    return fetch(input, { ...init, headers });
+  };
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
@@ -80,6 +98,7 @@ Deno.serve(async (req) => {
 
     const adminClient = createClient(supabaseUrl, secretKey, {
       auth: { persistSession: false, autoRefreshToken: false },
+      global: { fetch: createApiKeyFetch(secretKey) },
     });
 
     // Vérifier la personne connectée avec son propre jeton et la clé
@@ -147,15 +166,24 @@ Deno.serve(async (req) => {
       );
     }
 
+    // L'administrateur connecté peut déjà lire et gérer les profils
+    // grâce aux règles RLS; on utilise donc son client pour les profils.
+    // La clé secrète sert seulement aux opérations Auth admin.
+    const profileClient = publishableKey ? callerClient : adminClient;
     const emailPattern = email.replace(/[\\%_]/g, "\\$&");
     const { data: existingProfile, error: existingProfileError } =
-      await adminClient
+      await profileClient
         .from("profiles")
         .select("id,email,display_name,role")
         .ilike("email", emailPattern)
         .maybeSingle();
 
     if (existingProfileError) {
+      console.error(
+        "manage-moderators existingProfileError",
+        existingProfileError.code,
+        existingProfileError.message,
+      );
       return jsonResponse(
         { error: "Impossible de vérifier les comptes de l'équipe." },
         500,
@@ -179,6 +207,11 @@ Deno.serve(async (req) => {
     const { data: usersData, error: listError } =
       await adminClient.auth.admin.listUsers({ page: 1, perPage: 1000 });
     if (listError) {
+      console.error(
+        "manage-moderators listUsersError",
+        listError.code,
+        listError.message,
+      );
       return jsonResponse(
         { error: "Impossible de vérifier les comptes existants." },
         500,
@@ -198,6 +231,11 @@ Deno.serve(async (req) => {
           user_metadata: { display_name: displayName },
         });
       if (updateError || !updatedData.user) {
+        console.error(
+          "manage-moderators updateUserError",
+          updateError?.code,
+          updateError?.message,
+        );
         return jsonResponse(
           { error: "Le compte existant n'a pas pu être réactivé." },
           500,
@@ -213,6 +251,11 @@ Deno.serve(async (req) => {
           user_metadata: { display_name: displayName },
         });
       if (createError || !createdData.user) {
+        console.error(
+          "manage-moderators createUserError",
+          createError?.code,
+          createError?.message,
+        );
         return jsonResponse(
           {
             error:
@@ -225,7 +268,7 @@ Deno.serve(async (req) => {
       createdUser = true;
     }
 
-    const { error: profileError } = await adminClient.from("profiles").upsert(
+    const { error: profileError } = await profileClient.from("profiles").upsert(
       {
         id: moderatorUser.id,
         email,
@@ -236,6 +279,11 @@ Deno.serve(async (req) => {
     );
 
     if (profileError) {
+      console.error(
+        "manage-moderators profileError",
+        profileError.code,
+        profileError.message,
+      );
       if (createdUser) {
         await adminClient.auth.admin.deleteUser(moderatorUser.id);
       }
