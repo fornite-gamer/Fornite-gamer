@@ -21,6 +21,7 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.action{padding:18px;border:1px solid var(--line);border-radius:16px;background:#04132b}.action h2{margin:0 0 8px;font-size:21px}.action p{color:var(--muted)}
 .hidden{display:none!important}.queue{margin-top:24px}.queue-list{display:grid;gap:14px;margin-top:14px}.submission{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#04132b}.submission img{width:100%;height:170px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}.submission h3{margin:0 0 6px}.submission p{color:var(--muted);margin:5px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.approve{background:linear-gradient(110deg,#087a45,#12b76a)}.reject{background:linear-gradient(110deg,#8a1d2a,#c93444)}@media(max-width:650px){.submission{grid-template-columns:1fr}}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.card{padding:20px}}
+.ban-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.ban-form label{display:block;font-weight:800;margin-bottom:5px}.ban-form input,.ban-form select{width:100%;padding:11px;border-radius:10px;background:#03132b;color:white;border:1px solid #398dcc}.ban-form .wide{grid-column:1/-1}@media(max-width:700px){.ban-form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -50,6 +51,16 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <div class="queue" id="postQueue"><div class="row"><div><h2>💬 Messages en attente</h2><p class="sub">Approuve seulement les moments de jeu appropriés pour la page communauté.</p></div><button class="secondary" id="refreshPosts" type="button">Actualiser</button></div><div class="queue-list" id="postQueueList"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="publishedPostQueue"><div class="row"><div><h2>💬 Messages publiés</h2><p class="sub">Retire un commentaire déjà approuvé : il disparaîtra de la page communauté.</p></div><button class="secondary" id="refreshPublishedPosts" type="button">Actualiser</button></div><div class="queue-list" id="publishedPostList"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="teamApplicationQueue"><div class="row"><div><h2>🤝 Candidatures pour l’équipe</h2><p class="sub">Candidatures privées reçues depuis la section Équipe. Approuver ne crée pas automatiquement un compte.</p></div><button class="secondary" id="refreshTeamApplications" type="button">Actualiser</button></div><div class="queue-list" id="teamApplicationList"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="banQueue"><div class="row"><div><h2>🚫 Membres bannis</h2><p class="sub">Bloque un membre indésirable par pseudo, courriel ou adresse IP. Un membre banni ne pourra plus envoyer de photo, de message communautaire ni de candidature pendant la durée du bannissement.</p></div><button class="secondary" id="refreshBans" type="button">Actualiser</button></div>
+<form class="ban-form" id="banForm">
+<div><label for="banPseudo">Pseudo à bannir</label><input id="banPseudo" maxlength="40" placeholder="Ex. Joueur123"></div>
+<div><label for="banEmail">Courriel à bannir (optionnel)</label><input id="banEmail" type="email" maxlength="120" placeholder="membre@courriel.com"></div>
+<div><label for="banIp">Adresse IP à bannir</label><input id="banIp" maxlength="45" placeholder="Ex. 203.0.113.10"></div>
+<div><label for="banDuration">Durée</label><select id="banDuration"><option value="">Permanent</option><option value="1">24 heures</option><option value="7">7 jours</option><option value="30">30 jours</option></select></div>
+<div class="wide"><label for="banReason">Raison du bannissement</label><input id="banReason" maxlength="300" required placeholder="Ex. Spam répété ou comportement inapproprié"></div>
+<div class="wide"><button class="reject" id="banSubmit" type="submit">🚫 Bannir ce membre</button></div>
+</form>
+<div class="queue-list" id="banList"><p class="sub">Chargement…</p></div></div>
 <p class="status" id="dashboardStatus" role="status"></p>
 </section>
 </main>
@@ -86,6 +97,7 @@ async function showSession(session){
   await loadPendingPosts();
   await loadPublishedPosts();
   await loadTeamApplications();
+  await loadBans();
 }
 
 let currentUserId=null;
@@ -112,7 +124,8 @@ async function loadPendingPhotos(){
   const list=document.getElementById('photoQueueList');
   list.replaceChildren();
   const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
-  const {data,error}=await client.from('photo_submissions').select('id,pseudo,title,category,description,image_path,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(50);
+  let {data,error}=await client.from('photo_submissions').select('id,pseudo,title,category,description,image_path,created_at,submitter_ip').eq('status','pending').order('created_at',{ascending:true}).limit(50);
+  if(error)({data,error}=await client.from('photo_submissions').select('id,pseudo,title,category,description,image_path,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(50));
   list.replaceChildren();
   if(error){
     const p=document.createElement('p');p.className='sub';p.textContent='La file de modération n’est pas encore installée dans Supabase, ou elle est temporairement indisponible.';list.append(p);return;
@@ -125,14 +138,14 @@ async function loadPendingPhotos(){
     const img=document.createElement('img');img.src=photoUrl(item.image_path);img.alt=item.title||'Photo proposée';img.loading='lazy';
     const body=document.createElement('div');
     const h=document.createElement('h3');h.textContent=item.title||'Sans titre';
-    const meta=document.createElement('p');meta.textContent='Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'');
+    const meta=document.createElement('p');meta.textContent='Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP : '+item.submitter_ip:'');
     const desc=document.createElement('p');desc.textContent=item.description||'Aucune description.';
     const actions=document.createElement('div');actions.className='actions';
     const approve=document.createElement('button');approve.type='button';approve.className='approve';approve.textContent='✅ Approuver';
     approve.addEventListener('click',()=>reviewPhoto(item,'approved',approve));
     const reject=document.createElement('button');reject.type='button';reject.className='reject';reject.textContent='Refuser';
     reject.addEventListener('click',()=>{if(confirm('Refuser et supprimer cette photo?'))reviewPhoto(item,'rejected',reject)});
-    actions.append(approve,reject);body.append(h,meta,desc,actions);card.append(img,body);list.append(card);
+    actions.append(approve,reject);addBanButton(actions,item);body.append(h,meta,desc,actions);card.append(img,body);list.append(card);
   }
 }
 document.getElementById('refreshPhotos').addEventListener('click',loadPendingPhotos);
@@ -156,7 +169,8 @@ async function loadPublishedPhotos(){
   const list=document.getElementById('publishedPhotoList');
   list.replaceChildren();
   const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
-  const {data,error}=await client.from('photo_submissions').select('id,pseudo,title,category,description,image_path,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(50);
+  let {data,error}=await client.from('photo_submissions').select('id,pseudo,title,category,description,image_path,created_at,submitter_ip').eq('status','approved').order('created_at',{ascending:false}).limit(50);
+  if(error)({data,error}=await client.from('photo_submissions').select('id,pseudo,title,category,description,image_path,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(50));
   list.replaceChildren();
   if(error){
     const p=document.createElement('p');p.className='sub';p.textContent='Les photos publiées sont temporairement indisponibles.';list.append(p);return;
@@ -169,12 +183,12 @@ async function loadPublishedPhotos(){
     const img=document.createElement('img');img.src=photoUrl(item.image_path);img.alt=item.title||'Photo publiée';img.loading='lazy';
     const body=document.createElement('div');
     const h=document.createElement('h3');h.textContent=item.title||'Sans titre';
-    const meta=document.createElement('p');meta.textContent='Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'');
+    const meta=document.createElement('p');meta.textContent='Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP : '+item.submitter_ip:'');
     const desc=document.createElement('p');desc.textContent=item.description||'Aucune description.';
     const actions=document.createElement('div');actions.className='actions';
     const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent='🗑️ Supprimer de la galerie';
     remove.addEventListener('click',()=>{if(confirm('Supprimer définitivement cette photo de la galerie?'))deletePublishedPhoto(item,remove)});
-    actions.append(remove);body.append(h,meta,desc,actions);card.append(img,body);list.append(card);
+    actions.append(remove);addBanButton(actions,item);body.append(h,meta,desc,actions);card.append(img,body);list.append(card);
   }
 }
 document.getElementById('refreshPublishedPhotos').addEventListener('click',loadPublishedPhotos);
@@ -193,7 +207,8 @@ async function loadPendingPosts(){
   const list=document.getElementById('postQueueList');
   list.replaceChildren();
   const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
-  const {data,error}=await client.from('community_posts').select('id,pseudo,category,title,message,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(50);
+  let {data,error}=await client.from('community_posts').select('id,pseudo,category,title,message,created_at,submitter_ip').eq('status','pending').order('created_at',{ascending:true}).limit(50);
+  if(error)({data,error}=await client.from('community_posts').select('id,pseudo,category,title,message,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(50));
   list.replaceChildren();
   if(error){
     const p=document.createElement('p');p.className='sub';p.textContent='La file des messages n’est pas encore installée dans Supabase, ou elle est temporairement indisponible.';list.append(p);return;
@@ -205,14 +220,14 @@ async function loadPendingPosts(){
     const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
     const body=document.createElement('div');
     const h=document.createElement('h3');h.textContent=item.title||'Sans titre';
-    const meta=document.createElement('p');meta.textContent='Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'');
+    const meta=document.createElement('p');meta.textContent='Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP : '+item.submitter_ip:'');
     const msg=document.createElement('p');msg.textContent=item.message;msg.style.whiteSpace='pre-wrap';
     const actions=document.createElement('div');actions.className='actions';
     const approve=document.createElement('button');approve.type='button';approve.className='approve';approve.textContent='✅ Approuver';
     approve.addEventListener('click',()=>reviewPost(item,'approved',approve));
     const reject=document.createElement('button');reject.type='button';reject.className='reject';reject.textContent='Refuser';
     reject.addEventListener('click',()=>{if(confirm('Refuser ce message?'))reviewPost(item,'rejected',reject)});
-    actions.append(approve,reject);body.append(h,meta,msg,actions);card.append(body);list.append(card);
+    actions.append(approve,reject);addBanButton(actions,item);body.append(h,meta,msg,actions);card.append(body);list.append(card);
   }
 }
 document.getElementById('refreshPosts').addEventListener('click',loadPendingPosts);
@@ -229,7 +244,8 @@ async function loadPublishedPosts(){
   const list=document.getElementById('publishedPostList');
   list.replaceChildren();
   const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
-  const {data,error}=await client.from('community_posts').select('id,pseudo,category,title,message,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(50);
+  let {data,error}=await client.from('community_posts').select('id,pseudo,category,title,message,created_at,submitter_ip').eq('status','approved').order('created_at',{ascending:false}).limit(50);
+  if(error)({data,error}=await client.from('community_posts').select('id,pseudo,category,title,message,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(50));
   list.replaceChildren();
   if(error){
     const p=document.createElement('p');p.className='sub';p.textContent='Les messages publiés sont temporairement indisponibles.';list.append(p);return;
@@ -241,12 +257,12 @@ async function loadPublishedPosts(){
     const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
     const body=document.createElement('div');
     const h=document.createElement('h3');h.textContent=item.title||'Sans titre';
-    const meta=document.createElement('p');meta.textContent='Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'');
+    const meta=document.createElement('p');meta.textContent='Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP : '+item.submitter_ip:'');
     const msg=document.createElement('p');msg.textContent=item.message;msg.style.whiteSpace='pre-wrap';
     const actions=document.createElement('div');actions.className='actions';
     const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent='🗑️ Supprimer de la communauté';
     remove.addEventListener('click',()=>{if(confirm('Supprimer définitivement ce commentaire de la communauté?'))deletePublishedPost(item,remove)});
-    actions.append(remove);body.append(h,meta,msg,actions);card.append(body);list.append(card);
+    actions.append(remove);addBanButton(actions,item);body.append(h,meta,msg,actions);card.append(body);list.append(card);
   }
 }
 document.getElementById('refreshPublishedPosts').addEventListener('click',loadPublishedPosts);
@@ -263,7 +279,8 @@ async function loadTeamApplications(){
   const list=document.getElementById('teamApplicationList');
   list.replaceChildren();
   const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
-  const {data,error}=await client.from('team_applications').select('id,pseudo,email,desired_role,availability,experience,motivation,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(50);
+  let {data,error}=await client.from('team_applications').select('id,pseudo,email,desired_role,availability,experience,motivation,created_at,submitter_ip').eq('status','pending').order('created_at',{ascending:true}).limit(50);
+  if(error)({data,error}=await client.from('team_applications').select('id,pseudo,email,desired_role,availability,experience,motivation,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(50));
   list.replaceChildren();
   if(error){
     const p=document.createElement('p');p.className='sub';p.textContent='Les candidatures sont temporairement indisponibles.';list.append(p);return;
@@ -275,7 +292,7 @@ async function loadTeamApplications(){
     const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
     const body=document.createElement('div');
     const h=document.createElement('h3');h.textContent=item.pseudo+' — '+(TEAM_ROLE_LABELS[item.desired_role]||item.desired_role);
-    const meta=document.createElement('p');meta.textContent=(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+' • Disponibilités : '+item.availability;
+    const meta=document.createElement('p');meta.textContent=(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+' • Disponibilités : '+item.availability+(item.submitter_ip?' • IP : '+item.submitter_ip:'');
     const contact=document.createElement('p');const mail=document.createElement('a');mail.href='mailto:'+encodeURIComponent(item.email);mail.textContent='✉️ '+item.email;contact.append(mail);
     const motivation=document.createElement('p');motivation.textContent=item.motivation;motivation.style.whiteSpace='pre-wrap';
     body.append(h,meta,contact,motivation);
@@ -285,10 +302,89 @@ async function loadTeamApplications(){
     const reject=document.createElement('button');reject.type='button';reject.className='reject';reject.textContent='Refuser';
     approve.addEventListener('click',()=>reviewTeamApplication(item,'approved',approve));
     reject.addEventListener('click',()=>{if(confirm('Refuser cette candidature?'))reviewTeamApplication(item,'rejected',reject)});
-    actions.append(approve,reject);body.append(actions);card.append(body);list.append(card);
+    actions.append(approve,reject);addBanButton(actions,item);body.append(actions);card.append(body);list.append(card);
   }
 }
 document.getElementById('refreshTeamApplications').addEventListener('click',loadTeamApplications);
+
+async function createBan(payload){
+  const {error}=await client.from('member_bans').insert({...payload,created_by:currentUserId});
+  if(error)throw error;
+  await loadBans();
+}
+async function banFromSubmission(item,button){
+  const reason=prompt('Raison du bannissement de '+item.pseudo+'?','Comportement inapproprié');
+  if(reason===null)return;
+  if(reason.trim().length<3){alert('Écris une raison d’au moins 3 caractères.');return}
+  if(!confirm('Bannir définitivement '+item.pseudo+(item.submitter_ip?' et son adresse IP '+item.submitter_ip:'')+'?'))return;
+  button.disabled=true;
+  try{
+    await createBan({pseudo:item.pseudo,email:item.email||null,ip_address:item.submitter_ip||null,reason:reason.trim(),expires_at:null});
+    dashboardStatus.textContent='🚫 '+item.pseudo+' est maintenant banni.';
+  }catch(error){
+    dashboardStatus.textContent='Le bannissement n’a pas fonctionné. Vérifie que le script des bannissements est installé dans Supabase.';
+    button.disabled=false;
+  }
+}
+function addBanButton(actions,item){
+  const ban=document.createElement('button');ban.type='button';ban.className='reject';ban.textContent='🚫 Bannir';
+  ban.addEventListener('click',()=>banFromSubmission(item,ban));
+  actions.append(ban);
+}
+async function unbanMember(item,button){
+  if(!confirm('Débannir ce membre?'))return;
+  button.disabled=true;
+  const {error}=await client.from('member_bans').update({active:false}).eq('id',item.id);
+  if(error){dashboardStatus.textContent='Le débannissement n’a pas fonctionné. Actualise la liste et réessaie.';button.disabled=false;return}
+  dashboardStatus.textContent='✅ Membre débanni.';
+  await loadBans();
+}
+async function loadBans(){
+  const list=document.getElementById('banList');
+  list.replaceChildren();
+  const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
+  const {data,error}=await client.from('member_bans').select('id,pseudo,email,ip_address,reason,active,expires_at,created_at').eq('active',true).order('created_at',{ascending:false}).limit(100);
+  list.replaceChildren();
+  if(error){
+    const p=document.createElement('p');p.className='sub';p.textContent='Les bannissements sont temporairement indisponibles. Le script SQL des bannissements doit être installé dans Supabase.';list.append(p);return;
+  }
+  const active=(data||[]).filter(item=>!item.expires_at||new Date(item.expires_at)>new Date());
+  if(!active.length){
+    const p=document.createElement('p');p.className='sub';p.textContent='Aucun membre banni pour le moment.';list.append(p);return;
+  }
+  for(const item of active){
+    const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
+    const body=document.createElement('div');
+    const h=document.createElement('h3');h.textContent='🚫 '+(item.pseudo||item.email||item.ip_address||'Membre banni');
+    const meta=document.createElement('p');
+    meta.textContent=[item.email?'Courriel : '+item.email:'',item.ip_address?'IP : '+item.ip_address:'',item.expires_at?'Jusqu’au '+new Date(item.expires_at).toLocaleString('fr-CA'):'Permanent'].filter(Boolean).join(' • ');
+    const reason=document.createElement('p');reason.textContent='Raison : '+item.reason;
+    const actions=document.createElement('div');actions.className='actions';
+    const unban=document.createElement('button');unban.type='button';unban.className='approve';unban.textContent='✅ Débannir';
+    unban.addEventListener('click',()=>unbanMember(item,unban));
+    actions.append(unban);body.append(h,meta,reason,actions);card.append(body);list.append(card);
+  }
+}
+document.getElementById('refreshBans').addEventListener('click',loadBans);
+document.getElementById('banForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const pseudo=document.getElementById('banPseudo').value.trim()||null;
+  const email=document.getElementById('banEmail').value.trim()||null;
+  const ip=document.getElementById('banIp').value.trim()||null;
+  const reason=document.getElementById('banReason').value.trim();
+  const days=document.getElementById('banDuration').value;
+  if(!pseudo&&!email&&!ip){dashboardStatus.textContent='Écris au moins un pseudo, un courriel ou une adresse IP à bannir.';return}
+  const submit=document.getElementById('banSubmit');submit.disabled=true;
+  try{
+    await createBan({pseudo,email,ip_address:ip,reason,expires_at:days?new Date(Date.now()+Number(days)*86400000).toISOString():null});
+    event.target.reset();
+    dashboardStatus.textContent='🚫 Membre banni.';
+  }catch(error){
+    dashboardStatus.textContent='Le bannissement n’a pas fonctionné. Vérifie l’adresse IP et que le script SQL des bannissements est installé.';
+  }
+  submit.disabled=false;
+});
+
 
 
 document.getElementById('loginForm').addEventListener('submit',async event=>{

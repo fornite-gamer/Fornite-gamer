@@ -50,3 +50,8 @@ Communauté indépendante de fans — non affiliée à Epic Games.
 ## Section Équipe et candidatures
 
 La section « Notre équipe » présente l’administrateur et les rôles recherchés. Le formulaire « Rejoindre l’équipe » envoie des candidatures privées dans `public.team_applications`; seuls les comptes admin et modérateur peuvent les lire dans `admin.html`, sous « Candidatures pour l’équipe ». Approuver une candidature ne crée pas automatiquement un compte : l’administrateur doit ensuite contacter la personne et créer son accès dans Supabase si elle est retenue. Le schéma à installer une fois se trouve dans `supabase/team.sql`.
+
+
+## Bannissement de membres
+
+Dans `admin.html`, la section « Membres bannis » permet de bloquer un pseudo, un courriel ou une adresse IP, temporairement ou de façon permanente, puis de débannir. Les nouveaux envois de photos, messages communautaires et candidatures enregistrent l’adresse IP de connexion dans `submitter_ip`, visible seulement par l’équipe; les boutons « Bannir » des files de modération utilisent le pseudo et l’IP de l’envoi. Le schéma à installer une fois se trouve dans `supabase/bans.sql`. Une IP peut être partagée ou changer, et un VPN peut la masquer : le bannissement par IP complète donc la modération, sans la remplacer.
