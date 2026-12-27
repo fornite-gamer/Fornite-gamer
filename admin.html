@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#03112d">
+<meta name="robots" content="noindex,nofollow">
+<title>Espace équipe | Fortnite Gamer</title>
+<style>
+:root{--bg:#020817;--panel:#071a39;--cyan:#47eaff;--white:#f5fbff;--muted:#a9c8e8;--gold:#ffd45a;--violet:#c39aff;--line:#38bfff66}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#0758b8 0,#061735 38%,var(--bg) 78%);color:var(--white);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}.wrap{max-width:920px;margin:auto;padding:28px 18px 60px}.brand{font-weight:1000;letter-spacing:1.2px;text-decoration:none}.brand span{color:var(--cyan)}
+.card{margin-top:28px;padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#0b2c5bee,#04132bee);box-shadow:0 0 28px #007bff33}
+h1{margin:8px 0;font-size:clamp(32px,7vw,56px);line-height:1;text-shadow:0 0 22px #00aaff88}.sub{color:var(--muted)}
+.field{margin:16px 0}.field label{display:block;font-weight:800;margin-bottom:6px}
+input{width:100%;padding:13px;border-radius:11px;border:1px solid #398dcc;background:#03132b;color:white;font:inherit}
+input:focus{outline:2px solid #32cfff;box-shadow:0 0 15px #00aaff55}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #4adfff;border-radius:12px;padding:12px 17px;background:linear-gradient(110deg,#0759c9,#00aeea);color:white;font:inherit;font-weight:850;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;cursor:wait}.secondary{background:#17345a}.status{min-height:26px;color:#baf5ff;font-weight:700}.error{color:#ffb3ba}
+.badge{display:inline-block;padding:6px 12px;border-radius:99px;border:1px solid var(--gold);color:#ffe58c;font-weight:900}.badge.moderator{border-color:var(--violet);color:#e1caff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.action{padding:18px;border:1px solid var(--line);border-radius:16px;background:#04132b}.action h2{margin:0 0 8px;font-size:21px}.action p{color:var(--muted)}
+.hidden{display:none!important}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.card{padding:20px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="brand" href="./">⚡ FORTNITE <span>GAMER</span></a>
+<section class="card" id="loginCard">
+<span class="badge">ESPACE ÉQUIPE</span>
+<h1>Connexion admin / modérateur</h1>
+<p class="sub">Utilise le courriel et le mot de passe de ton compte d’équipe. Les inscriptions publiques ne sont pas offertes ici.</p>
+<form id="loginForm">
+<div class="field"><label for="email">Courriel</label><input id="email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" required></div>
+<button id="loginButton" type="submit">Se connecter</button>
+<p class="status" id="loginStatus" role="status"></p>
+</form>
+</section>
+<section class="card hidden" id="dashboardCard">
+<div class="row"><div><span class="badge" id="roleBadge">ÉQUIPE</span><h1 id="welcomeTitle">Bienvenue</h1><p class="sub" id="profileLine"></p></div><button class="secondary" id="logoutButton" type="button">Se déconnecter</button></div>
+<div class="grid">
+<article class="action"><h2>🛡️ Modération</h2><p>Vérifie les photos et vidéos proposées par la communauté.</p><a class="btn" href="https://github.com/fornite-gamer/Fornite-gamer/issues" target="_blank" rel="noopener">Voir les demandes</a></article>
+<article class="action"><h2>🎮 Galerie</h2><p>Consulte la galerie publique et ses catégories.</p><a class="btn" href="./#galerie">Ouvrir la galerie</a></article>
+<article class="action hidden" id="adminAction"><h2>👑 Administration du site</h2><p>Gère les fichiers du site et la galerie approuvée dans GitHub.</p><a class="btn" href="https://github.com/fornite-gamer/Fornite-gamer" target="_blank" rel="noopener">Ouvrir le dépôt</a></article>
+<article class="action hidden" id="databaseAction"><h2>🗄️ Base de données</h2><p>Gère les comptes et les rôles de l’équipe dans Supabase.</p><a class="btn" href="https://supabase.com/dashboard" target="_blank" rel="noopener">Ouvrir Supabase</a></article>
+</div>
+<p class="status" id="dashboardStatus" role="status"></p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://bnwehnmiucxeddrzhidm.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_IPsj-G6jALrsONkBpc042w_cPp1NXif';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const loginCard=document.getElementById('loginCard'),dashboardCard=document.getElementById('dashboardCard');
+const loginStatus=document.getElementById('loginStatus'),dashboardStatus=document.getElementById('dashboardStatus');
+async function showSession(session){
+  if(!session){loginCard.classList.remove('hidden');dashboardCard.classList.add('hidden');return}
+  loginStatus.textContent='Vérification du rôle…';
+  const {data:profile,error}=await client.from('profiles').select('email,display_name,role').eq('id',session.user.id).maybeSingle();
+  if(error||!profile||!['admin','moderator'].includes(profile.role)){
+    loginCard.classList.remove('hidden');dashboardCard.classList.add('hidden');
+    loginStatus.className='status error';
+    loginStatus.textContent='Ce compte est connecté, mais aucun rôle admin ou modérateur ne lui est assigné. Demande à l’administrateur de vérifier la table profiles.';
+    return;
+  }
+  loginStatus.textContent='';loginStatus.className='status';
+  loginCard.classList.add('hidden');dashboardCard.classList.remove('hidden');
+  const isAdmin=profile.role==='admin';
+  const badge=document.getElementById('roleBadge');
+  badge.textContent=isAdmin?'👑 ADMINISTRATEUR':'🛡️ MODÉRATEUR';
+  badge.classList.toggle('moderator',!isAdmin);
+  document.getElementById('welcomeTitle').textContent='Bienvenue'+(profile.display_name?', '+profile.display_name:'');
+  document.getElementById('profileLine').textContent=profile.email||session.user.email||'';
+  document.getElementById('adminAction').classList.toggle('hidden',!isAdmin);
+  document.getElementById('databaseAction').classList.toggle('hidden',!isAdmin);
+}
+document.getElementById('loginForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const button=document.getElementById('loginButton');
+  button.disabled=true;loginStatus.className='status';loginStatus.textContent='Connexion en cours…';
+  const email=document.getElementById('email').value.trim();
+  const password=document.getElementById('password').value;
+  const {data,error}=await client.auth.signInWithPassword({email,password});
+  button.disabled=false;
+  if(error){loginStatus.className='status error';loginStatus.textContent='Connexion refusée. Vérifie ton courriel et ton mot de passe.';return}
+  document.getElementById('password').value='';
+  await showSession(data.session);
+});
+document.getElementById('logoutButton').addEventListener('click',async()=>{
+  await client.auth.signOut();
+  dashboardStatus.textContent='';
+  await showSession(null);
+});
+client.auth.getSession().then(({data})=>showSession(data.session));
+client.auth.onAuthStateChange((_event,session)=>{if(!session)showSession(null)});
+</script>
+</body>
+</html>
