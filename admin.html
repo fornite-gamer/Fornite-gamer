@@ -46,6 +46,7 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <article class="action hidden" id="databaseAction"><h2>🗄️ Base de données</h2><p>Gère les comptes et les rôles de l’équipe dans Supabase.</p><a class="btn" href="https://supabase.com/dashboard" target="_blank" rel="noopener">Ouvrir Supabase</a></article>
 </div>
 <div class="queue" id="photoQueue"><div class="row"><div><h2>📸 Photos en attente</h2><p class="sub">Approuve seulement les photos appropriées pour la galerie publique.</p></div><button class="secondary" id="refreshPhotos" type="button">Actualiser</button></div><div class="queue-list" id="photoQueueList"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="postQueue"><div class="row"><div><h2>💬 Messages en attente</h2><p class="sub">Approuve seulement les moments de jeu appropriés pour la page communauté.</p></div><button class="secondary" id="refreshPosts" type="button">Actualiser</button></div><div class="queue-list" id="postQueueList"><p class="sub">Chargement…</p></div></div>
 <p class="status" id="dashboardStatus" role="status"></p>
 </section>
 </main>
@@ -78,6 +79,7 @@ async function showSession(session){
   document.getElementById('databaseAction').classList.toggle('hidden',!isAdmin);
   currentUserId=session.user.id;
   await loadPendingPhotos();
+  await loadPendingPosts();
 }
 
 let currentUserId=null;
@@ -127,6 +129,42 @@ async function loadPendingPhotos(){
   }
 }
 document.getElementById('refreshPhotos').addEventListener('click',loadPendingPhotos);
+
+async function reviewPost(item,decision,button){
+  button.disabled=true;
+  dashboardStatus.textContent=decision==='approved'?'Approbation du message en cours…':'Refus du message en cours…';
+  const {error}=await client.from('community_posts').update({status:decision,reviewed_at:new Date().toISOString(),reviewed_by:currentUserId}).eq('id',item.id).eq('status','pending');
+  if(error){dashboardStatus.textContent='La modération du message n’a pas fonctionné. Actualise la liste et réessaie.';button.disabled=false;return}
+  dashboardStatus.textContent=decision==='approved'?'✅ Message approuvé et publié dans la communauté.':'Message refusé.';
+  await loadPendingPosts();
+}
+async function loadPendingPosts(){
+  const list=document.getElementById('postQueueList');
+  list.replaceChildren();
+  const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
+  const {data,error}=await client.from('community_posts').select('id,pseudo,category,title,message,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(50);
+  list.replaceChildren();
+  if(error){
+    const p=document.createElement('p');p.className='sub';p.textContent='La file des messages n’est pas encore installée dans Supabase, ou elle est temporairement indisponible.';list.append(p);return;
+  }
+  if(!data||!data.length){
+    const p=document.createElement('p');p.className='sub';p.textContent='Aucun message en attente. Beau travail! 🎉';list.append(p);return;
+  }
+  for(const item of data){
+    const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
+    const body=document.createElement('div');
+    const h=document.createElement('h3');h.textContent=item.title||'Sans titre';
+    const meta=document.createElement('p');meta.textContent='Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'');
+    const msg=document.createElement('p');msg.textContent=item.message;msg.style.whiteSpace='pre-wrap';
+    const actions=document.createElement('div');actions.className='actions';
+    const approve=document.createElement('button');approve.type='button';approve.className='approve';approve.textContent='✅ Approuver';
+    approve.addEventListener('click',()=>reviewPost(item,'approved',approve));
+    const reject=document.createElement('button');reject.type='button';reject.className='reject';reject.textContent='Refuser';
+    reject.addEventListener('click',()=>{if(confirm('Refuser ce message?'))reviewPost(item,'rejected',reject)});
+    actions.append(approve,reject);body.append(h,meta,msg,actions);card.append(body);list.append(card);
+  }
+}
+document.getElementById('refreshPosts').addEventListener('click',loadPendingPosts);
 document.getElementById('loginForm').addEventListener('submit',async event=>{
   event.preventDefault();
   const button=document.getElementById('loginButton');

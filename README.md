@@ -33,6 +33,13 @@ https://fornite-gamer.github.io/Fornite-gamer/
 - Un admin ou un modérateur approuve ou refuse chaque photo dans `admin.html`. Seules les photos `approved` sont chargées dans la galerie publique; une photo refusée est supprimée du stockage.
 - Le schéma, le bucket et les règles RLS sont dans `supabase/photos.sql`, à exécuter après `supabase/schema.sql`.
 
+## Page communauté
+
+- `communaute.html` permet à tout le monde d’écrire un moment de jeu (pseudo, type, titre et message), sans compte.
+- Les messages sont inscrits dans `community_posts` avec le statut `pending`, puis approuvés ou refusés par l’équipe dans `admin.html`.
+- Seuls les messages `approved` apparaissent publiquement sur la page communauté.
+- Le schéma et les règles RLS sont dans `supabase/community.sql`, à exécuter après `supabase/schema.sql`.
+
 ## Sécurité
 
 Ne publie jamais de mot de passe, de clé privée ou d’information personnelle dans ce dépôt. L’accès d’administration et de modération dépend des permissions GitHub.
