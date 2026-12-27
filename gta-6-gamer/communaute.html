@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#03112d">
+<meta name="description" content="Communauté GTA 6 Gamer — écris et partage tes moments de jeu avec les autres joueurs.">
+<title>Communauté | GTA 6 Gamer</title>
+<style>
+:root{--bg:#020817;--panel:#071a39;--cyan:#47eaff;--white:#f5fbff;--muted:#a9c8e8;--gold:#ffd45a;--violet:#c39aff;--line:#38bfff66}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#0758b8 0,#061735 38%,var(--bg) 78%);color:var(--white);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}.wrap{max-width:1100px;margin:auto;padding:24px 18px 60px}
+header{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.brand{font-weight:1000;letter-spacing:1.2px;text-decoration:none;font-size:22px}.brand span{color:var(--cyan)}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{padding:8px 12px;border:1px solid #237bc866;border-radius:9px;background:#071b39;text-decoration:none;font-weight:800;font-size:14px}
+.hero{text-align:center;padding:54px 18px 34px}.eyebrow{display:inline-block;padding:6px 13px;border:1px solid #55dfff;border-radius:99px;background:#031d43aa;color:#baf5ff;font-size:12px;font-weight:900;letter-spacing:2px}
+h1{font-size:clamp(42px,8vw,78px);line-height:.95;margin:18px 0 12px;text-shadow:0 0 24px #00aaff88}h1 span{color:var(--cyan)}
+.hero p{color:#c6e3ff;max-width:680px;margin:auto}
+.card{border:1px solid var(--line);border-radius:20px;padding:24px;background:linear-gradient(145deg,#0b2c5bee,#04132bee);box-shadow:0 0 24px #007bff22}
+.layout{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}
+h2{margin:0 0 8px;font-size:28px}.sub{color:var(--muted)}
+.field{margin:14px 0}.field label{display:block;font-weight:800;margin-bottom:6px}
+input,textarea,select{width:100%;padding:12px 13px;border-radius:10px;background:#03132b;color:white;border:1px solid #398dcc;font:inherit}
+textarea{min-height:150px;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid #32cfff;box-shadow:0 0 15px #00aaff55}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #4adfff;border-radius:12px;padding:12px 17px;background:linear-gradient(110deg,#0759c9,#00aeea);color:white;font:inherit;font-weight:850;cursor:pointer}
+button:hover{filter:brightness(1.15)}button:disabled{opacity:.6;cursor:wait}
+.check{display:flex;gap:10px;align-items:flex-start;margin:14px 0;color:#dff7ff}.check input{width:auto;margin-top:4px;flex:0 0 auto}
+.status{min-height:26px;color:#baf5ff;font-weight:700}.hide{display:none!important}
+.posts{display:grid;gap:14px}.post{border:1px solid var(--line);border-radius:17px;padding:19px;background:linear-gradient(145deg,#0b2c5bd9,#04132bee)}
+.post h3{margin:8px 0;color:#ffe35f;font-size:21px}.post p{color:#d5e9ff;white-space:pre-wrap;overflow-wrap:anywhere}
+.tag{display:inline-block;padding:5px 10px;border:1px solid #38bfff88;border-radius:99px;color:#baf5ff;font-size:12px;font-weight:800}
+.meta{font-size:13px;color:#9dbbdd}.rules{margin-top:18px}.rules li{margin:6px 0;color:#c1d8f3}
+footer{text-align:center;color:#9bb8d8;padding:30px 18px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.card{padding:19px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<a class="brand" href="./">🌴 GTA <span>6 GAMER</span></a>
+<nav aria-label="Navigation">
+<a href="./">⌂ Accueil</a><a href="./#actualites">📰 Actualités</a><a href="./#classement">👑 Classement</a><a href="./#evenements">🏆 Événements</a><a href="./#teams">🤝 Teams</a><a href="./#galerie">🎮 Galerie</a><a href="./#abonnement">⭐ Abonnement</a><a href="./#ajouter-photo">📸 Ajouter photo</a><a href="chat.html">💬 Chat</a><a href="./#equipe">🛡️ Équipe</a><a href="../admin.html">🔐 Admin</a>
+</nav>
+</header>
+<section class="hero">
+<span class="eyebrow">👥 PAGE COMMUNAUTÉ</span>
+<h1>Raconte ton <span>moment de jeu</span></h1>
+<p>Tout le monde peut écrire sa victoire, son anecdote, son astuce ou sa création. Les messages sont vérifiés par l’équipe avant d’apparaître ici.</p>
+</section>
+<div class="layout">
+<section class="card">
+<h2>✍️ Écris ton moment</h2>
+<p class="sub">Pas besoin de compte. Utilise ton pseudo GTA 6.</p>
+<form id="postForm">
+<div class="field"><label for="pseudo">Ton pseudo GTA 6</label><input id="pseudo" maxlength="40" minlength="2" required autocomplete="nickname" placeholder="Ex. Sylverstart"></div>
+<div class="field"><label for="category">Type de moment</label><select id="category" required>
+<option value="victoire">🏆 Victoire</option>
+<option value="anecdote">😄 Anecdote</option>
+<option value="astuce">💡 Astuce</option>
+<option value="creation">🌌 Création</option>
+<option value="question">❓ Question</option>
+</select></div>
+<div class="field"><label for="title">Titre</label><input id="title" maxlength="80" minlength="3" required placeholder="Ex. Ma première victoire royale en solo"></div>
+<div class="field"><label for="message">Ton moment de jeu</label><textarea id="message" maxlength="1000" minlength="10" required placeholder="Raconte ce qui s’est passé dans ta game…"></textarea></div>
+<div class="hide" aria-hidden="true"><label for="website">Ne pas remplir</label><input id="website" tabindex="-1" autocomplete="off"></div>
+<label class="check"><input id="consent" type="checkbox" required><span>Je respecte les autres joueurs, je ne partage pas d’information personnelle et je comprends que mon message sera vérifié avant publication.</span></label>
+<button id="postSubmit" type="submit">👥 Envoyer mon moment</button>
+<p class="status" id="postStatus" role="status"></p>
+</form>
+<div class="rules">
+<h2>🤝 Règles simples</h2>
+<ul>
+<li>Sois respectueux avec tous les joueurs.</li>
+<li>Pas d’insultes, de harcèlement ou de triche.</li>
+<li>Ton adresse IP peut être enregistrée pour la modération et la sécurité. Ne partage jamais ton mot de passe ou tes informations personnelles.</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>💬 Moments de la communauté</h2>
+<p class="sub">Les derniers messages approuvés par l’équipe.</p>
+<div class="posts" id="postsList" aria-live="polite"><article class="post"><p>Chargement des moments…</p></article></div>
+</section>
+</div>
+</main>
+<footer><strong>⚡ FORTNITE GAMER</strong> — Communauté indépendante de fans, site de fans non officiel, non affilié à Rockstar Games ni à Take-Two Interactive.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://bnwehnmiucxeddrzhidm.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_IPsj-G6jALrsONkBpc042w_cPp1NXif';
+const client=window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
+const CATEGORIES={victoire:'🏆 Victoire',anecdote:'😄 Anecdote',astuce:'💡 Astuce',creation:'🌌 Création',question:'❓ Question'};
+const postsList=document.getElementById('postsList'),postStatus=document.getElementById('postStatus');
+function emptyPost(text){const card=document.createElement('article');card.className='post';const p=document.createElement('p');p.textContent=text;card.append(p);return card}
+async function loadPosts(){
+  postsList.replaceChildren(emptyPost('Chargement des moments…'));
+  if(!client){postsList.replaceChildren(emptyPost('La communauté n’est pas disponible pour le moment.'));return}
+  const {data,error}=await client.from('community_posts').select('pseudo,category,title,message,created_at').eq('site','gta6').eq('status','approved').order('created_at',{ascending:false}).limit(50);
+  if(error){postsList.replaceChildren(emptyPost('La page communauté est en préparation. Reviens bientôt!'));return}
+  if(!data||!data.length){postsList.replaceChildren(emptyPost('Aucun moment publié pour le moment. Sois la première personne à raconter ta game! 🎮'));return}
+  postsList.replaceChildren();
+  for(const item of data){
+    const card=document.createElement('article');card.className='post';
+    const tag=document.createElement('span');tag.className='tag';tag.textContent=CATEGORIES[item.category]||'👥 Communauté';
+    const h=document.createElement('h3');h.textContent=item.title;
+    const p=document.createElement('p');p.textContent=item.message;
+    const meta=document.createElement('p');meta.className='meta';
+    meta.textContent='Par '+item.pseudo+(item.created_at?' • '+new Date(item.created_at).toLocaleDateString('fr-CA'):'');
+    card.append(tag,h,p,meta);postsList.append(card);
+  }
+}
+document.getElementById('postForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const form=event.currentTarget,button=document.getElementById('postSubmit');
+  if(document.getElementById('website').value){postStatus.textContent='Merci! Ton moment a été envoyé en modération.';form.reset();return}
+  if(!client){postStatus.textContent='Le service d’envoi n’est pas disponible pour le moment.';return}
+  button.disabled=true;postStatus.textContent='Envoi de ton moment en cours…';
+  const {error}=await client.from('community_posts').insert({
+    pseudo:document.getElementById('pseudo').value.trim(),
+    category:document.getElementById('category').value,
+    title:document.getElementById('title').value.trim(),
+    message:document.getElementById('message').value.trim(),
+    site:'gta6',status:'pending'
+  });
+  button.disabled=false;
+  if(error){postStatus.textContent='L’envoi n’a pas fonctionné. Vérifie ta connexion et réessaie.';return}
+  form.reset();
+  postStatus.textContent='✅ Merci! Ton moment a été envoyé. Il apparaîtra ici après approbation par l’équipe.';
+});
+loadPosts();
+</script>
+</body>
+</html>

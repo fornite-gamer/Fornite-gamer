@@ -105,7 +105,7 @@ function renderMessages(items){
 }
 async function loadMessages(first=false){
   if(!client){renderMessages([]);status.textContent='Le chat est en préparation. Reviens bientôt.';return}
-  const {data,error}=await client.from('chat_messages').select('id,pseudo,message,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(50);
+  const {data,error}=await client.from('chat_messages').select('id,pseudo,message,created_at').eq('site','fortnite').eq('status','approved').order('created_at',{ascending:false}).limit(50);
   if(error){
     if(first){renderMessages([]);status.textContent='Le chat est en préparation. Reviens bientôt.'}
     return;
@@ -122,7 +122,7 @@ document.getElementById('chatForm').addEventListener('submit',async event=>{
   const button=document.getElementById('sendButton');
   button.disabled=true;status.textContent='Envoi du message…';
   const pseudo=pseudoInput.value.trim();
-  const {error}=await client.from('chat_messages').insert({pseudo,message:messageInput.value.trim(),status:'approved'});
+  const {error}=await client.from('chat_messages').insert({pseudo,message:messageInput.value.trim(),site:'fortnite',status:'approved'});
   button.disabled=false;
   if(error){status.textContent='Ton message n’a pas pu être envoyé. Vérifie ton pseudo et réessaie.';return}
   lastSentAt=now;

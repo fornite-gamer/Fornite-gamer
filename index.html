@@ -134,7 +134,7 @@ const galleryGrid=document.getElementById('galleryGrid');
 function safeMediaUrl(value){if(typeof value!=='string')return null;const url=value.trim();if(url.startsWith('https://'))return url;if(/^[a-zA-Z0-9._~!$&'()*+,;=:@%/-]+$/.test(url)&&!url.startsWith('//')&&!url.includes('..'))return url;return null}
 function placeholder(icon,title,text){const card=document.createElement('article');card.className='card feature';const slot=document.createElement('div');slot.className='slot';slot.textContent=icon;const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=text;card.append(slot,h,p);return card}
 function renderGallery(){galleryGrid.replaceChildren();const items=galleryItems.filter(item=>activeFilter==='all'||item.category===activeFilter);if(!items.length){if(activeFilter==='all'&&!galleryItems.length){galleryGrid.append(placeholder('⚡ Image à venir','Moments épiques','Les plus belles captures des joueurs.'),placeholder('🏆 Clip à venir','Meilleurs clips','Les actions et victoires à revoir.'),placeholder('🌌 Création à venir','Univers des joueurs','Découvre les créations de la communauté.'),placeholder('👑 À la une','Joueur vedette','Les talents de la communauté mis en avant.'))}else{const card=placeholder('🎮','Aucun média ici pour le moment','Sois la première personne à proposer un contenu dans cette catégorie.');card.classList.add('empty');galleryGrid.append(card)}return}for(const item of items){const src=safeMediaUrl(item.src);if(!src)continue;const card=document.createElement('article');card.className='card feature';const mediaBox=document.createElement('div');mediaBox.className='gallery-media';const media=document.createElement(item.type==='video'?'video':'img');media.src=src;media.loading='lazy';if(item.type==='video'){media.controls=true;media.preload='metadata'}else{media.alt=item.title||'Média de la communauté Fortnite Gamer'}mediaBox.append(media);const tag=document.createElement('span');tag.className='tag';tag.textContent=CATEGORY_LABELS[item.category]||'Communauté';const h=document.createElement('h3');h.textContent=item.title||'Sans titre';const p=document.createElement('p');p.textContent=item.description||'';const meta=document.createElement('p');meta.className='meta';meta.textContent=[item.author?'Par '+item.author:'',item.date||''].filter(Boolean).join(' • ');card.append(mediaBox,tag,h,p,meta);galleryGrid.append(card)}}
-async function loadGallery(){let localItems=[];try{const response=await fetch('gallery.json',{cache:'no-store'});if(response.ok){const data=await response.json();localItems=Array.isArray(data.items)?data.items:[]}}catch(error){}let approved=[];if(supabaseClient){try{const {data,error}=await supabaseClient.from('photo_submissions').select('pseudo,title,category,description,image_path,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(100);if(!error&&Array.isArray(data))approved=data.map(item=>({src:SUPABASE_URL+'/storage/v1/object/public/game-photos/'+item.image_path.split('/').map(encodeURIComponent).join('/'),type:'image',category:item.category,title:item.title,description:item.description||'',author:item.pseudo,date:item.created_at?new Date(item.created_at).toLocaleDateString('fr-CA'):''}))}catch(error){}}galleryItems=[...approved,...localItems];renderGallery()}
+async function loadGallery(){let localItems=[];try{const response=await fetch('gallery.json',{cache:'no-store'});if(response.ok){const data=await response.json();localItems=Array.isArray(data.items)?data.items:[]}}catch(error){}let approved=[];if(supabaseClient){try{const {data,error}=await supabaseClient.from('photo_submissions').select('id,pseudo,title,category,description,image_path,created_at').eq('site','fortnite').eq('status','approved').order('created_at',{ascending:false}).limit(100);if(!error&&Array.isArray(data))approved=data.map(item=>({src:SUPABASE_URL+'/storage/v1/object/public/game-photos/'+item.image_path.split('/').map(encodeURIComponent).join('/'),type:'image',category:item.category,title:item.title,description:item.description||'',author:item.pseudo,date:item.created_at?new Date(item.created_at).toLocaleDateString('fr-CA'):''}))}catch(error){}}galleryItems=[...approved,...localItems];renderGallery()}
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{activeFilter=button.dataset.filter;document.querySelectorAll('[data-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));renderGallery()}));
 loadGallery();
 
@@ -177,7 +177,7 @@ async function loadLeaderboard(){
   const grid=document.getElementById('leaderboardGrid');
   if(!grid)return;
   if(!supabaseClient){grid.replaceChildren(placeholder('👑','Classement bientôt disponible','Reviens bientôt pour voir les champions.'));return}
-  const {data,error}=await supabaseClient.from('leaderboard_entries').select('id,pseudo,mode,victories,eliminations,level,points,created_at').eq('status','approved').order('points',{ascending:false}).order('victories',{ascending:false}).limit(10);
+  const {data,error}=await supabaseClient.from('leaderboard_entries').select('id,pseudo,mode,victories,eliminations,level,points,created_at').eq('site','fortnite').eq('status','approved').order('points',{ascending:false}).order('victories',{ascending:false}).limit(10);
   grid.replaceChildren();
   if(error||!data||!data.length){
     const card=placeholder('👑','Aucun joueur classé pour le moment','Propose ton résultat ci-dessous pour devenir le premier champion Fortnite Gamer!');
@@ -211,6 +211,7 @@ if(leaderboardForm){
       eliminations:Number(document.getElementById('lbEliminations').value),
       level:levelValue?Number(levelValue):null,
       proof_url:document.getElementById('lbProof').value.trim()||null,
+      site:'fortnite',
       status:'pending'
     });
     submit.disabled=false;
@@ -236,7 +237,7 @@ async function loadEvents(){
   const since=new Date(Date.now()-6*60*60*1000).toISOString();
   const {data,error}=await supabaseClient.from('events')
     .select('id,title,event_type,description,starts_at,ends_at,mode,max_players,prize,rules,registration_open,pinned,created_at')
-    .eq('published',true).gte('starts_at',since)
+    .eq('site','fortnite').eq('published',true).gte('starts_at',since)
     .order('pinned',{ascending:false}).order('starts_at',{ascending:true}).limit(12);
   grid.replaceChildren();
   choice.replaceChildren();
@@ -344,7 +345,7 @@ async function loadPlayerTeams(){
   }
   const {data,error}=await supabaseClient.from('player_teams')
     .select('id,name,captain_pseudo,mode,platform,max_players,availability,description,recruiting,created_at')
-    .eq('status','approved').order('recruiting',{ascending:false}).order('created_at',{ascending:false}).limit(24);
+    .eq('site','fortnite').eq('status','approved').order('recruiting',{ascending:false}).order('created_at',{ascending:false}).limit(24);
   grid.replaceChildren();choice.replaceChildren();openPlayerTeams=[];
   if(error||!data||!data.length){
     const card=placeholder('🤝','Aucune team pour le moment','Crée la première team de joueurs Fortnite Gamer avec le formulaire ci-dessous!');
@@ -410,6 +411,7 @@ if(playerTeamForm){
       availability:document.getElementById('ptAvailability').value.trim(),
       description:document.getElementById('ptDescription').value.trim(),
       recruiting:true,
+      site:'fortnite',
       status:'pending'
     });
     submit.disabled=false;
@@ -459,6 +461,7 @@ async function loadFreeMembers(){
   }
   const {data,error}=await supabaseClient.from('free_members')
     .select('pseudo,platform,created_at')
+    .eq('site','fortnite')
     .eq('status','approved')
     .order('created_at',{ascending:false})
     .limit(24);
@@ -489,6 +492,7 @@ if(freeMemberForm){
       pseudo:document.getElementById('fmPseudo').value.trim(),
       email:document.getElementById('fmEmail').value.trim(),
       platform:document.getElementById('fmPlatform').value,
+      site:'fortnite',
       status:'pending'
     });
     submit.disabled=false;
@@ -535,6 +539,7 @@ document.getElementById('photoForm').addEventListener('submit',async event=>{
       title:document.getElementById('mediaTitle').value.trim(),
       description:document.getElementById('caption').value.trim(),
       image_path:path,
+      site:'fortnite',
       status:'pending'
     };
     const inserted=await supabaseClient.from('photo_submissions').insert(submission);
@@ -560,6 +565,7 @@ if(teamForm){teamForm.addEventListener('submit',async event=>{
     availability:document.getElementById('teamAvailability').value.trim(),
     experience:document.getElementById('teamExperience').value.trim()||null,
     motivation:document.getElementById('teamMotivation').value.trim(),
+    site:'fortnite',
     status:'pending'
   };
   const {error}=await supabaseClient.from('team_applications').insert(payload);

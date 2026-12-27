@@ -110,6 +110,16 @@
       footer{padding:2rem clamp(1rem,4vw,3rem) 2.6rem;text-align:center;color:#aebcf5;font-size:.95rem;line-height:1.65;border-top:1px solid rgba(255,255,255,.16)}
       footer strong{color:#fff} footer a{color:var(--jaune);font-weight:800}
 
+
+      .top-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.7rem}.top-actions a{background:#111;color:#fff;border:2px solid #fff;padding:.5rem .75rem;font-weight:800;text-decoration:none;transform:skewX(-8deg)}
+      .gta-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;background:linear-gradient(160deg,#16235f,#0a1238);border:3px solid #fff;box-shadow:8px 8px 0 rgba(255,255,255,.16);padding:1.4rem;margin-top:1.4rem}
+      .gta-form h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:1.7rem;margin:0}.gta-form .wide{grid-column:1/-1}.gta-form label{display:block;font-weight:800;margin-bottom:.4rem}
+      .gta-form input,.gta-form select,.gta-form textarea{width:100%;padding:.85rem;border:2px solid #7fb0ff;background:#03132b;color:#fff;font:inherit}.gta-form textarea{min-height:120px;resize:vertical}
+      .gta-form button{font:inherit;font-weight:800;cursor:pointer;min-height:52px;padding:.8rem 1.2rem;border:3px solid #fff;background:var(--jaune);color:#111;box-shadow:5px 5px 0 var(--rouge)}
+      .gta-check{display:flex;gap:.7rem;align-items:flex-start;line-height:1.5}.gta-check input{width:auto;margin-top:.25rem}.gta-status{font-weight:800;line-height:1.55}.gta-honeypot{position:absolute;left:-9999px}
+      .galerie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}.galerie-grid img{width:100%;aspect-ratio:16/10;object-fit:cover;border:3px solid #fff;background:#111}
+      .filtres{display:flex;flex-wrap:wrap;gap:.7rem;margin:1rem 0 1.4rem}.filtres button{font:inherit;font-weight:800;cursor:pointer;border:3px solid #fff;background:#111;color:#fff;padding:.65rem 1rem;transform:skewX(-8deg)}.filtres button[aria-pressed="true"]{background:var(--jaune);color:#111}
+      @media(max-width:900px){.galerie-grid{grid-template-columns:1fr 1fr}}@media(max-width:640px){.gta-form,.galerie-grid{grid-template-columns:1fr}.gta-form .wide{grid-column:auto}}
       @media(max-width:900px){.cartes,.cartes.deux{grid-template-columns:1fr 1fr}}
       @media(max-width:640px){
         .cartes,.cartes.deux{grid-template-columns:1fr}
@@ -138,12 +148,22 @@
       <nav class="nav" aria-label="Navigation principale">
         <a class="logo" href="#accueil">GTA <span>6</span><small>GAMER</small></a>
         <div class="nav-links">
-          <a href="#accueil">Accueil</a>
-          <a href="#actualites">Actualités</a>
-          <a href="#voitures-armes">Voitures et armes</a>
-          <a href="#communaute">Communauté</a>
-          <a href="#evenements">Événements</a>
-          <a href="#equipe">Équipe</a>
+          <a href="#accueil">⌂ Accueil</a>
+          <a href="#actualites">📰 Actualités</a>
+          <a href="#classement">👑 Classement</a>
+          <a href="#evenements">🏆 Événements</a>
+          <a href="#teams">🤝 Teams</a>
+          <a href="#galerie">🎮 Galerie</a>
+          <a href="#abonnement">⭐ Abonnement</a>
+          <a href="#ajouter-photo">📸 Ajouter photo</a>
+          <a href="chat.html">💬 Chat</a>
+          <a href="communaute.html">👥 Communauté</a>
+          <a href="#voitures-armes">🏎️ Voitures et armes</a>
+          <a href="#equipe">🛡️ Équipe</a>
+          <a href="#signalement">🚨 Signalement</a>
+          <a href="../admin.html">🔐 Admin</a>
+          <a href="../admin.html">🛡️ Modérateur</a>
+          <a href="../">⚡ Fortnite Gamer</a>
         </div>
       </nav>
       <div class="compteur" aria-hidden="true"><div class="vitesse" id="vitesse">0</div><div class="unite">km/h 🔥</div></div>
@@ -153,7 +173,9 @@
         <p class="slogan">Bienvenue dans la communauté des passionnés de GTA 6 : les nouvelles du jeu, les voitures, les armes, les courses et <em>des explosions partout&nbsp;!</em></p>
         <div class="actions">
           <a class="btn btn-jaune" href="#actualites"><span>📰 Voir les actualités</span></a>
-          <a class="btn btn-rouge" href="#rejoindre"><span>👥 Rejoindre la communauté</span></a>
+          <a class="btn btn-rouge" href="#abonnement"><span>🎮 Rejoindre la communauté</span></a>
+          <a class="btn btn-bleu" href="chat.html"><span>💬 Chat des membres</span></a>
+          <a class="btn btn-jaune" href="#galerie"><span>🎮 Galerie</span></a>
           <button class="btn btn-bleu" id="accelerer" type="button"><span id="accelerer-texte">🔫💥 Tout détruire</span></button>
         </div>
         <p class="astuce">👆 Clique partout sur l'image : ça explose&nbsp;!</p>
@@ -220,45 +242,188 @@
 
       <section class="wrap" id="communaute">
         <h2>👥 La <span>communauté</span></h2>
-        <p class="intro">GTA 6 Gamer, c'est d'abord des joueurs qui partagent leurs moments. Voici les espaces qu'on prépare pour jouer, discuter et se retrouver.</p>
+        <p class="intro">GTA 6 Gamer, c'est d'abord des joueurs qui partagent leurs moments. Voici les espaces pour jouer, discuter et se retrouver.</p>
         <div class="cartes">
-          <article class="carte bleue"><span class="etiquette">📸 À venir</span><div class="picto" aria-hidden="true">📸</div><h3>Moments de jeu et photos</h3><p>Vos plus belles captures, vos cascades impossibles et vos explosions les plus spectaculaires, partagées avec la communauté.</p></article>
-          <article class="carte rouge"><span class="etiquette">💬 À venir</span><div class="picto" aria-hidden="true">💬</div><h3>Chat des membres</h3><p>Un endroit pour jaser en direct, organiser une partie et accueillir les nouveaux joueurs.</p></article>
-          <article class="carte jaune"><span class="etiquette">🤝 À venir</span><div class="picto" aria-hidden="true">🤝</div><h3>Teams de joueurs</h3><p>Forme ta team ou rejoins-en une qui recrute, pour rouler, courir et relever des défis ensemble.</p><a class="lien" href="#rejoindre">Je veux une team →</a></article>
+          <article class="carte bleue"><span class="etiquette">📸 Galerie</span><div class="picto" aria-hidden="true">📸</div><h3>Moments de jeu et photos</h3><p>Vos plus belles captures, vos cascades impossibles et vos explosions les plus spectaculaires, partagées avec la communauté.</p><a class="lien" href="#ajouter-photo">📸 Ajouter une photo →</a></article>
+          <article class="carte rouge"><span class="etiquette">💬 En direct</span><div class="picto" aria-hidden="true">💬</div><h3>Chat des membres</h3><p>Un endroit pour jaser en direct, organiser une partie et accueillir les nouveaux joueurs.</p><a class="lien" href="chat.html">💬 Ouvrir le chat →</a></article>
+          <article class="carte jaune"><span class="etiquette">🤝 Teams</span><div class="picto" aria-hidden="true">🤝</div><h3>Teams de joueurs</h3><p>Forme ta team ou rejoins-en une qui recrute, pour rouler, courir et relever des défis ensemble.</p><a class="lien" href="#teams">Je veux une team →</a></article>
         </div>
       </section>
 
       <section class="wrap" id="evenements">
-        <h2>🏆 <span>Événements</span> et tournois</h2>
-        <p class="intro">Des rendez-vous pour toute la communauté. Les dates seront annoncées ici dès que les premiers événements seront prêts.</p>
-        <div class="cartes deux">
-          <article class="carte rouge"><span class="etiquette">⏳ Bientôt</span><div class="picto" aria-hidden="true">🏁</div><h3>Course d'ouverture</h3><p>Notre première grande course communautaire : parcours, règles et inscriptions seront publiés ici avant le départ.</p></article>
-          <article class="carte bleue"><span class="etiquette">⏳ Bientôt</span><div class="picto" aria-hidden="true">📸</div><h3>Concours de photos</h3><p>La plus belle capture de la communauté gagnera sa place en vedette sur la première page.</p></article>
-        </div>
+        <h2>🏆 <span>Événements</span> et tournois GTA 6</h2>
+        <p class="intro">Courses, parties communautaires et concours. Les inscriptions sont vérifiées par l’équipe avant confirmation.</p>
+        <div class="cartes" id="gta-events-list"><article class="carte nuit"><div class="picto">🏆</div><h3>Chargement des événements…</h3><p>Les prochains tournois arrivent.</p></article></div>
+        <form class="gta-form" id="gta-event-form">
+          <h3 class="wide">🎮 S’inscrire à un événement GTA 6</h3>
+          <div class="wide"><label for="gta-event-choice">Événement</label><select id="gta-event-choice" required><option value="">Chargement des événements ouverts…</option></select></div>
+          <div><label for="gta-event-pseudo">Ton pseudo GTA 6</label><input id="gta-event-pseudo" maxlength="40" minlength="2" required></div>
+          <div><label for="gta-event-email">Courriel (optionnel)</label><input id="gta-event-email" type="email" maxlength="120"></div>
+          <div><label for="gta-event-platform">Plateforme</label><select id="gta-event-platform"><option value="playstation">PlayStation</option><option value="xbox">Xbox</option><option value="nintendo">Nintendo Switch</option><option value="pc">PC</option><option value="mobile">Mobile</option><option value="autre">Autre</option></select></div>
+          <div><label for="gta-event-teammate">Pseudo de ton coéquipier (optionnel)</label><input id="gta-event-teammate" maxlength="40"></div>
+          <div class="wide"><label for="gta-event-message">Message pour l’équipe (optionnel)</label><textarea id="gta-event-message" maxlength="500"></textarea></div>
+          <input class="gta-honeypot" id="gta-event-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="gta-check wide"><input type="checkbox" required> Je respecte les règles de l’événement et de la communauté. Mon inscription sera vérifiée par l’équipe et mon adresse IP peut être enregistrée pour la modération et la sécurité.</label>
+          <div class="wide"><button type="submit">🏆 Envoyer mon inscription</button></div>
+          <p class="gta-status wide" id="gta-event-status" aria-live="polite"></p>
+        </form>
       </section>
 
       <section class="wrap" id="equipe">
-        <h2>⭐ L'<span>équipe</span></h2>
-        <p class="intro">L'équipe de GTA 6 Gamer est en formation. Elle veillera sur les actualités, les événements et la bonne ambiance de la communauté.</p>
+        <h2>🛡️ <span>Notre équipe</span> GTA 6</h2>
+        <p class="intro">Les personnes qui font vivre GTA 6 Gamer et gardent la communauté accueillante.</p>
         <div class="cartes">
-          <article class="carte nuit"><div class="picto" aria-hidden="true">👑</div><h3>Administration</h3><p>Elle organise le site, publie les actualités et lance les événements.</p></article>
-          <article class="carte nuit"><div class="picto" aria-hidden="true">🛡️</div><h3>Modération</h3><p>Elle accueille les membres et garde les discussions respectueuses et amusantes pour tout le monde.</p></article>
-          <article class="carte nuit"><div class="picto" aria-hidden="true">🎥</div><h3>Créateurs</h3><p>Photos, vidéos et guides : ils font vivre la communauté au quotidien.</p><a class="lien" href="#rejoindre">Faire partie de l'aventure →</a></article>
+          <article class="carte nuit"><span class="etiquette">👑 Fondateur • Administrateur</span><div class="picto">👑</div><h3>Sylvain</h3><p><strong>Pseudo :</strong> Sylverstart</p><p>Crée le site, organise la communauté et s’occupe de l’administration générale de GTA 6 Gamer.</p><a class="lien" href="../admin.html">🔐 Connexion administrateur →</a></article>
+          <article class="carte rouge"><span class="etiquette">🛡️ Recrutement ouvert</span><div class="picto">🛡️</div><h3>Modérateurs</h3><p>Les modérateurs vérifient les photos et les messages avant publication, aident les membres et gardent la communauté respectueuse.</p><p><strong>Une place pourrait être pour toi!</strong></p><a class="lien" href="#rejoindre-equipe">🛡️ Postuler comme modérateur →</a></article>
+          <article class="carte bleue"><span class="etiquette">🎥 Créateurs</span><div class="picto">🎥</div><h3>Créateurs</h3><p>Photos, vidéos et guides : ils font vivre la communauté au quotidien.</p><a class="lien" href="#rejoindre-equipe">🤝 Faire partie de l’aventure →</a></article>
         </div>
+        <form class="gta-form" id="rejoindre-equipe">
+          <h3 class="wide">🤝 Rejoindre l’équipe GTA 6</h3>
+          <p class="wide">Tu veux aider GTA 6 Gamer? Envoie ta candidature. Elle restera privée et sera lue seulement par l’équipe.</p>
+          <div><label for="gta-teamapp-pseudo">Ton pseudo GTA 6</label><input id="gta-teamapp-pseudo" maxlength="40" minlength="2" required></div>
+          <div><label for="gta-teamapp-email">Ton courriel privé</label><input id="gta-teamapp-email" type="email" maxlength="120" required></div>
+          <div><label for="gta-teamapp-role">Rôle souhaité</label><select id="gta-teamapp-role"><option value="moderateur">🛡️ Modérateur</option><option value="aide-communaute">👥 Aide à la communauté</option><option value="createur-contenu">🎥 Créateur de contenu</option></select></div>
+          <div><label for="gta-teamapp-availability">Disponibilités</label><input id="gta-teamapp-availability" maxlength="120" minlength="3" required placeholder="Ex. Soirs et fins de semaine"></div>
+          <div class="wide"><label for="gta-teamapp-experience">Expérience (optionnel)</label><textarea id="gta-teamapp-experience" maxlength="600"></textarea></div>
+          <div class="wide"><label for="gta-teamapp-motivation">Pourquoi veux-tu rejoindre l’équipe?</label><textarea id="gta-teamapp-motivation" maxlength="1000" minlength="20" required></textarea></div>
+          <input class="gta-honeypot" id="gta-teamapp-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="gta-check wide"><input type="checkbox" required> Je comprends que ma candidature restera privée, sera lue seulement par l’équipe et que mon adresse IP peut être enregistrée pour la modération et la sécurité.</label>
+          <div class="wide"><button type="submit">🤝 Envoyer ma candidature</button></div>
+          <p class="gta-status wide" id="gta-teamapp-status" aria-live="polite"></p>
+        </form>
       </section>
 
       <section class="bande" id="rejoindre">
         <div class="wrap">
           <h2>🔥 Rejoins <span>la communauté</span></h2>
-          <p class="intro">Les inscriptions des membres s'en viennent. En attendant, dis-nous ce qui t'intéresse le plus : ça nous aide à préparer les bons espaces en premier.</p>
+          <p class="intro">Choisis ce qui t’intéresse le plus, puis utilise les boutons du site pour participer.</p>
           <div class="choix" role="group" aria-label="Ce qui t'intéresse le plus">
-            <button type="button" data-choix="📰 Parfait ! Tu seras aux premières loges dès que les premières actualités seront publiées ici." aria-pressed="false">📰 Suivre les actualités</button>
-            <button type="button" data-choix="🤝 Excellent ! L'espace des teams s'en vient : tu pourras former la tienne ou en rejoindre une qui recrute." aria-pressed="false">🤝 Rejoindre une team</button>
+            <button type="button" data-choix="📰 Parfait ! Les actualités GTA 6 sont dans la section Actualités." aria-pressed="false">📰 Suivre les actualités</button>
+            <button type="button" data-choix="🤝 Excellent ! Va dans la section Teams pour créer ta team ou en rejoindre une." aria-pressed="false">🤝 Rejoindre une team</button>
             <button type="button" data-choix="🏆 Ça va être chaud ! Les courses et tournois seront annoncés dans la section Événements." aria-pressed="false">🏆 Participer aux événements</button>
-            <button type="button" data-choix="📸 On a hâte de voir ça ! L'espace photos et moments de jeu s'en vient." aria-pressed="false">📸 Partager mes photos</button>
+            <button type="button" data-choix="📸 On a hâte de voir ça ! Ajoute ta photo dans la section Ajouter photo." aria-pressed="false">📸 Partager mes photos</button>
           </div>
           <p id="choix-message" aria-live="polite"></p>
         </div>
+      </section>
+
+
+      <section class="wrap" id="classement">
+        <h2>👑 <span>Classement</span> des joueurs GTA 6</h2>
+        <p class="intro">Les meilleurs pilotes et joueurs de la communauté. Points = victoires × 10 + éliminations. Chaque résultat est vérifié par l’équipe avant publication.</p>
+        <div class="cartes" id="gta-leaderboard-list"><article class="carte nuit"><div class="picto">👑</div><h3>Chargement du classement…</h3><p>Les champions arrivent.</p></article></div>
+        <form class="gta-form" id="gta-leaderboard-form">
+          <h3 class="wide">🏆 Proposer mon résultat GTA 6</h3>
+          <div><label for="gta-lb-pseudo">Ton pseudo GTA 6</label><input id="gta-lb-pseudo" maxlength="40" minlength="2" required></div>
+          <div><label for="gta-lb-mode">Mode principal</label><select id="gta-lb-mode"><option value="solo">Solo</option><option value="duo">Duo</option><option value="trio">Trio</option><option value="escouade">Escouade</option><option value="tous">Tous les modes</option></select></div>
+          <div><label for="gta-lb-victories">Victoires</label><input id="gta-lb-victories" type="number" min="0" max="100000" required></div>
+          <div><label for="gta-lb-eliminations">Éliminations totales</label><input id="gta-lb-eliminations" type="number" min="0" max="1000000" required></div>
+          <div><label for="gta-lb-level">Niveau (optionnel)</label><input id="gta-lb-level" type="number" min="1" max="10000"></div>
+          <div><label for="gta-lb-proof">Lien de preuve (optionnel)</label><input id="gta-lb-proof" type="url" maxlength="500" placeholder="https://…"></div>
+          <input class="gta-honeypot" id="gta-lb-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="gta-check wide"><input type="checkbox" required> Je confirme que ces statistiques sont vraies. Elles seront vérifiées avant publication et mon adresse IP peut être enregistrée pour la modération et la sécurité.</label>
+          <div class="wide"><button type="submit">👑 Envoyer mon résultat en modération</button></div>
+          <p class="gta-status wide" id="gta-leaderboard-status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="wrap" id="teams">
+        <h2>🤝 <span>Teams</span> de joueurs GTA 6</h2>
+        <p class="intro">Forme ta team ou rejoins-en une qui recrute pour rouler, courir et relever des défis ensemble. Les teams et les demandes sont vérifiées avant confirmation.</p>
+        <div class="cartes" id="gta-teams-list"><article class="carte nuit"><div class="picto">🤝</div><h3>Chargement des teams…</h3><p>Les équipes de joueurs arrivent.</p></article></div>
+        <form class="gta-form" id="gta-team-create-form">
+          <h3 class="wide">👑 Créer ma team GTA 6</h3>
+          <div><label for="gta-team-name">Nom de la team</label><input id="gta-team-name" maxlength="60" minlength="3" required></div>
+          <div><label for="gta-team-captain">Ton pseudo GTA 6 (capitaine)</label><input id="gta-team-captain" maxlength="40" minlength="2" required></div>
+          <div><label for="gta-team-email">Courriel du capitaine (optionnel)</label><input id="gta-team-email" type="email" maxlength="120"></div>
+          <div><label for="gta-team-mode">Mode principal</label><select id="gta-team-mode"><option value="duo">Duo</option><option value="trio">Trio</option><option value="escouade" selected>Escouade</option><option value="tous">Tous les modes</option></select></div>
+          <div><label for="gta-team-platform">Plateforme principale</label><select id="gta-team-platform"><option value="toutes">Toutes les plateformes</option><option value="playstation">PlayStation</option><option value="xbox">Xbox</option><option value="nintendo">Nintendo Switch</option><option value="pc">PC</option><option value="mobile">Mobile</option><option value="autre">Autre</option></select></div>
+          <div><label for="gta-team-max">Nombre maximum de joueurs</label><input id="gta-team-max" type="number" min="2" max="100" value="4" required></div>
+          <div class="wide"><label for="gta-team-availability">Disponibilités</label><input id="gta-team-availability" maxlength="120" minlength="3" required placeholder="Ex. Soirs et fins de semaine"></div>
+          <div class="wide"><label for="gta-team-description">Description de la team</label><textarea id="gta-team-description" maxlength="800" minlength="10" required></textarea></div>
+          <input class="gta-honeypot" id="gta-team-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="gta-check wide"><input type="checkbox" required> Je respecte les règles de la communauté. Ma team sera vérifiée avant publication et mon adresse IP peut être enregistrée pour la modération et la sécurité.</label>
+          <div class="wide"><button type="submit">🤝 Envoyer ma team en modération</button></div>
+          <p class="gta-status wide" id="gta-team-create-status" aria-live="polite"></p>
+        </form>
+        <form class="gta-form" id="gta-team-join-form">
+          <h3 class="wide">🎮 Rejoindre une team GTA 6</h3>
+          <div class="wide"><label for="gta-team-choice">Team ouverte</label><select id="gta-team-choice" required><option value="">Chargement des teams ouvertes…</option></select></div>
+          <div><label for="gta-team-join-pseudo">Ton pseudo GTA 6</label><input id="gta-team-join-pseudo" maxlength="40" minlength="2" required></div>
+          <div><label for="gta-team-join-email">Courriel (optionnel)</label><input id="gta-team-join-email" type="email" maxlength="120"></div>
+          <div><label for="gta-team-join-platform">Plateforme</label><select id="gta-team-join-platform"><option value="playstation">PlayStation</option><option value="xbox">Xbox</option><option value="nintendo">Nintendo Switch</option><option value="pc">PC</option><option value="mobile">Mobile</option><option value="autre">Autre</option></select></div>
+          <div><label for="gta-team-join-level">Niveau (optionnel)</label><input id="gta-team-join-level" type="number" min="1" max="10000"></div>
+          <div class="wide"><label for="gta-team-join-message">Message pour la team (optionnel)</label><textarea id="gta-team-join-message" maxlength="500"></textarea></div>
+          <input class="gta-honeypot" id="gta-team-join-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="gta-check wide"><input type="checkbox" required> Je respecte les règles de la communauté. Ma demande sera vérifiée avant confirmation et mon adresse IP peut être enregistrée pour la modération et la sécurité.</label>
+          <div class="wide"><button type="submit">🎮 Envoyer ma demande</button></div>
+          <p class="gta-status wide" id="gta-team-join-status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="wrap" id="galerie">
+        <h2>🎮 <span>Galerie</span> GTA 6</h2>
+        <p class="intro">Les plus belles captures de la communauté : moments épiques, créations et joueurs vedettes. Un média apparaît ici seulement après vérification et approbation par l’équipe.</p>
+        <div class="filtres" role="group" aria-label="Filtres de la galerie">
+          <button type="button" data-gta-filter="tout" aria-pressed="true">Tout</button>
+          <button type="button" data-gta-filter="moments" aria-pressed="false">⚡ Moments épiques</button>
+          <button type="button" data-gta-filter="creations" aria-pressed="false">🌌 Créations</button>
+          <button type="button" data-gta-filter="vedette" aria-pressed="false">👑 Joueur vedette</button>
+        </div>
+        <div class="galerie-grid" id="gta-gallery-list"><article class="carte nuit"><div class="picto">⏳</div><h3>Chargement de la galerie…</h3><p>Les photos approuvées arrivent.</p></article></div>
+      </section>
+
+      <section class="wrap" id="abonnement">
+        <h2>⭐ <span>Abonnement</span> gratuit GTA 6</h2>
+        <p class="intro">Rejoins GTA 6 Gamer gratuitement et participe à la vie de la communauté. Aucun paiement. Ton courriel reste privé et ton inscription est vérifiée par l’équipe.</p>
+        <div class="cartes">
+          <article class="carte jaune"><span class="etiquette">🆓 Aucun paiement</span><div class="picto">⭐</div><h3>Membre gratuit — 0 $</h3><ul><li>💬 Discuter dans le chat</li><li>📸 Proposer tes photos</li><li>👥 Partager tes moments de jeu</li><li>👑 Proposer ton résultat au classement</li><li>🏆 T’inscrire aux événements</li><li>🤝 Créer ou rejoindre une team</li><li>📰 Suivre les actualités</li></ul><a class="lien" href="#inscription-gratuite">🆓 Devenir membre gratuit →</a></article>
+          <article class="carte bleue"><span class="etiquette">👥 Communauté</span><div class="picto">🎮</div><h3>Membres gratuits</h3><p>Les membres approuvés apparaissent dans la liste ci-dessous avec leur pseudo et leur plateforme.</p><a class="lien" href="communaute.html">👥 Écrire mon moment de jeu →</a></article>
+          <article class="carte rouge"><span class="etiquette">💬 En direct</span><div class="picto">💬</div><h3>Chat des membres</h3><p>Jase avec les autres joueurs, organise une partie et accueille les nouveaux.</p><a class="lien" href="chat.html">💬 Ouvrir le chat →</a></article>
+        </div>
+        <form class="gta-form" id="inscription-gratuite">
+          <h3 class="wide">🆓 Inscription gratuite GTA 6</h3>
+          <div><label for="gta-free-pseudo">Ton pseudo GTA 6</label><input id="gta-free-pseudo" maxlength="40" minlength="2" required></div>
+          <div><label for="gta-free-email">Ton courriel privé</label><input id="gta-free-email" type="email" maxlength="120" required></div>
+          <div><label for="gta-free-platform">Plateforme</label><select id="gta-free-platform"><option value="playstation">PlayStation</option><option value="xbox">Xbox</option><option value="nintendo">Nintendo Switch</option><option value="pc">PC</option><option value="mobile">Mobile</option><option value="autre">Autre</option></select></div>
+          <input class="gta-honeypot" id="gta-free-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="gta-check wide"><input type="checkbox" required> Je comprends que mon inscription sera vérifiée, que mon pseudo et ma plateforme pourront être publiés, que mon courriel restera privé et que mon adresse IP peut être enregistrée pour la modération et la sécurité. Je n’enverrai jamais mon mot de passe.</label>
+          <div class="wide"><button type="submit">🆓 Envoyer mon inscription gratuite</button></div>
+          <p class="gta-status wide" id="gta-free-status" aria-live="polite"></p>
+        </form>
+        <h3 style="font-family:Anton,sans-serif;text-transform:uppercase;font-size:1.8rem;margin:2.2rem 0 1rem">🎮 Membres gratuits de la communauté GTA 6</h3>
+        <div class="cartes" id="gta-free-list"><article class="carte nuit"><div class="picto">🆓</div><h3>Chargement des membres…</h3><p>La liste des membres gratuits arrive.</p></article></div>
+      </section>
+
+      <section class="wrap" id="ajouter-photo">
+        <h2>📸 <span>Ajoute ta photo</span> de game GTA 6</h2>
+        <p class="intro">Tout le monde peut proposer une photo. Elle apparaîtra dans la galerie après approbation par l’équipe, sans compte GitHub.</p>
+        <form class="gta-form" id="gta-photo-form">
+          <h3 class="wide">📸 Envoyer une photo GTA 6</h3>
+          <div><label for="gta-photo-pseudo">Ton pseudo GTA 6</label><input id="gta-photo-pseudo" maxlength="40" minlength="2" required></div>
+          <div><label for="gta-photo-category">Catégorie</label><select id="gta-photo-category"><option value="moments">⚡ Moments épiques</option><option value="creations">🌌 Univers des joueurs</option><option value="vedette">👑 Joueur vedette</option></select></div>
+          <div class="wide"><label for="gta-photo-title">Titre de la photo</label><input id="gta-photo-title" maxlength="80" minlength="3" required></div>
+          <div class="wide"><label for="gta-photo-description">Description (optionnel)</label><textarea id="gta-photo-description" maxlength="500"></textarea></div>
+          <div class="wide"><label for="gta-photo-file">Ta photo de game</label><input id="gta-photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required><p>Formats acceptés : JPG, PNG, WebP ou GIF. Maximum 10 Mo. La photo sera optimisée automatiquement avant l’envoi.</p></div>
+          <input class="gta-honeypot" id="gta-photo-website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="gta-check wide"><input type="checkbox" required> Je confirme que je peux partager cette photo, qu’elle ne contient pas d’information personnelle sensible et je comprends qu’elle sera vérifiée avant publication et que mon adresse IP peut être enregistrée pour la modération et la sécurité.</label>
+          <div class="wide"><button type="submit">📸 Envoyer ma photo en modération</button></div>
+          <p class="gta-status wide" id="gta-photo-status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="wrap" id="signalement">
+        <h2>🚨 <span>Signalement</span> GTA 6</h2>
+        <p class="intro">Aide-nous à garder une communauté respectueuse. Le signalement part par courriel et reste privé.</p>
+        <form class="gta-form" id="gta-report-form">
+          <h3 class="wide">🚨 Signaler un problème</h3>
+          <div><label for="gta-report-kind">Motif du signalement</label><select id="gta-report-kind"><option>Comportement inapproprié</option><option>Contenu offensant</option><option>Triche ou fraude</option><option>Harcèlement</option><option>Autre</option></select></div>
+          <div><label for="gta-report-reporter">Ton pseudo (optionnel)</label><input id="gta-report-reporter" maxlength="40"></div>
+          <div><label for="gta-report-concerned">Pseudo ou contenu concerné</label><input id="gta-report-concerned" maxlength="120" required></div>
+          <div><label for="gta-report-link">Lien concerné (optionnel)</label><input id="gta-report-link" type="url" maxlength="500" placeholder="https://…"></div>
+          <div class="wide"><label for="gta-report-details">Description</label><textarea id="gta-report-details" maxlength="2000" minlength="10" required></textarea></div>
+          <div class="wide"><button type="submit">🚨 Envoyer le signalement par courriel</button></div>
+        </form>
       </section>
 
       <section class="wrap">
@@ -275,7 +440,7 @@
     <footer>
       <strong>GTA 6 Gamer</strong> 🌴 — communauté + actualités, en rouge, jaune et bleu 🔫💥<br />
       Site de fans non officiel, créé par des passionnés. Il n'est ni affilié à Rockstar Games ni à Take-Two Interactive, et GTA est une marque de ses propriétaires respectifs.<br />
-      <a href="#accueil">Accueil</a> · <a href="#actualites">Actualités</a> · <a href="#communaute">Communauté</a> · <a href="https://fornite-gamer.github.io/Fornite-gamer/">Fortnite Gamer</a>
+      <a href="#accueil">Accueil</a> · <a href="#actualites">Actualités</a> · <a href="#classement">Classement</a> · <a href="#evenements">Événements</a> · <a href="#teams">Teams</a> · <a href="#galerie">Galerie</a> · <a href="#abonnement">Abonnement gratuit</a> · <a href="#ajouter-photo">Ajouter photo</a> · <a href="chat.html">Chat</a> · <a href="communaute.html">Communauté</a> · <a href="#equipe">Équipe</a> · <a href="#signalement">Signalement</a> · <a href="../admin.html">Admin</a> · <a href="https://fornite-gamer.github.io/Fornite-gamer/">Fortnite Gamer</a>
     </footer>
 
     <script>
@@ -440,6 +605,198 @@
           if (item.source_url) { var source = document.createElement("a"); source.className = "lien"; source.href = item.source_url; source.target = "_blank"; source.rel = "noopener noreferrer"; source.textContent = "Voir la source →"; card.append(source); }
           list.append(card);
         });
+      })();
+    </script>
+
+    <script>
+      (function () {
+        if (!window.supabase) return;
+        var client = window.supabase.createClient("https://bnwehnmiucxeddrzhidm.supabase.co", 'sb_publishable_IPsj-G6jALrsONkBpc042w_cPp1NXif');
+        var colors = ["rouge","jaune","bleue","nuit"];
+        var modeLabels = {solo:"Solo",duo:"Duo",trio:"Trio",escouade:"Escouade",tous:"Tous les modes"};
+        var platformLabels = {toutes:"Toutes les plateformes",playstation:"PlayStation",xbox:"Xbox",nintendo:"Nintendo Switch",pc:"PC",mobile:"Mobile",autre:"Autre"};
+        function el(tag, cls, text) { var n=document.createElement(tag); if(cls)n.className=cls; if(text!=null)n.textContent=text; return n; }
+        function card(index, tag, icon, title, lines) {
+          var c=el("article","carte "+colors[index%colors.length]);
+          c.append(el("span","etiquette",tag));
+          if(icon)c.append(el("div","picto",icon));
+          c.append(el("h3",null,title));
+          (lines||[]).forEach(function(line){ if(line)c.append(el("p",null,line)); });
+          return c;
+        }
+        function empty(list, icon, title, text) { list.replaceChildren(card(3,"🌴 GTA 6 Gamer",icon,title,[text])); }
+        function val(id){ return document.getElementById(id).value.trim(); }
+        function optional(id){ var v=val(id); return v||null; }
+        async function submitForm(formId,statusId,build,success,fail,after){
+          var form=document.getElementById(formId); if(!form)return;
+          form.addEventListener("submit",async function(event){
+            event.preventDefault();
+            var status=document.getElementById(statusId);
+            var button=form.querySelector('button[type="submit"]');
+            if(button)button.disabled=true;
+            status.textContent="Envoi en cours…";
+            try{
+              var result=await build();
+              if(result && result.error) throw result.error;
+              form.reset();
+              status.textContent=success;
+              if(after)await after();
+            }catch(error){
+              status.textContent=fail+(error&&error.message?" Détail : "+error.message:"");
+            }finally{ if(button)button.disabled=false; }
+          });
+        }
+
+        async function loadLeaderboard(){
+          var list=document.getElementById("gta-leaderboard-list");
+          var r=await client.from("leaderboard_entries").select("id,pseudo,mode,victories,eliminations,level,points,created_at").eq("site","gta6").eq("status","approved").order("points",{ascending:false}).order("victories",{ascending:false}).limit(10);
+          if(r.error||!r.data||!r.data.length){empty(list,"👑","Aucun joueur classé pour le moment","Propose ton résultat GTA 6 avec le formulaire ci-dessous!");return;}
+          list.replaceChildren();
+          r.data.forEach(function(item,i){
+            var medal=i===0?"🥇":i===1?"🥈":i===2?"🥉":"👑";
+            list.append(card(i,medal+" Rang "+(i+1),medal,item.pseudo,[(modeLabels[item.mode]||item.mode)+(item.level?" • Niveau "+item.level:""),item.victories+" victoires • "+item.eliminations+" éliminations",item.points+" points"]));
+          });
+        }
+        submitForm("gta-leaderboard-form","gta-leaderboard-status",function(){
+          if(document.getElementById("gta-lb-website").value)return {error:null};
+          return client.from("leaderboard_entries").insert({pseudo:val("gta-lb-pseudo"),mode:val("gta-lb-mode"),victories:Number(val("gta-lb-victories")),eliminations:Number(val("gta-lb-eliminations")),level:val("gta-lb-level")?Number(val("gta-lb-level")):null,proof_url:optional("gta-lb-proof"),site:"gta6",status:"pending"});
+        },"✅ Résultat envoyé! Il apparaîtra dans le classement GTA 6 après approbation par l’équipe.","Ton résultat n’a pas pu être envoyé. Vérifie tes informations et réessaie.",loadLeaderboard);
+
+        var openTeams=[];
+        async function loadTeams(){
+          var list=document.getElementById("gta-teams-list"), choice=document.getElementById("gta-team-choice");
+          var r=await client.from("player_teams").select("id,name,captain_pseudo,mode,platform,max_players,availability,description,recruiting,created_at").eq("site","gta6").eq("status","approved").order("recruiting",{ascending:false}).order("created_at",{ascending:false}).limit(24);
+          choice.replaceChildren(); openTeams=[];
+          if(r.error||!r.data||!r.data.length){empty(list,"🤝","Aucune team GTA 6 pour le moment","Crée la première team de joueurs GTA 6 avec le formulaire ci-dessous!");choice.append(new Option("Aucune team ouverte pour le moment",""));return;}
+          list.replaceChildren();
+          for(var i=0;i<r.data.length;i++){
+            var item=r.data[i], count=1, members=[];
+            try{
+              var cr=await client.rpc("player_team_member_count",{check_team_id:item.id});
+              if(!cr.error&&typeof cr.data==="number")count=cr.data;
+              var mr=await client.from("player_team_requests").select("pseudo").eq("team_id",item.id).eq("status","approved").order("created_at",{ascending:true}).limit(100);
+              if(!mr.error&&mr.data)members=mr.data.map(function(x){return x.pseudo;});
+            }catch(e){}
+            var full=count>=item.max_players, can=item.recruiting&&!full;
+            if(can)openTeams.push(item);
+            var c=card(i,"🤝 "+(modeLabels[item.mode]||item.mode),"🤝",item.name,["👑 Capitaine : "+item.captain_pseudo+" • "+(platformLabels[item.platform]||item.platform)+" • Joueurs : "+count+" / "+item.max_players,"🕒 "+item.availability,item.description,"Membres : "+[item.captain_pseudo].concat(members).join(", "),full?"🔒 Team complète":item.recruiting?"✅ Recrutement ouvert":"🔒 Recrutement fermé"]);
+            if(can){
+              var b=el("button",null,"🎮 Rejoindre cette team"); b.type="button"; b.style.cssText="margin-top:1rem;font:inherit;font-weight:800;cursor:pointer;border:3px solid #fff;background:#111;color:#fff;padding:.7rem 1rem";
+              (function(team){b.addEventListener("click",function(){choice.value=team.id;document.getElementById("gta-team-join-form").scrollIntoView({behavior:"smooth"});document.getElementById("gta-team-join-pseudo").focus();});})(item);
+              c.append(b);
+            }
+            list.append(c);
+          }
+          if(openTeams.length){choice.append(new Option("Choisis une team",""));openTeams.forEach(function(t){choice.append(new Option(t.name+" — capitaine "+t.captain_pseudo,t.id));});}
+          else choice.append(new Option("Aucune team ouverte pour le moment",""));
+        }
+        submitForm("gta-team-create-form","gta-team-create-status",function(){
+          if(document.getElementById("gta-team-website").value)return {error:null};
+          return client.from("player_teams").insert({name:val("gta-team-name"),captain_pseudo:val("gta-team-captain"),captain_email:optional("gta-team-email"),mode:val("gta-team-mode"),platform:val("gta-team-platform"),max_players:Number(val("gta-team-max")),availability:val("gta-team-availability"),description:val("gta-team-description"),recruiting:true,site:"gta6",status:"pending"});
+        },"✅ Team envoyée! Elle apparaîtra ici après approbation par l’équipe.","Ta team n’a pas pu être envoyée. Le nom est peut-être déjà utilisé. Vérifie tes informations et réessaie.",loadTeams);
+        submitForm("gta-team-join-form","gta-team-join-status",function(){
+          if(document.getElementById("gta-team-join-website").value)return {error:null};
+          return client.from("player_team_requests").insert({team_id:val("gta-team-choice"),pseudo:val("gta-team-join-pseudo"),email:optional("gta-team-join-email"),platform:val("gta-team-join-platform"),level:val("gta-team-join-level")?Number(val("gta-team-join-level")):null,message:optional("gta-team-join-message"),status:"pending"});
+        },"✅ Demande envoyée! Elle sera confirmée après approbation par l’équipe.","Ta demande n’a pas pu être envoyée. La team est peut-être complète ou fermée. Vérifie tes informations et réessaie.",loadTeams);
+
+        var galleryItems=[], galleryFilter="tout";
+        var galleryLabels={moments:"⚡ Moments épiques",creations:"🌌 Créations",vedette:"👑 Joueur vedette"};
+        function renderGallery(){
+          var list=document.getElementById("gta-gallery-list");
+          var items=galleryItems.filter(function(x){return galleryFilter==="tout"||x.category===galleryFilter;});
+          if(!items.length){empty(list,"🎮","Aucune photo pour le moment","Ajoute ta photo de game GTA 6 avec le formulaire ci-dessous!");return;}
+          list.replaceChildren();
+          items.forEach(function(item,i){
+            var c=card(i,galleryLabels[item.category]||item.category,null,item.title,["Par "+item.pseudo+" • "+new Date(item.created_at).toLocaleDateString("fr-CA"),item.description||""]);
+            var img=document.createElement("img"); img.src="https://bnwehnmiucxeddrzhidm.supabase.co/storage/v1/object/public/game-photos/"+item.image_path.split("/").map(encodeURIComponent).join("/"); img.alt=item.title; img.loading="lazy";
+            c.insertBefore(img,c.children[1]); list.append(c);
+          });
+        }
+        async function loadGallery(){
+          var r=await client.from("photo_submissions").select("id,pseudo,title,category,description,image_path,created_at").eq("site","gta6").eq("status","approved").order("created_at",{ascending:false}).limit(100);
+          galleryItems=(!r.error&&r.data)?r.data:[]; renderGallery();
+        }
+        document.querySelectorAll("[data-gta-filter]").forEach(function(b){b.addEventListener("click",function(){galleryFilter=b.dataset.gtaFilter;document.querySelectorAll("[data-gta-filter]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});renderGallery();});});
+
+        async function optimizePhoto(file){
+          if(file.type==="image/gif"){
+            if(file.size>5242880)throw new Error("Le GIF dépasse 5 Mo.");
+            return {blob:file,extension:"gif",contentType:"image/gif"};
+          }
+          var bitmap=await createImageBitmap(file);
+          var scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));
+          var canvas=document.createElement("canvas"); canvas.width=Math.round(bitmap.width*scale); canvas.height=Math.round(bitmap.height*scale);
+          canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);
+          var blob=await new Promise(function(resolve){canvas.toBlob(resolve,"image/jpeg",0.86);});
+          if(!blob||blob.size>5242880)throw new Error("La photo optimisée est trop lourde.");
+          return {blob:blob,extension:"jpg",contentType:"image/jpeg"};
+        }
+        submitForm("gta-photo-form","gta-photo-status",async function(){
+          if(document.getElementById("gta-photo-website").value)return {error:null};
+          var file=document.getElementById("gta-photo-file").files[0];
+          if(!file||file.size>10485760)throw new Error("Choisis une photo de 10 Mo maximum.");
+          var optimized=await optimizePhoto(file);
+          var path="pending/gta6-"+crypto.randomUUID()+"."+optimized.extension;
+          var up=await client.storage.from("game-photos").upload(path,optimized.blob,{contentType:optimized.contentType,cacheControl:"3600",upsert:false});
+          if(up.error)return up;
+          return client.from("photo_submissions").insert({pseudo:val("gta-photo-pseudo"),category:val("gta-photo-category"),title:val("gta-photo-title"),description:val("gta-photo-description"),image_path:path,site:"gta6",status:"pending"});
+        },"✅ Merci! Ta photo GTA 6 a été envoyée. Elle apparaîtra dans la galerie après approbation par l’équipe.","L’envoi n’a pas fonctionné. Vérifie ta photo et ta connexion, puis réessaie.",loadGallery);
+
+        async function loadFreeMembers(){
+          var list=document.getElementById("gta-free-list");
+          var r=await client.from("free_members").select("pseudo,platform,created_at").eq("site","gta6").eq("status","approved").order("created_at",{ascending:false}).limit(24);
+          if(r.error||!r.data||!r.data.length){empty(list,"🆓","Aucun membre gratuit GTA 6 pour le moment","Sois le premier membre gratuit de GTA 6 Gamer avec le formulaire ci-dessus!");return;}
+          list.replaceChildren();
+          r.data.forEach(function(item,i){list.append(card(i,"🆓 Membre gratuit","🎮",item.pseudo,[(platformLabels[item.platform]||item.platform)+" • Membre depuis le "+new Date(item.created_at).toLocaleDateString("fr-CA")]));});
+        }
+        submitForm("inscription-gratuite","gta-free-status",function(){
+          if(document.getElementById("gta-free-website").value)return {error:null};
+          return client.from("free_members").insert({pseudo:val("gta-free-pseudo"),email:val("gta-free-email"),platform:val("gta-free-platform"),site:"gta6",status:"pending"});
+        },"✅ Inscription envoyée! Elle sera confirmée après approbation par l’équipe.","Ton inscription n’a pas pu être envoyée. Ton pseudo ou ton courriel est peut-être déjà inscrit sur GTA 6 Gamer.",loadFreeMembers);
+
+        var eventLabels={tournoi:"🏆 Tournoi",partie:"🎮 Partie communautaire",concours:"🎁 Concours"};
+        async function loadEvents(){
+          var list=document.getElementById("gta-events-list"), choice=document.getElementById("gta-event-choice");
+          var since=new Date(Date.now()-6*60*60*1000).toISOString();
+          var r=await client.from("events").select("id,title,event_type,description,starts_at,ends_at,mode,max_players,prize,rules,registration_open,pinned,created_at").eq("site","gta6").eq("published",true).gte("starts_at",since).order("pinned",{ascending:false}).order("starts_at",{ascending:true}).limit(12);
+          choice.replaceChildren();
+          if(r.error||!r.data||!r.data.length){empty(list,"🏆","Aucun événement GTA 6 à venir pour le moment","L’équipe annoncera bientôt la prochaine course ou le prochain tournoi.");choice.append(new Option("Aucun événement ouvert pour le moment",""));return;}
+          list.replaceChildren(); var open=[];
+          for(var i=0;i<r.data.length;i++){
+            var item=r.data[i], count=0;
+            try{var cr=await client.rpc("event_approved_count",{check_event_id:item.id});if(!cr.error&&typeof cr.data==="number")count=cr.data;}catch(e){}
+            var future=new Date(item.starts_at)>new Date(), full=item.max_players!==null&&count>=item.max_players, can=item.registration_open&&future&&!full;
+            if(can)open.push(item);
+            var c=card(i,(item.pinned?"📌 ":"")+(eventLabels[item.event_type]||"Événement"),"🏆",item.title,["📅 "+new Date(item.starts_at).toLocaleString("fr-CA",{dateStyle:"full",timeStyle:"short"})+(item.ends_at?" → "+new Date(item.ends_at).toLocaleString("fr-CA",{dateStyle:"medium",timeStyle:"short"}):""),"Mode : "+(modeLabels[item.mode]||item.mode)+(item.max_players?" • Places : "+count+" / "+item.max_players:" • Places illimitées")+(item.prize?" • 🎁 "+item.prize:""),item.description,item.rules?"Règles : "+item.rules:"",!future?"⏳ Événement en cours ou terminé":full?"🔒 Complet":item.registration_open?"✅ Inscriptions ouvertes":"🔒 Inscriptions fermées"]);
+            if(can){
+              var b=el("button",null,"🎮 Je m’inscris"); b.type="button"; b.style.cssText="margin-top:1rem;font:inherit;font-weight:800;cursor:pointer;border:3px solid #fff;background:#111;color:#fff;padding:.7rem 1rem";
+              (function(ev){b.addEventListener("click",function(){choice.value=ev.id;document.getElementById("gta-event-form").scrollIntoView({behavior:"smooth"});document.getElementById("gta-event-pseudo").focus();});})(item);
+              c.append(b);
+            }
+            list.append(c);
+          }
+          if(open.length){choice.append(new Option("Choisis un événement",""));open.forEach(function(ev){choice.append(new Option(ev.title+" — "+new Date(ev.starts_at).toLocaleString("fr-CA",{dateStyle:"medium",timeStyle:"short"}),ev.id));});}
+          else choice.append(new Option("Aucun événement ouvert pour le moment",""));
+        }
+        submitForm("gta-event-form","gta-event-status",function(){
+          if(document.getElementById("gta-event-website").value)return {error:null};
+          return client.from("event_registrations").insert({event_id:val("gta-event-choice"),pseudo:val("gta-event-pseudo"),email:optional("gta-event-email"),platform:val("gta-event-platform"),teammate_pseudo:optional("gta-event-teammate"),message:optional("gta-event-message"),status:"pending"});
+        },"✅ Inscription envoyée! Elle sera confirmée après approbation par l’équipe.","Ton inscription n’a pas pu être envoyée. L’événement est peut-être complet ou fermé.",loadEvents);
+
+        submitForm("rejoindre-equipe","gta-teamapp-status",function(){
+          if(document.getElementById("gta-teamapp-website").value)return {error:null};
+          return client.from("team_applications").insert({pseudo:val("gta-teamapp-pseudo"),email:val("gta-teamapp-email"),desired_role:val("gta-teamapp-role"),availability:val("gta-teamapp-availability"),experience:optional("gta-teamapp-experience"),motivation:val("gta-teamapp-motivation"),site:"gta6",status:"pending"});
+        },"✅ Candidature envoyée! L’équipe pourra te contacter par courriel.","La candidature n’a pas pu être envoyée. Vérifie tes informations et réessaie.",null);
+
+        var report=document.getElementById("gta-report-form");
+        if(report)report.addEventListener("submit",function(event){
+          event.preventDefault();
+          var kind=val("gta-report-kind");
+          var body=["Motif : "+kind,"Pseudo de la personne qui signale : "+(val("gta-report-reporter")||"Non précisé"),"Pseudo ou contenu concerné : "+val("gta-report-concerned"),"Lien concerné : "+(val("gta-report-link")||"Non précisé"),"","Description :",""+val("gta-report-details")].join("\n");
+          window.location.href="mailto:blaster118@hotmail.com?subject="+encodeURIComponent("Signalement GTA 6 Gamer — "+kind)+"&body="+encodeURIComponent(body);
+        });
+
+        loadLeaderboard(); loadTeams(); loadGallery(); loadFreeMembers(); loadEvents();
       })();
     </script>
   </body>

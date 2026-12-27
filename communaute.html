@@ -95,7 +95,7 @@ function emptyPost(text){const card=document.createElement('article');card.class
 async function loadPosts(){
   postsList.replaceChildren(emptyPost('Chargement des moments…'));
   if(!client){postsList.replaceChildren(emptyPost('La communauté n’est pas disponible pour le moment.'));return}
-  const {data,error}=await client.from('community_posts').select('pseudo,category,title,message,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(50);
+  const {data,error}=await client.from('community_posts').select('pseudo,category,title,message,created_at').eq('site','fortnite').eq('status','approved').order('created_at',{ascending:false}).limit(50);
   if(error){postsList.replaceChildren(emptyPost('La page communauté est en préparation. Reviens bientôt!'));return}
   if(!data||!data.length){postsList.replaceChildren(emptyPost('Aucun moment publié pour le moment. Sois la première personne à raconter ta game! 🎮'));return}
   postsList.replaceChildren();
@@ -120,7 +120,7 @@ document.getElementById('postForm').addEventListener('submit',async event=>{
     category:document.getElementById('category').value,
     title:document.getElementById('title').value.trim(),
     message:document.getElementById('message').value.trim(),
-    status:'pending'
+    site:'fortnite',status:'pending'
   });
   button.disabled=false;
   if(error){postStatus.textContent='L’envoi n’a pas fonctionné. Vérifie ta connexion et réessaie.';return}

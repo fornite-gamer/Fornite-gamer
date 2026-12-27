@@ -64,11 +64,11 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <div class="wide"><button class="approve" id="moderatorSubmit" type="submit">🛡️ Ajouter ce modérateur</button></div>
 </form>
 <h3>👥 Équipe du site</h3><div class="queue-list" id="moderatorList"><p class="sub">Chargement…</p></div></div>
-<div class="queue" id="photoQueue"><div class="row"><div><h2>📸 Photos en attente</h2><p class="sub">Approuve seulement les photos appropriées pour la galerie publique.</p></div><button class="secondary" id="refreshPhotos" type="button">Actualiser</button></div><div class="queue-list" id="photoQueueList"><p class="sub">Chargement…</p></div></div>
-<div class="queue" id="publishedPhotoQueue"><div class="row"><div><h2>🖼️ Photos publiées</h2><p class="sub">Retire une photo déjà approuvée : elle disparaîtra de la galerie et le fichier sera supprimé.</p></div><button class="secondary" id="refreshPublishedPhotos" type="button">Actualiser</button></div><div class="queue-list" id="publishedPhotoList"><p class="sub">Chargement…</p></div></div>
-<div class="queue" id="postQueue"><div class="row"><div><h2>💬 Messages en attente</h2><p class="sub">Approuve seulement les moments de jeu appropriés pour la page communauté.</p></div><button class="secondary" id="refreshPosts" type="button">Actualiser</button></div><div class="queue-list" id="postQueueList"><p class="sub">Chargement…</p></div></div>
-<div class="queue" id="publishedPostQueue"><div class="row"><div><h2>💬 Messages publiés</h2><p class="sub">Retire un commentaire déjà approuvé : il disparaîtra de la page communauté.</p></div><button class="secondary" id="refreshPublishedPosts" type="button">Actualiser</button></div><div class="queue-list" id="publishedPostList"><p class="sub">Chargement…</p></div></div>
-<div class="queue" id="teamApplicationQueue"><div class="row"><div><h2>🤝 Candidatures pour l’équipe</h2><p class="sub">Candidatures privées reçues depuis la section Équipe. Approuver ne crée pas automatiquement un compte.</p></div><button class="secondary" id="refreshTeamApplications" type="button">Actualiser</button></div><div class="queue-list" id="teamApplicationList"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="photoQueue"><div class="row"><div><h2>📸 Photos en attente — Fortnite + GTA 6</h2><p class="sub">Approuve seulement les photos appropriées pour la galerie publique.</p></div><button class="secondary" id="refreshPhotos" type="button">Actualiser</button></div><div class="queue-list" id="photoQueueList"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="publishedPhotoQueue"><div class="row"><div><h2>🖼️ Photos publiées — Fortnite + GTA 6</h2><p class="sub">Retire une photo déjà approuvée : elle disparaîtra de la galerie et le fichier sera supprimé.</p></div><button class="secondary" id="refreshPublishedPhotos" type="button">Actualiser</button></div><div class="queue-list" id="publishedPhotoList"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="postQueue"><div class="row"><div><h2>💬 Messages en attente — Fortnite + GTA 6</h2><p class="sub">Approuve seulement les moments de jeu appropriés pour la page communauté.</p></div><button class="secondary" id="refreshPosts" type="button">Actualiser</button></div><div class="queue-list" id="postQueueList"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="publishedPostQueue"><div class="row"><div><h2>💬 Messages publiés — Fortnite + GTA 6</h2><p class="sub">Retire un commentaire déjà approuvé : il disparaîtra de la page communauté.</p></div><button class="secondary" id="refreshPublishedPosts" type="button">Actualiser</button></div><div class="queue-list" id="publishedPostList"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="teamApplicationQueue"><div class="row"><div><h2>🤝 Candidatures pour l’équipe — Fortnite + GTA 6</h2><p class="sub">Candidatures privées reçues depuis la section Équipe. Approuver ne crée pas automatiquement un compte.</p></div><button class="secondary" id="refreshTeamApplications" type="button">Actualiser</button></div><div class="queue-list" id="teamApplicationList"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="banQueue"><div class="row"><div><h2>🚫 Membres bannis</h2><p class="sub">Bloque un membre indésirable par pseudo, courriel ou adresse IP. Un membre banni ne pourra plus envoyer de photo, de message communautaire ni de candidature pendant la durée du bannissement.</p></div><button class="secondary" id="refreshBans" type="button">Actualiser</button></div>
 <form class="ban-form" id="banForm">
 <div><label for="banPseudo">Pseudo à bannir</label><input id="banPseudo" maxlength="40" placeholder="Ex. Joueur123"></div>
@@ -107,12 +107,13 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <div class="wide"><button id="gtaNewsSubmit" type="submit">🌴 Publier l’actualité GTA 6</button></div>
 </form>
 <div class="queue-list" id="gtaNewsList"><p class="sub">Chargement…</p></div></div>
-<div class="queue" id="leaderboardQueue"><div class="row"><div><h2>👑 Classement des joueurs</h2><p class="sub">Vérifie les résultats proposés avant leur publication dans le classement. Points = victoires × 10 + éliminations.</p></div><button class="secondary" id="refreshLeaderboard" type="button">Actualiser</button></div>
+<div class="queue" id="leaderboardQueue"><div class="row"><div><h2>👑 Classement des joueurs — Fortnite + GTA 6</h2><p class="sub">Vérifie les résultats proposés avant leur publication dans le classement. Points = victoires × 10 + éliminations.</p></div><button class="secondary" id="refreshLeaderboard" type="button">Actualiser</button></div>
 <h3>⏳ Résultats en attente</h3><div class="queue-list" id="leaderboardPending"><p class="sub">Chargement…</p></div>
 <h3>✅ Joueurs classés</h3><div class="queue-list" id="leaderboardApproved"><p class="sub">Chargement…</p></div></div>
-<div class="queue" id="eventQueue"><div class="row"><div><h2>🏆 Événements et tournois</h2><p class="sub">Crée un tournoi, une partie communautaire ou un concours. Les inscriptions des joueurs arrivent en modération avant confirmation.</p></div><button class="secondary" id="refreshEvents" type="button">Actualiser</button></div>
+<div class="queue" id="eventQueue"><div class="row"><div><h2>🏆 Événements et tournois — Fortnite + GTA 6</h2><p class="sub">Crée un tournoi, une partie communautaire ou un concours. Les inscriptions des joueurs arrivent en modération avant confirmation.</p></div><button class="secondary" id="refreshEvents" type="button">Actualiser</button></div>
 <form class="news-form" id="eventForm">
 <div class="wide"><label for="eventTitle">Titre de l’événement</label><input id="eventTitle" maxlength="100" minlength="3" required placeholder="Ex. Tournoi Solo du samedi"></div>
+<div><label for="eventSite">Site</label><select id="eventSite" required><option value="fortnite">⚡ Fortnite Gamer</option><option value="gta6">🌴 GTA 6 Gamer</option></select></div>
 <div><label for="eventType">Type</label><select id="eventType" required><option value="tournoi">🏆 Tournoi</option><option value="partie">🎮 Partie communautaire</option><option value="concours">🎁 Concours</option></select></div>
 <div><label for="eventMode">Mode</label><select id="eventMode" required><option value="solo">Solo</option><option value="duo">Duo</option><option value="trio">Trio</option><option value="escouade">Escouade</option><option value="tous">Tous les modes</option></select></div>
 <div><label for="eventStarts">Date et heure de début</label><input id="eventStarts" type="datetime-local" required></div>
@@ -129,15 +130,15 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <h3>📅 Événements créés</h3><div class="queue-list" id="eventList"><p class="sub">Chargement…</p></div>
 <h3>⏳ Inscriptions en attente</h3><div class="queue-list" id="eventRegistrationPending"><p class="sub">Chargement…</p></div>
 <h3>✅ Joueurs inscrits</h3><div class="queue-list" id="eventRegistrationApproved"><p class="sub">Chargement…</p></div></div>
-<div class="queue" id="playerTeamQueue"><div class="row"><div><h2>🤝 Teams de joueurs</h2><p class="sub">Vérifie les teams créées par les membres et les demandes pour les rejoindre avant confirmation.</p></div><button class="secondary" id="refreshPlayerTeams" type="button">Actualiser</button></div>
+<div class="queue" id="playerTeamQueue"><div class="row"><div><h2>🤝 Teams de joueurs — Fortnite + GTA 6</h2><p class="sub">Vérifie les teams créées par les membres et les demandes pour les rejoindre avant confirmation.</p></div><button class="secondary" id="refreshPlayerTeams" type="button">Actualiser</button></div>
 <h3>⏳ Teams en attente</h3><div class="queue-list" id="playerTeamPending"><p class="sub">Chargement…</p></div>
 <h3>✅ Teams publiées</h3><div class="queue-list" id="playerTeamApproved"><p class="sub">Chargement…</p></div>
 <h3>⏳ Demandes pour rejoindre une team</h3><div class="queue-list" id="playerTeamRequestPending"><p class="sub">Chargement…</p></div>
 <h3>✅ Membres des teams</h3><div class="queue-list" id="playerTeamRequestApproved"><p class="sub">Chargement…</p></div></div>
-<div class="queue" id="freeMemberQueue"><div class="row"><div><h2>🆓 Membres gratuits</h2><p class="sub">Vérifie les inscriptions gratuites avant d’ajouter les membres à la liste publique. Les courriels et les IP restent visibles seulement par l’équipe.</p></div><button class="secondary" id="refreshFreeMembers" type="button">Actualiser</button></div>
+<div class="queue" id="freeMemberQueue"><div class="row"><div><h2>🆓 Membres gratuits — Fortnite + GTA 6</h2><p class="sub">Vérifie les inscriptions gratuites avant d’ajouter les membres à la liste publique. Les courriels et les IP restent visibles seulement par l’équipe.</p></div><button class="secondary" id="refreshFreeMembers" type="button">Actualiser</button></div>
 <h3>⏳ Inscriptions gratuites en attente</h3><div class="queue-list" id="freeMemberPending"><p class="sub">Chargement…</p></div>
 <h3>✅ Membres gratuits approuvés</h3><div class="queue-list" id="freeMemberApproved"><p class="sub">Chargement…</p></div></div>
-<div class="queue" id="chatQueue"><div class="row"><div><h2>💬 Chat des membres</h2><p class="sub">Surveille la conversation des membres. Tu peux supprimer un message ou bannir un membre indésirable.</p></div><button class="secondary" id="refreshChat" type="button">Actualiser</button></div>
+<div class="queue" id="chatQueue"><div class="row"><div><h2>💬 Chat des membres — Fortnite + GTA 6</h2><p class="sub">Surveille la conversation des membres. Tu peux supprimer un message ou bannir un membre indésirable.</p></div><button class="secondary" id="refreshChat" type="button">Actualiser</button></div>
 <div class="queue-list" id="chatList"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="passwordQueue"><h2>🔑 Mon mot de passe</h2><p class="sub">Change ton mot de passe de compte d’équipe. Choisis un mot de passe différent de celui de tes autres comptes et ne l’envoie jamais à personne.</p>
 <form class="ban-form" id="passwordForm">
@@ -197,6 +198,7 @@ async function showSession(session){
   await loadChatAdmin();
 }
 
+function siteLabel(site){return site==='gta6'?'🌴 GTA 6 Gamer':'⚡ Fortnite Gamer'}
 let currentUserId=null;
 let currentRole=null;
 let activityItems=[];
@@ -224,7 +226,7 @@ async function loadPendingPhotos(){
   const list=document.getElementById('photoQueueList');
   list.replaceChildren();
   const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
-  let {data,error}=await client.from('photo_submissions').select('id,pseudo,title,category,description,image_path,created_at,submitter_ip').eq('status','pending').order('created_at',{ascending:true}).limit(50);
+  let {data,error}=await client.from('photo_submissions').select('id,pseudo,title,category,description,image_path,site,created_at,submitter_ip').eq('status','pending').order('created_at',{ascending:true}).limit(50);
   if(error)({data,error}=await client.from('photo_submissions').select('id,pseudo,title,category,description,image_path,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(50));
   list.replaceChildren();
   if(error){
@@ -238,7 +240,7 @@ async function loadPendingPhotos(){
     const img=document.createElement('img');img.src=photoUrl(item.image_path);img.alt=item.title||'Photo proposée';img.loading='lazy';
     const body=document.createElement('div');
     const h=document.createElement('h3');h.textContent=item.title||'Sans titre';
-    const meta=document.createElement('p');meta.textContent='Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP : '+item.submitter_ip:'');
+    const meta=document.createElement('p');meta.textContent=siteLabel(item.site)+' • Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP : '+item.submitter_ip:'');
     const desc=document.createElement('p');desc.textContent=item.description||'Aucune description.';
     const actions=document.createElement('div');actions.className='actions';
     const approve=document.createElement('button');approve.type='button';approve.className='approve';approve.textContent='✅ Approuver';
@@ -269,7 +271,7 @@ async function loadPublishedPhotos(){
   const list=document.getElementById('publishedPhotoList');
   list.replaceChildren();
   const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
-  let {data,error}=await client.from('photo_submissions').select('id,pseudo,title,category,description,image_path,created_at,submitter_ip').eq('status','approved').order('created_at',{ascending:false}).limit(50);
+  let {data,error}=await client.from('photo_submissions').select('id,pseudo,title,category,description,image_path,site,created_at,submitter_ip').eq('status','approved').order('created_at',{ascending:false}).limit(50);
   if(error)({data,error}=await client.from('photo_submissions').select('id,pseudo,title,category,description,image_path,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(50));
   list.replaceChildren();
   if(error){
@@ -283,7 +285,7 @@ async function loadPublishedPhotos(){
     const img=document.createElement('img');img.src=photoUrl(item.image_path);img.alt=item.title||'Photo publiée';img.loading='lazy';
     const body=document.createElement('div');
     const h=document.createElement('h3');h.textContent=item.title||'Sans titre';
-    const meta=document.createElement('p');meta.textContent='Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP : '+item.submitter_ip:'');
+    const meta=document.createElement('p');meta.textContent=siteLabel(item.site)+' • Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP : '+item.submitter_ip:'');
     const desc=document.createElement('p');desc.textContent=item.description||'Aucune description.';
     const actions=document.createElement('div');actions.className='actions';
     const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent='🗑️ Supprimer de la galerie';
@@ -307,7 +309,7 @@ async function loadPendingPosts(){
   const list=document.getElementById('postQueueList');
   list.replaceChildren();
   const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
-  let {data,error}=await client.from('community_posts').select('id,pseudo,category,title,message,created_at,submitter_ip').eq('status','pending').order('created_at',{ascending:true}).limit(50);
+  let {data,error}=await client.from('community_posts').select('id,pseudo,category,title,message,site,created_at,submitter_ip').eq('status','pending').order('created_at',{ascending:true}).limit(50);
   if(error)({data,error}=await client.from('community_posts').select('id,pseudo,category,title,message,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(50));
   list.replaceChildren();
   if(error){
@@ -320,7 +322,7 @@ async function loadPendingPosts(){
     const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
     const body=document.createElement('div');
     const h=document.createElement('h3');h.textContent=item.title||'Sans titre';
-    const meta=document.createElement('p');meta.textContent='Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP : '+item.submitter_ip:'');
+    const meta=document.createElement('p');meta.textContent=siteLabel(item.site)+' • Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP : '+item.submitter_ip:'');
     const msg=document.createElement('p');msg.textContent=item.message;msg.style.whiteSpace='pre-wrap';
     const actions=document.createElement('div');actions.className='actions';
     const approve=document.createElement('button');approve.type='button';approve.className='approve';approve.textContent='✅ Approuver';
@@ -344,7 +346,7 @@ async function loadPublishedPosts(){
   const list=document.getElementById('publishedPostList');
   list.replaceChildren();
   const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
-  let {data,error}=await client.from('community_posts').select('id,pseudo,category,title,message,created_at,submitter_ip').eq('status','approved').order('created_at',{ascending:false}).limit(50);
+  let {data,error}=await client.from('community_posts').select('id,pseudo,category,title,message,site,created_at,submitter_ip').eq('status','approved').order('created_at',{ascending:false}).limit(50);
   if(error)({data,error}=await client.from('community_posts').select('id,pseudo,category,title,message,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(50));
   list.replaceChildren();
   if(error){
@@ -357,7 +359,7 @@ async function loadPublishedPosts(){
     const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
     const body=document.createElement('div');
     const h=document.createElement('h3');h.textContent=item.title||'Sans titre';
-    const meta=document.createElement('p');meta.textContent='Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP : '+item.submitter_ip:'');
+    const meta=document.createElement('p');meta.textContent=siteLabel(item.site)+' • Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP : '+item.submitter_ip:'');
     const msg=document.createElement('p');msg.textContent=item.message;msg.style.whiteSpace='pre-wrap';
     const actions=document.createElement('div');actions.className='actions';
     const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent='🗑️ Supprimer de la communauté';
@@ -379,7 +381,7 @@ async function loadTeamApplications(){
   const list=document.getElementById('teamApplicationList');
   list.replaceChildren();
   const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
-  let {data,error}=await client.from('team_applications').select('id,pseudo,email,desired_role,availability,experience,motivation,created_at,submitter_ip').eq('status','pending').order('created_at',{ascending:true}).limit(50);
+  let {data,error}=await client.from('team_applications').select('id,pseudo,email,desired_role,availability,experience,motivation,site,created_at,submitter_ip').eq('status','pending').order('created_at',{ascending:true}).limit(50);
   if(error)({data,error}=await client.from('team_applications').select('id,pseudo,email,desired_role,availability,experience,motivation,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(50));
   list.replaceChildren();
   if(error){
@@ -392,7 +394,7 @@ async function loadTeamApplications(){
     const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
     const body=document.createElement('div');
     const h=document.createElement('h3');h.textContent=item.pseudo+' — '+(TEAM_ROLE_LABELS[item.desired_role]||item.desired_role);
-    const meta=document.createElement('p');meta.textContent=(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+' • Disponibilités : '+item.availability+(item.submitter_ip?' • IP : '+item.submitter_ip:'');
+    const meta=document.createElement('p');meta.textContent=siteLabel(item.site)+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+' • Disponibilités : '+item.availability+(item.submitter_ip?' • IP : '+item.submitter_ip:'');
     const contact=document.createElement('p');const mail=document.createElement('a');mail.href='mailto:'+encodeURIComponent(item.email);mail.textContent='✉️ '+item.email;contact.append(mail);
     const motivation=document.createElement('p');motivation.textContent=item.motivation;motivation.style.whiteSpace='pre-wrap';
     body.append(h,meta,contact,motivation);
@@ -571,7 +573,7 @@ async function reviewLeaderboard(item,status,button){
 function leaderboardCard(item,approved){
   const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
   const body=document.createElement('div');
-  const h=document.createElement('h3');h.textContent=item.pseudo+' — '+item.points+' points';
+  const h=document.createElement('h3');h.textContent=siteLabel(item.site)+' • '+item.pseudo+' — '+item.points+' points';
   const meta=document.createElement('p');meta.textContent=(MODE_LABELS[item.mode]||item.mode)+' • 🏆 '+item.victories+' victoires • 🎯 '+item.eliminations+' éliminations'+(item.level?' • Niveau '+item.level:'')+(item.created_at?' • '+new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP: '+item.submitter_ip:'');
   body.append(h,meta);
   if(item.proof_url&&item.proof_url.startsWith('https://')){
@@ -597,7 +599,7 @@ async function loadLeaderboardAdmin(){
   const pending=document.getElementById('leaderboardPending');
   const approved=document.getElementById('leaderboardApproved');
   pending.replaceChildren();approved.replaceChildren();
-  const {data,error}=await client.from('leaderboard_entries').select('id,pseudo,mode,victories,eliminations,level,proof_url,points,status,submitter_ip,created_at').in('status',['pending','approved']).order('points',{ascending:false}).limit(100);
+  const {data,error}=await client.from('leaderboard_entries').select('id,pseudo,mode,victories,eliminations,level,proof_url,points,status,site,submitter_ip,created_at').in('status',['pending','approved']).order('points',{ascending:false}).limit(100);
   if(error){
     const message='Le classement est temporairement indisponible. Le script SQL du classement doit être installé dans Supabase.';
     const p1=document.createElement('p');p1.className='sub';p1.textContent=message;pending.append(p1);
@@ -647,6 +649,7 @@ function eventRegistrationCard(item,approved){
   const eventTitle=item.events&&item.events.title?item.events.title:'Événement';
   const meta=document.createElement('p');
   meta.textContent=[
+    siteLabel(item.events&&item.events.site),
     '🏆 '+eventTitle,
     EVENT_PLATFORM_LABELS[item.platform]||item.platform,
     item.teammate_pseudo?'Coéquipier : '+item.teammate_pseudo:'',
@@ -677,8 +680,8 @@ async function loadEventsAdmin(){
   const pending=document.getElementById('eventRegistrationPending');
   const approved=document.getElementById('eventRegistrationApproved');
   const [eventsResult,registrationsResult]=await Promise.all([
-    client.from('events').select('id,title,event_type,description,starts_at,ends_at,mode,max_players,prize,rules,registration_open,published,pinned,created_at').order('starts_at',{ascending:true}).limit(50),
-    client.from('event_registrations').select('id,event_id,pseudo,email,platform,teammate_pseudo,message,status,submitter_ip,created_at,events(title,starts_at)').order('created_at',{ascending:false}).limit(200)
+    client.from('events').select('id,title,event_type,description,starts_at,ends_at,mode,max_players,prize,rules,registration_open,published,pinned,site,created_at').order('starts_at',{ascending:true}).limit(50),
+    client.from('event_registrations').select('id,event_id,pseudo,email,platform,teammate_pseudo,message,status,submitter_ip,created_at,events(title,starts_at,site)').order('created_at',{ascending:false}).limit(200)
   ]);
   list.replaceChildren();pending.replaceChildren();approved.replaceChildren();
   if(eventsResult.error||registrationsResult.error){
@@ -702,6 +705,7 @@ async function loadEventsAdmin(){
     const h=document.createElement('h3');h.textContent=(item.pinned?'📌 ':'')+item.title;
     const meta=document.createElement('p');
     meta.textContent=[
+      siteLabel(item.site),
       EVENT_TYPE_LABELS[item.event_type]||item.event_type,
       EVENT_MODE_LABELS[item.mode]||item.mode,
       new Date(item.starts_at).toLocaleString('fr-CA'),
@@ -742,6 +746,7 @@ document.getElementById('eventForm').addEventListener('submit',async event=>{
   const maxValue=document.getElementById('eventMaxPlayers').value;
   const payload={
     title:document.getElementById('eventTitle').value.trim(),
+    site:document.getElementById('eventSite').value,
     event_type:document.getElementById('eventType').value,
     mode:document.getElementById('eventMode').value,
     starts_at:new Date(startsValue).toISOString(),
@@ -799,7 +804,7 @@ function playerTeamCard(item,requests,approved){
   const pendingRequests=requests.filter(request=>request.team_id===item.id&&request.status==='pending');
   const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
   const body=document.createElement('div');
-  const h=document.createElement('h3');h.textContent='🤝 '+item.name;
+  const h=document.createElement('h3');h.textContent=siteLabel(item.site)+' • 🤝 '+item.name;
   const meta=document.createElement('p');
   meta.textContent=[
     '👑 Capitaine : '+item.captain_pseudo,
@@ -838,7 +843,7 @@ function playerTeamCard(item,requests,approved){
 function playerTeamRequestCard(item,approved){
   const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
   const body=document.createElement('div');
-  const h=document.createElement('h3');h.textContent=item.pseudo;
+  const h=document.createElement('h3');h.textContent=siteLabel(item.player_teams&&item.player_teams.site)+' • '+item.pseudo;
   const teamName=item.player_teams&&item.player_teams.name?item.player_teams.name:'Team';
   const meta=document.createElement('p');
   meta.textContent=[
@@ -872,8 +877,8 @@ async function loadPlayerTeamsAdmin(){
   const requestPending=document.getElementById('playerTeamRequestPending');
   const requestApproved=document.getElementById('playerTeamRequestApproved');
   const [teamsResult,requestsResult]=await Promise.all([
-    client.from('player_teams').select('id,name,captain_pseudo,captain_email,mode,platform,max_players,availability,description,recruiting,status,submitter_ip,created_at').in('status',['pending','approved']).order('created_at',{ascending:false}).limit(100),
-    client.from('player_team_requests').select('id,team_id,pseudo,email,platform,level,message,status,submitter_ip,created_at,player_teams(name)').order('created_at',{ascending:false}).limit(200)
+    client.from('player_teams').select('id,name,captain_pseudo,captain_email,mode,platform,max_players,availability,description,recruiting,status,site,submitter_ip,created_at').in('status',['pending','approved']).order('created_at',{ascending:false}).limit(100),
+    client.from('player_team_requests').select('id,team_id,pseudo,email,platform,level,message,status,submitter_ip,created_at,player_teams(name,site)').order('created_at',{ascending:false}).limit(200)
   ]);
   pending.replaceChildren();approved.replaceChildren();requestPending.replaceChildren();requestApproved.replaceChildren();
   if(teamsResult.error||requestsResult.error){
@@ -910,7 +915,7 @@ async function reviewFreeMember(item,decision,button){
 function freeMemberCard(item,approved){
   const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
   const body=document.createElement('div');
-  const h=document.createElement('h3');h.textContent='🆓 '+item.pseudo;
+  const h=document.createElement('h3');h.textContent=siteLabel(item.site)+' • 🆓 '+item.pseudo;
   const meta=document.createElement('p');
   meta.textContent=[
     PLAYER_TEAM_PLATFORM_LABELS[item.platform]||item.platform,
@@ -942,7 +947,7 @@ async function loadFreeMembersAdmin(){
   const pending=document.getElementById('freeMemberPending');
   const approved=document.getElementById('freeMemberApproved');
   const {data,error}=await client.from('free_members')
-    .select('id,pseudo,email,platform,status,submitter_ip,created_at')
+    .select('id,pseudo,email,platform,status,site,submitter_ip,created_at')
     .in('status',['pending','approved'])
     .order('created_at',{ascending:false})
     .limit(200);
@@ -976,7 +981,7 @@ async function deleteChatMessage(item,button){
 async function loadChatAdmin(){
   const list=document.getElementById('chatList');
   list.replaceChildren();
-  const {data,error}=await client.from('chat_messages').select('id,pseudo,message,submitter_ip,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(50);
+  const {data,error}=await client.from('chat_messages').select('id,pseudo,message,site,submitter_ip,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(50);
   if(error){
     const p=document.createElement('p');p.className='sub';p.textContent='Le chat est temporairement indisponible. Le script SQL du chat doit être installé dans Supabase.';list.append(p);return;
   }
@@ -986,7 +991,7 @@ async function loadChatAdmin(){
   for(const item of data){
     const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
     const body=document.createElement('div');
-    const h=document.createElement('h3');h.textContent=item.pseudo;
+    const h=document.createElement('h3');h.textContent=siteLabel(item.site)+' • '+item.pseudo;
     const meta=document.createElement('p');meta.textContent=(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP: '+item.submitter_ip:'');
     const text=document.createElement('p');text.textContent=item.message;
     const actions=document.createElement('div');actions.className='actions';
