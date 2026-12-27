@@ -13,10 +13,25 @@
 </style>
 </head>
 <body>
-<header><div class="head-wrap"><div class="topline"><a class="brand" href="#accueil">⚡ FORTNITE <span>GAMER</span></a><div class="top-actions"><a class="admin" href="admin.html">🔐 ADMIN</a><a class="moderator" href="admin.html">🛡️ MODÉRATEUR</a><a class="report-link" href="#signalement">🚨 SIGNALEMENT</a></div></div><nav aria-label="Navigation principale"><a href="#accueil">⌂ Accueil</a><a href="#actualites">📰 Actualités</a><a href="#galerie">🎮 Galerie</a><a href="#abonnement">⭐ Abonnement</a><a href="#medias">📸 Ajouter photo</a><a href="communaute.html">👥 Communauté</a><a href="#equipe">🛡️ Équipe</a></nav></div></header>
+<header><div class="head-wrap"><div class="topline"><a class="brand" href="#accueil">⚡ FORTNITE <span>GAMER</span></a><div class="top-actions"><a class="admin" href="admin.html">🔐 ADMIN</a><a class="moderator" href="admin.html">🛡️ MODÉRATEUR</a><a class="report-link" href="#signalement">🚨 SIGNALEMENT</a></div></div><nav aria-label="Navigation principale"><a href="#accueil">⌂ Accueil</a><a href="#actualites">📰 Actualités</a><a href="#classement">👑 Classement</a><a href="#galerie">🎮 Galerie</a><a href="#abonnement">⭐ Abonnement</a><a href="#medias">📸 Ajouter photo</a><a href="communaute.html">👥 Communauté</a><a href="#equipe">🛡️ Équipe</a></nav></div></header>
 <main class="container">
 <section class="hero" id="accueil"><span class="eyebrow">LA COMMUNAUTÉ DES JOUEURS</span><h1>FORTNITE <span>GAMER</span></h1><div class="tagline">Joue • Gagne • Progresse</div><p>Partage tes meilleurs moments, découvre les créations des joueurs et rejoins une communauté passionnée.</p><a class="btn" href="communaute.html">🎮 Rejoindre la communauté&nbsp; ›</a><p class="disclaimer">Communauté indépendante de fans — non affiliée à Epic Games.</p></section>
 <section id="actualites"><div class="section-head"><div><h2>📰 Actualités <span class="accent">Fortnite</span></h2><p class="sub">Les annonces, nouveautés, événements et astuces publiés par l’équipe Fortnite Gamer.</p></div><span class="eyebrow">NOUVELLES</span></div><div class="grid two" id="newsGrid" aria-live="polite"><article class="card empty"><div class="slot">📰</div><h3>Chargement des actualités…</h3><p>Les dernières nouvelles arrivent.</p></article></div></section>
+<section id="classement"><div class="section-head"><div><h2>👑 Classement <span class="accent">des joueurs</span></h2><p class="sub">Les meilleurs joueurs de la communauté. Points = victoires × 10 + éliminations. Chaque résultat est vérifié par l’équipe avant publication.</p></div><span class="eyebrow">TOP JOUEURS</span></div>
+<div class="grid two" id="leaderboardGrid" aria-live="polite"><article class="card empty"><div class="slot">👑</div><h3>Chargement du classement…</h3><p>Les champions arrivent.</p></article></div>
+<div class="card form-card" style="margin-top:18px"><h3>🏆 Proposer mon résultat</h3><p class="sub">Écris tes statistiques. Ton résultat apparaîtra dans le classement après approbation par l’équipe.</p>
+<form id="leaderboardForm">
+<div class="field"><label for="lbPseudo">Ton pseudo Fortnite</label><input id="lbPseudo" maxlength="40" minlength="2" required autocomplete="nickname" placeholder="Ex. Joueur123"></div>
+<div class="field"><label for="lbMode">Mode principal</label><select id="lbMode" required><option value="solo">Solo</option><option value="duo">Duo</option><option value="trio">Trio</option><option value="escouade">Escouade</option><option value="tous">Tous les modes</option></select></div>
+<div class="field"><label for="lbVictories">Victoires royales</label><input id="lbVictories" type="number" min="0" max="100000" step="1" required placeholder="Ex. 25"></div>
+<div class="field"><label for="lbEliminations">Éliminations totales</label><input id="lbEliminations" type="number" min="0" max="1000000" step="1" required placeholder="Ex. 350"></div>
+<div class="field"><label for="lbLevel">Niveau (optionnel)</label><input id="lbLevel" type="number" min="1" max="10000" step="1" placeholder="Ex. 120"></div>
+<div class="field"><label for="lbProof">Lien de preuve (optionnel)</label><input id="lbProof" type="url" maxlength="500" placeholder="https://…"></div>
+<div class="hide" aria-hidden="true"><label for="lbWebsite">Ne pas remplir</label><input id="lbWebsite" tabindex="-1" autocomplete="off"></div>
+<label class="check"><input id="lbConsent" type="checkbox" required><span>Je confirme que ces statistiques sont vraies et je comprends qu’elles seront vérifiées avant publication et que mon adresse IP peut être enregistrée pour la modération et la sécurité.</span></label>
+<button class="btn" id="leaderboardSubmit" type="submit">👑 Envoyer mon résultat en modération</button>
+<p class="status" id="leaderboardStatus" role="status"></p>
+</form></div></section>
 <section id="galerie"><div class="section-head"><div><h2>🎮 Galerie <span class="accent">Fortnite</span></h2><p class="sub">Les moments épiques et les créations approuvées de la communauté.</p></div><span class="eyebrow">HIGHLIGHTS</span></div><div class="filters" role="group" aria-label="Filtrer la galerie"><button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tout</button><button class="filter-btn" type="button" data-filter="moments" aria-pressed="false">⚡ Moments épiques</button><button class="filter-btn" type="button" data-filter="clips" aria-pressed="false">🏆 Meilleurs clips</button><button class="filter-btn" type="button" data-filter="creations" aria-pressed="false">🌌 Créations</button><button class="filter-btn" type="button" data-filter="vedette" aria-pressed="false">👑 Joueur vedette</button></div><div class="grid" id="galleryGrid" aria-live="polite"><article class="card feature empty"><div class="slot">⏳ Chargement de la galerie…</div></article></div><p class="note">Un média apparaît ici seulement après vérification et approbation par l’équipe.</p></section>
 <section id="abonnement"><div class="section-head"><div><h2>⭐ Abonnements</h2><p class="sub">Choisis ton niveau de participation à la communauté.</p></div></div><div class="grid two"><article class="card"><div class="icon">🆓</div><h3>Membre gratuit</h3><div class="price">Gratuit</div><p>Accès à la communauté et à la galerie publique.</p><span class="tag">Accès communautaire</span></article><article class="card vip"><div class="icon">💎</div><h3>Membre VIP</h3><div class="price">VIP</div><p>Badge VIP, mises en avant et événements — avantages à confirmer avant activation.</p><button type="button" onclick="alert('Les abonnements et paiements ne sont pas encore activés.')">Bientôt disponible</button><p class="small">Aucun paiement n'est collecté pour le moment.</p></article></div></section>
 <section id="medias"><div class="section-head"><div><h2>📸 Ajoute ta photo de game</h2><p class="sub">Tout le monde peut proposer une photo. Elle apparaîtra dans la galerie après approbation par l’équipe.</p></div><span class="eyebrow">COMMUNAUTÉ</span></div><div class="card form-card"><ol class="steps"><li>Écris ton pseudo Fortnite et le titre de ta photo.</li><li>Choisis ta capture de game.</li><li>Envoie-la : elle part en modération, sans compte GitHub.</li><li>Après approbation, elle apparaît automatiquement dans la galerie.</li></ol><form id="photoForm"><div class="field"><label for="pseudo">Ton pseudo Fortnite</label><input id="pseudo" name="pseudo" maxlength="40" minlength="2" required autocomplete="nickname" placeholder="Ex. Joueur123"></div><div class="field"><label for="category">Catégorie</label><select id="category" name="category" required><option value="moments">⚡ Moments épiques</option><option value="creations">🌌 Univers des joueurs</option><option value="vedette">👑 Joueur vedette</option></select></div><div class="field"><label for="mediaTitle">Titre de la photo</label><input id="mediaTitle" name="mediaTitle" maxlength="80" minlength="3" required placeholder="Ex. Victoire royale au dernier cercle"></div><div class="field"><label for="caption">Description (optionnel)</label><textarea id="caption" name="caption" maxlength="500" placeholder="Raconte ce qui se passe dans ta photo…"></textarea></div><div class="field"><label for="file">Ta photo de game</label><input id="file" name="file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required><p class="note">Formats acceptés : JPG, PNG, WebP ou GIF. Maximum 10 Mo. La photo sera optimisée automatiquement avant l’envoi.</p></div><div class="preview" id="preview" aria-live="polite"></div><div class="hide" aria-hidden="true"><label for="website">Ne pas remplir</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div><label class="check"><input id="consent" type="checkbox" required><span>Je confirme que je peux partager cette photo, qu’elle ne contient pas d’information personnelle sensible et je comprends qu’elle sera vérifiée avant publication et que mon adresse IP peut être enregistrée pour la modération et la sécurité.</span></label><button class="btn" id="photoSubmit" type="submit">📸 Envoyer ma photo en modération</button><p class="status" id="mediaStatus" role="status"></p></form></div></section>
@@ -91,6 +106,56 @@ async function loadNews(){
   }
 }
 loadNews();
+
+const MODE_LABELS={solo:'Solo',duo:'Duo',trio:'Trio',escouade:'Escouade',tous:'Tous les modes'};
+async function loadLeaderboard(){
+  const grid=document.getElementById('leaderboardGrid');
+  if(!grid)return;
+  if(!supabaseClient){grid.replaceChildren(placeholder('👑','Classement bientôt disponible','Reviens bientôt pour voir les champions.'));return}
+  const {data,error}=await supabaseClient.from('leaderboard_entries').select('id,pseudo,mode,victories,eliminations,level,points,created_at').eq('status','approved').order('points',{ascending:false}).order('victories',{ascending:false}).limit(10);
+  grid.replaceChildren();
+  if(error||!data||!data.length){
+    const card=placeholder('👑','Aucun joueur classé pour le moment','Propose ton résultat ci-dessous pour devenir le premier champion Fortnite Gamer!');
+    card.classList.add('empty');grid.append(card);return;
+  }
+  const medals=['🥇','🥈','🥉'];
+  data.forEach((item,index)=>{
+    const card=document.createElement('article');card.className='card feature';
+    const tag=document.createElement('span');tag.className='tag';tag.textContent=(medals[index]||'🏅')+' Rang '+(index+1);
+    const h=document.createElement('h3');h.textContent=item.pseudo;
+    const meta=document.createElement('p');meta.className='meta';meta.textContent=(MODE_LABELS[item.mode]||item.mode)+(item.level?' • Niveau '+item.level:'');
+    const stats=document.createElement('p');stats.textContent='🏆 '+item.victories+' victoires • 🎯 '+item.eliminations+' éliminations';
+    const points=document.createElement('div');points.className='price';points.textContent=item.points+' points';
+    card.append(tag,h,meta,stats,points);grid.append(card);
+  });
+}
+const leaderboardForm=document.getElementById('leaderboardForm');
+if(leaderboardForm){
+  leaderboardForm.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const status=document.getElementById('leaderboardStatus');
+    const submit=document.getElementById('leaderboardSubmit');
+    if(document.getElementById('lbWebsite').value)return;
+    if(!supabaseClient){status.textContent='Le classement est en préparation. Réessaie bientôt.';return}
+    submit.disabled=true;status.textContent='Envoi de ton résultat…';
+    const levelValue=document.getElementById('lbLevel').value;
+    const {error}=await supabaseClient.from('leaderboard_entries').insert({
+      pseudo:document.getElementById('lbPseudo').value.trim(),
+      mode:document.getElementById('lbMode').value,
+      victories:Number(document.getElementById('lbVictories').value),
+      eliminations:Number(document.getElementById('lbEliminations').value),
+      level:levelValue?Number(levelValue):null,
+      proof_url:document.getElementById('lbProof').value.trim()||null,
+      status:'pending'
+    });
+    submit.disabled=false;
+    if(error){status.textContent='Ton résultat n’a pas pu être envoyé. Vérifie tes statistiques et réessaie.';return}
+    leaderboardForm.reset();
+    status.textContent='✅ Résultat envoyé! Il apparaîtra dans le classement après approbation par l’équipe.';
+  });
+}
+loadLeaderboard();
+
 
 const fileInput=document.getElementById('file'),preview=document.getElementById('preview'),mediaStatus=document.getElementById('mediaStatus');
 const ALLOWED_TYPES=new Set(['image/png','image/jpeg','image/gif','image/webp']);

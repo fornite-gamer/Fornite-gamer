@@ -60,3 +60,8 @@ Dans `admin.html`, la section « Membres bannis » permet de bloquer un pseudo, 
 ## Actualités Fortnite
 
 La page d’accueil affiche les six dernières actualités publiées dans `public.news_posts`, les épinglées d’abord. Dans `admin.html`, la section « Actualités Fortnite » permet à l’équipe de publier une annonce, une mise à jour, un événement ou une astuce, avec résumé, texte complet, image et lien source optionnels, épinglage, brouillon, masquage et suppression. Le schéma à installer une fois se trouve dans `supabase/news.sql`.
+
+
+## Classement des joueurs
+
+La page d’accueil affiche les dix meilleurs joueurs approuvés de `public.leaderboard_entries`. Les points sont calculés ainsi : victoires × 10 + éliminations. Tout le monde peut proposer ses statistiques (pseudo, mode, victoires, éliminations, niveau et preuve optionnels), mais le résultat reste en attente jusqu’à l’approbation de l’équipe dans `admin.html`. Les membres bannis sont bloqués et l’IP des nouveaux envois est visible seulement par l’équipe. Le schéma à installer une fois se trouve dans `supabase/leaderboard.sql`.

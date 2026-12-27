@@ -76,6 +76,9 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <div class="wide"><button id="newsSubmit" type="submit">📰 Publier l’actualité</button></div>
 </form>
 <div class="queue-list" id="newsList"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="leaderboardQueue"><div class="row"><div><h2>👑 Classement des joueurs</h2><p class="sub">Vérifie les résultats proposés avant leur publication dans le classement. Points = victoires × 10 + éliminations.</p></div><button class="secondary" id="refreshLeaderboard" type="button">Actualiser</button></div>
+<h3>⏳ Résultats en attente</h3><div class="queue-list" id="leaderboardPending"><p class="sub">Chargement…</p></div>
+<h3>✅ Joueurs classés</h3><div class="queue-list" id="leaderboardApproved"><p class="sub">Chargement…</p></div></div>
 <p class="status" id="dashboardStatus" role="status"></p>
 </section>
 </main>
@@ -114,6 +117,7 @@ async function showSession(session){
   await loadTeamApplications();
   await loadBans();
   await loadNewsAdmin();
+  await loadLeaderboardAdmin();
 }
 
 let currentUserId=null;
@@ -428,6 +432,59 @@ async function loadNewsAdmin(){
   }
 }
 document.getElementById('refreshNews').addEventListener('click',loadNewsAdmin);
+
+const MODE_LABELS={solo:'Solo',duo:'Duo',trio:'Trio',escouade:'Escouade',tous:'Tous les modes'};
+async function reviewLeaderboard(item,status,button){
+  button.disabled=true;
+  const {error}=await client.from('leaderboard_entries').update({status,reviewed_at:new Date().toISOString(),reviewed_by:currentUserId}).eq('id',item.id);
+  if(error){dashboardStatus.textContent='La mise à jour du classement n’a pas fonctionné. Actualise et réessaie.';button.disabled=false;return}
+  dashboardStatus.textContent=status==='approved'?'👑 Joueur ajouté au classement.':'Résultat retiré du classement.';
+  await loadLeaderboardAdmin();
+}
+function leaderboardCard(item,approved){
+  const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
+  const body=document.createElement('div');
+  const h=document.createElement('h3');h.textContent=item.pseudo+' — '+item.points+' points';
+  const meta=document.createElement('p');meta.textContent=(MODE_LABELS[item.mode]||item.mode)+' • 🏆 '+item.victories+' victoires • 🎯 '+item.eliminations+' éliminations'+(item.level?' • Niveau '+item.level:'')+(item.created_at?' • '+new Date(item.created_at).toLocaleString('fr-CA'):'')+(item.submitter_ip?' • IP: '+item.submitter_ip:'');
+  body.append(h,meta);
+  if(item.proof_url&&item.proof_url.startsWith('https://')){
+    const proof=document.createElement('a');proof.href=item.proof_url;proof.target='_blank';proof.rel='noopener';proof.textContent='Voir la preuve ↗';body.append(proof);
+  }
+  const actions=document.createElement('div');actions.className='actions';
+  if(!approved){
+    const approve=document.createElement('button');approve.type='button';approve.className='approve';approve.textContent='✅ Approuver';
+    approve.addEventListener('click',()=>reviewLeaderboard(item,'approved',approve));
+    const reject=document.createElement('button');reject.type='button';reject.className='reject';reject.textContent='Refuser';
+    reject.addEventListener('click',()=>reviewLeaderboard(item,'rejected',reject));
+    actions.append(approve,reject);
+  }else{
+    const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent='🗑️ Retirer du classement';
+    remove.addEventListener('click',()=>{if(confirm('Retirer ce joueur du classement?'))reviewLeaderboard(item,'rejected',remove)});
+    actions.append(remove);
+  }
+  const ban=document.createElement('button');ban.type='button';ban.className='reject';ban.textContent='🚫 Bannir';
+  ban.addEventListener('click',()=>banFromSubmission(item,ban));
+  actions.append(ban);body.append(actions);card.append(body);return card;
+}
+async function loadLeaderboardAdmin(){
+  const pending=document.getElementById('leaderboardPending');
+  const approved=document.getElementById('leaderboardApproved');
+  pending.replaceChildren();approved.replaceChildren();
+  const {data,error}=await client.from('leaderboard_entries').select('id,pseudo,mode,victories,eliminations,level,proof_url,points,status,submitter_ip,created_at').in('status',['pending','approved']).order('points',{ascending:false}).limit(100);
+  if(error){
+    const message='Le classement est temporairement indisponible. Le script SQL du classement doit être installé dans Supabase.';
+    const p1=document.createElement('p');p1.className='sub';p1.textContent=message;pending.append(p1);
+    const p2=document.createElement('p');p2.className='sub';p2.textContent=message;approved.append(p2);return;
+  }
+  const pendingItems=(data||[]).filter(item=>item.status==='pending');
+  const approvedItems=(data||[]).filter(item=>item.status==='approved');
+  if(!pendingItems.length){const p=document.createElement('p');p.className='sub';p.textContent='Aucun résultat en attente. Beau travail! 🎉';pending.append(p)}
+  else pendingItems.forEach(item=>pending.append(leaderboardCard(item,false)));
+  if(!approvedItems.length){const p=document.createElement('p');p.className='sub';p.textContent='Aucun joueur classé pour le moment.';approved.append(p)}
+  else approvedItems.forEach(item=>approved.append(leaderboardCard(item,true)));
+}
+document.getElementById('refreshLeaderboard').addEventListener('click',loadLeaderboardAdmin);
+
 document.getElementById('newsForm').addEventListener('submit',async event=>{
   event.preventDefault();
   const submit=document.getElementById('newsSubmit');submit.disabled=true;
