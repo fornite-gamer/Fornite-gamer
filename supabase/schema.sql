@@ -58,7 +58,7 @@ with check (public.current_team_role() = 'admin');
 -- pour créer le premier administrateur :
 --
 -- insert into public.profiles (id, email, display_name, role)
--- select id, email, 'Admin', 'admin'
+-- select id, email, 'Sylverstart', 'admin'
 -- from auth.users
 -- where email = 'TON_COURRIEL_ADMIN'
 -- on conflict (id) do update

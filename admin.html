@@ -98,7 +98,7 @@ button:disabled{opacity:.6;cursor:wait}.secondary{background:var(--bleu);color:v
 <form class="news-form" id="newsForm">
 <div class="wide"><label for="newsTitle">Titre de l’actualité</label><input id="newsTitle" maxlength="100" minlength="3" required placeholder="Ex. Nouvelle saison : ce qu’il faut savoir"></div>
 <div><label for="newsCategory">Catégorie</label><select id="newsCategory" required><option value="annonce">📣 Annonce</option><option value="mise-a-jour">🔄 Mise à jour</option><option value="evenement">🏆 Événement</option><option value="astuce">💡 Astuce</option></select></div>
-<div><label for="newsAuthor">Auteur affiché</label><input id="newsAuthor" maxlength="60" value="Admin" required></div>
+<div><label for="newsAuthor">Auteur affiché</label><input id="newsAuthor" maxlength="60" value="Sylverstart" required></div>
 <div class="wide"><label for="newsSummary">Résumé court</label><input id="newsSummary" maxlength="240" minlength="10" required placeholder="Une phrase qui donne envie de lire la suite"></div>
 <div class="wide"><label for="newsContent">Texte complet</label><textarea id="newsContent" maxlength="5000" minlength="20" required placeholder="Écris ici la nouvelle, l’annonce ou l’astuce…"></textarea></div>
 <div><label for="newsImage">Lien de l’image (optionnel)</label><input id="newsImage" type="url" maxlength="500" placeholder="https://…"></div>
@@ -112,7 +112,7 @@ button:disabled{opacity:.6;cursor:wait}.secondary{background:var(--bleu);color:v
 <form class="news-form" id="gtaNewsForm">
 <div class="wide"><label for="gtaNewsTitle">Titre de l’actualité GTA 6</label><input id="gtaNewsTitle" maxlength="100" minlength="3" required placeholder="Ex. Bienvenue sur GTA 6 Gamer!"></div>
 <div><label for="gtaNewsCategory">Catégorie</label><select id="gtaNewsCategory" required><option value="annonce">📣 Annonce</option><option value="bande-annonce">🎬 Bande-annonce</option><option value="ville">🗺️ Ville et secrets</option><option value="voitures">🏎️ Voitures</option><option value="armes">🔫 Armes</option><option value="evenement">🏆 Événement</option><option value="astuce">💡 Astuce</option></select></div>
-<div><label for="gtaNewsAuthor">Auteur affiché</label><input id="gtaNewsAuthor" maxlength="60" value="Admin" required></div>
+<div><label for="gtaNewsAuthor">Auteur affiché</label><input id="gtaNewsAuthor" maxlength="60" value="Sylverstart" required></div>
 <div class="wide"><label for="gtaNewsSummary">Résumé court</label><input id="gtaNewsSummary" maxlength="240" minlength="10" required placeholder="Une phrase qui donne envie de lire la suite"></div>
 <div class="wide"><label for="gtaNewsContent">Texte complet</label><textarea id="gtaNewsContent" maxlength="5000" minlength="20" required placeholder="Écris ici la nouvelle GTA 6, l’annonce ou l’astuce…"></textarea></div>
 <div><label for="gtaNewsImage">Lien de l’image (optionnel)</label><input id="gtaNewsImage" type="url" maxlength="500" placeholder="https://…"></div>
@@ -489,7 +489,7 @@ let editingNewsId=null;
 function resetNewsForm(){
   editingNewsId=null;
   const form=document.getElementById('newsForm');form.reset();
-  document.getElementById('newsAuthor').value='Admin';
+  document.getElementById('newsAuthor').value='Sylverstart';
   document.getElementById('newsPublished').checked=true;
   document.getElementById('newsSubmit').textContent='📰 Publier l’actualité';
   document.getElementById('newsCancelEdit').classList.add('hidden');
@@ -498,7 +498,7 @@ function editNews(item){
   editingNewsId=item.id;
   document.getElementById('newsTitle').value=item.title||'';
   document.getElementById('newsCategory').value=item.category||'annonce';
-  document.getElementById('newsAuthor').value=item.author_name||'Admin';
+  document.getElementById('newsAuthor').value=item.author_name||'Sylverstart';
   document.getElementById('newsSummary').value=item.summary||'';
   document.getElementById('newsContent').value=item.content||'';
   document.getElementById('newsImage').value=item.image_url||'';
@@ -564,7 +564,7 @@ let editingGtaNewsId=null;
 function resetGtaNewsForm(){
   editingGtaNewsId=null;
   const form=document.getElementById('gtaNewsForm');form.reset();
-  document.getElementById('gtaNewsAuthor').value='Admin';
+  document.getElementById('gtaNewsAuthor').value='Sylverstart';
   document.getElementById('gtaNewsPublished').checked=true;
   document.getElementById('gtaNewsSubmit').textContent='🌴 Publier l’actualité GTA 6';
   document.getElementById('gtaNewsCancelEdit').classList.add('hidden');
@@ -573,7 +573,7 @@ function editGtaNews(item){
   editingGtaNewsId=item.id;
   document.getElementById('gtaNewsTitle').value=item.title||'';
   document.getElementById('gtaNewsCategory').value=item.category||'annonce';
-  document.getElementById('gtaNewsAuthor').value=item.author_name||'Admin';
+  document.getElementById('gtaNewsAuthor').value=item.author_name||'Sylverstart';
   document.getElementById('gtaNewsSummary').value=item.summary||'';
   document.getElementById('gtaNewsContent').value=item.content||'';
   document.getElementById('gtaNewsImage').value=item.image_url||'';
