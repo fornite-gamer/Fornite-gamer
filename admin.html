@@ -47,12 +47,23 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <article class="action"><h2>🎮 Galerie</h2><p>Consulte la galerie publique et ses catégories.</p><a class="btn" href="./#galerie">Ouvrir la galerie</a></article>
 <article class="action hidden" id="adminAction"><h2>👑 Administration du site</h2><p>Gère les fichiers du site et la galerie approuvée dans GitHub.</p><a class="btn" href="https://github.com/fornite-gamer/Fornite-gamer" target="_blank" rel="noopener">Ouvrir le dépôt</a></article>
 <article class="action hidden" id="activityAction"><h2>📡 Journal du serveur</h2><p>Vois les entrées reçues, les publications, les retraits et les actions de l’équipe.</p><a class="btn" href="#activityQueue">Ouvrir le journal</a></article>
+<article class="action hidden" id="moderatorAction"><h2>🛡️ Modérateurs</h2><p>Ajoute un modérateur directement depuis ton espace admin et retire son accès au besoin.</p><a class="btn" href="#moderatorQueue">Gérer les modérateurs</a></article>
 <article class="action hidden" id="databaseAction"><h2>🗄️ Base de données</h2><p>Gère les comptes et les rôles de l’équipe dans Supabase.</p><a class="btn" href="https://supabase.com/dashboard" target="_blank" rel="noopener">Ouvrir Supabase</a></article>
 </div>
 <div class="queue hidden" id="activityQueue"><div class="row"><div><h2>📡 Journal du serveur</h2><p class="sub">Tout ce qui entre et sort du serveur du site : photos, messages, candidatures, classement, chat, actualités, bannissements et rôles de l’équipe. Visible seulement par l’administrateur. Le journal se rafraîchit automatiquement toutes les 15 secondes.</p></div><button class="secondary" id="refreshActivity" type="button">Actualiser</button></div>
 <div class="activity-stats"><div class="activity-stat"><strong id="activityEntryCount">0</strong>⬇️ Entrées reçues</div><div class="activity-stat"><strong id="activityExitCount">0</strong>⬆️ Sorties et retraits</div><div class="activity-stat"><strong id="activityActionCount">0</strong>🛡️ Actions de l’équipe</div></div>
 <div class="activity-tools"><button class="activity-filter active" type="button" data-activity-filter="tout">Tout</button><button class="activity-filter" type="button" data-activity-filter="entree">⬇️ Entrées</button><button class="activity-filter" type="button" data-activity-filter="sortie">⬆️ Sorties</button><button class="activity-filter" type="button" data-activity-filter="action">🛡️ Actions</button><input id="activitySearch" type="search" placeholder="Rechercher un pseudo, un titre, une IP…"></div>
 <div class="queue-list" id="activityList"><p class="sub">Chargement…</p></div></div>
+<div class="queue hidden" id="moderatorQueue"><div class="row"><div><h2>🛡️ Modérateurs</h2><p class="sub">Ajoute un modérateur directement ici, sans aller créer son compte dans Supabase. Donne-lui son mot de passe temporaire en privé; il pourra ensuite le changer dans « Mon mot de passe ». Cette section est visible seulement par l’administrateur.</p></div><button class="secondary" id="refreshModerators" type="button">Actualiser</button></div>
+<form class="ban-form" id="moderatorForm">
+<div><label for="moderatorName">Nom ou pseudo du modérateur</label><input id="moderatorName" maxlength="60" minlength="2" required placeholder="Ex. Joueur123"></div>
+<div><label for="moderatorEmail">Courriel du modérateur</label><input id="moderatorEmail" type="email" maxlength="120" required placeholder="moderateur@courriel.com"></div>
+<div><label for="moderatorPassword">Mot de passe temporaire</label><input id="moderatorPassword" type="password" minlength="10" maxlength="72" autocomplete="new-password" required placeholder="Au moins 10 caractères"></div>
+<div><label>Mot de passe fort</label><button class="secondary" id="generateModeratorPassword" type="button">🎲 Générer un mot de passe</button></div>
+<label class="news-check wide"><input id="showModeratorPassword" type="checkbox"> Afficher le mot de passe temporaire pour le donner au modérateur</label>
+<div class="wide"><button class="approve" id="moderatorSubmit" type="submit">🛡️ Ajouter ce modérateur</button></div>
+</form>
+<h3>👥 Équipe du site</h3><div class="queue-list" id="moderatorList"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="photoQueue"><div class="row"><div><h2>📸 Photos en attente</h2><p class="sub">Approuve seulement les photos appropriées pour la galerie publique.</p></div><button class="secondary" id="refreshPhotos" type="button">Actualiser</button></div><div class="queue-list" id="photoQueueList"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="publishedPhotoQueue"><div class="row"><div><h2>🖼️ Photos publiées</h2><p class="sub">Retire une photo déjà approuvée : elle disparaîtra de la galerie et le fichier sera supprimé.</p></div><button class="secondary" id="refreshPublishedPhotos" type="button">Actualiser</button></div><div class="queue-list" id="publishedPhotoList"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="postQueue"><div class="row"><div><h2>💬 Messages en attente</h2><p class="sub">Approuve seulement les moments de jeu appropriés pour la page communauté.</p></div><button class="secondary" id="refreshPosts" type="button">Actualiser</button></div><div class="queue-list" id="postQueueList"><p class="sub">Chargement…</p></div></div>
@@ -114,6 +125,12 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <h3>✅ Membres gratuits approuvés</h3><div class="queue-list" id="freeMemberApproved"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="chatQueue"><div class="row"><div><h2>💬 Chat des membres</h2><p class="sub">Surveille la conversation des membres. Tu peux supprimer un message ou bannir un membre indésirable.</p></div><button class="secondary" id="refreshChat" type="button">Actualiser</button></div>
 <div class="queue-list" id="chatList"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="passwordQueue"><h2>🔑 Mon mot de passe</h2><p class="sub">Change ton mot de passe de compte d’équipe. Choisis un mot de passe différent de celui de tes autres comptes et ne l’envoie jamais à personne.</p>
+<form class="ban-form" id="passwordForm">
+<div><label for="newPassword">Nouveau mot de passe</label><input id="newPassword" type="password" minlength="10" maxlength="72" autocomplete="new-password" required placeholder="Au moins 10 caractères"></div>
+<div><label for="confirmNewPassword">Confirme le nouveau mot de passe</label><input id="confirmNewPassword" type="password" minlength="10" maxlength="72" autocomplete="new-password" required placeholder="Écris-le encore une fois"></div>
+<div class="wide"><button id="passwordSubmit" type="submit">🔑 Changer mon mot de passe</button></div>
+</form></div>
 <p class="status" id="dashboardStatus" role="status"></p>
 </section>
 </main>
@@ -146,9 +163,11 @@ async function showSession(session){
   document.getElementById('adminAction').classList.toggle('hidden',!isAdmin);
   document.getElementById('activityAction').classList.toggle('hidden',!isAdmin);
   document.getElementById('activityQueue').classList.toggle('hidden',!isAdmin);
+  document.getElementById('moderatorAction').classList.toggle('hidden',!isAdmin);
+  document.getElementById('moderatorQueue').classList.toggle('hidden',!isAdmin);
   document.getElementById('databaseAction').classList.toggle('hidden',!isAdmin);
   currentUserId=session.user.id;
-  if(isAdmin)await loadActivityLog();
+  if(isAdmin){await loadActivityLog();await loadModerators();}
   await loadPendingPhotos();
   await loadPublishedPhotos();
   await loadPendingPosts();
@@ -1039,6 +1058,127 @@ document.getElementById('banForm').addEventListener('submit',async event=>{
 });
 
 
+
+
+async function loadModerators(){
+  if(currentRole!=='admin')return;
+  const list=document.getElementById('moderatorList');
+  const {data,error}=await client.from('profiles')
+    .select('id,email,display_name,role,created_at')
+    .order('created_at',{ascending:true});
+  list.replaceChildren();
+  if(error){
+    const p=document.createElement('p');p.className='sub';
+    p.textContent='La liste de l’équipe est temporairement indisponible.';
+    list.append(p);return;
+  }
+  const team=(data||[]).slice().sort((a,b)=>{
+    if(a.role===b.role)return String(a.display_name||a.email).localeCompare(String(b.display_name||b.email),'fr-CA');
+    return a.role==='admin'?-1:1;
+  });
+  if(!team.length){
+    const p=document.createElement('p');p.className='sub';
+    p.textContent='Aucun membre de l’équipe pour le moment.';
+    list.append(p);return;
+  }
+  for(const member of team){
+    const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
+    const body=document.createElement('div');
+    const h=document.createElement('h3');
+    h.textContent=(member.role==='admin'?'👑 ':'🛡️ ')+(member.display_name||member.email);
+    const meta=document.createElement('p');
+    meta.textContent=(member.role==='admin'?'Administrateur':'Modérateur')+' • '+member.email+(member.created_at?' • Depuis le '+new Date(member.created_at).toLocaleDateString('fr-CA'):'');
+    body.append(h,meta);
+    if(member.role==='moderator'){
+      const actions=document.createElement('div');actions.className='actions';
+      const remove=document.createElement('button');remove.type='button';remove.className='reject';
+      remove.textContent='🗑️ Retirer l’accès modérateur';
+      remove.addEventListener('click',()=>removeModerator(member,remove));
+      actions.append(remove);body.append(actions);
+    }
+    card.append(body);list.append(card);
+  }
+}
+async function removeModerator(member,button){
+  if(!confirm('Retirer l’accès modérateur de '+(member.display_name||member.email)+' ? Il ne pourra plus entrer dans l’espace équipe.'))return;
+  button.disabled=true;
+  dashboardStatus.textContent='Retrait de l’accès modérateur…';
+  const {error}=await client.from('profiles').delete().eq('id',member.id).eq('role','moderator');
+  if(error){
+    button.disabled=false;
+    dashboardStatus.textContent='L’accès modérateur n’a pas pu être retiré.';
+    return;
+  }
+  dashboardStatus.textContent='✅ Accès modérateur retiré pour '+(member.display_name||member.email)+'.';
+  await loadModerators();
+}
+document.getElementById('refreshModerators').addEventListener('click',loadModerators);
+document.getElementById('showModeratorPassword').addEventListener('change',event=>{
+  document.getElementById('moderatorPassword').type=event.target.checked?'text':'password';
+});
+document.getElementById('generateModeratorPassword').addEventListener('click',()=>{
+  const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';
+  const values=new Uint32Array(16);
+  crypto.getRandomValues(values);
+  const password=Array.from(values,value=>alphabet[value%alphabet.length]).join('');
+  const input=document.getElementById('moderatorPassword');
+  input.value=password;
+  input.type='text';
+  document.getElementById('showModeratorPassword').checked=true;
+  dashboardStatus.textContent='🎲 Mot de passe temporaire généré. Donne-le au modérateur en privé après avoir ajouté son compte.';
+});
+document.getElementById('moderatorForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(currentRole!=='admin'){dashboardStatus.textContent='Seul l’administrateur peut ajouter un modérateur.';return}
+  const displayName=document.getElementById('moderatorName').value.trim();
+  const email=document.getElementById('moderatorEmail').value.trim().toLowerCase();
+  const password=document.getElementById('moderatorPassword').value;
+  const submit=document.getElementById('moderatorSubmit');
+  submit.disabled=true;
+  dashboardStatus.textContent='Création du compte modérateur…';
+  try{
+    const {data,error}=await client.functions.invoke('manage-moderators',{
+      body:{display_name:displayName,email,password}
+    });
+    if(error){
+      let message='Le modérateur n’a pas pu être ajouté. Vérifie que la fonction Supabase « manage-moderators » est déployée.';
+      try{
+        const details=await error.context.clone().json();
+        if(details&&details.error)message=details.error;
+      }catch(_ignored){}
+      dashboardStatus.textContent=message;
+      return;
+    }
+    if(!data||data.ok!==true){
+      dashboardStatus.textContent=(data&&data.error)||'Le modérateur n’a pas pu être ajouté.';
+      return;
+    }
+    event.target.reset();
+    document.getElementById('moderatorPassword').type='password';
+    dashboardStatus.textContent=data.reactivated
+      ?'✅ Compte modérateur réactivé pour '+displayName+'. Donne-lui son mot de passe temporaire en privé.'
+      :'✅ Modérateur ajouté : '+displayName+'. Donne-lui son mot de passe temporaire en privé.';
+    await loadModerators();
+  }catch(_error){
+    dashboardStatus.textContent='Le modérateur n’a pas pu être ajouté. Vérifie que la fonction Supabase « manage-moderators » est déployée.';
+  }finally{
+    submit.disabled=false;
+  }
+});
+document.getElementById('passwordForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const password=document.getElementById('newPassword').value;
+  const confirmation=document.getElementById('confirmNewPassword').value;
+  if(password!==confirmation){dashboardStatus.textContent='Les deux mots de passe ne sont pas pareils.';return}
+  const submit=document.getElementById('passwordSubmit');
+  submit.disabled=true;
+  dashboardStatus.textContent='Changement du mot de passe…';
+  const {error}=await client.auth.updateUser({password});
+  submit.disabled=false;
+  if(error){dashboardStatus.textContent='Le mot de passe n’a pas pu être changé. Réessaie après t’être reconnecté.';return}
+  event.target.reset();
+  dashboardStatus.textContent='✅ Ton mot de passe a été changé.';
+});
 
 document.getElementById('loginForm').addEventListener('submit',async event=>{
   event.preventDefault();
