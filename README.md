@@ -3,6 +3,8 @@
 Site communautaire indépendant de fans, publié avec GitHub Pages :
 https://fornite-gamer.github.io/Fornite-gamer/
 
+Le fondateur est présenté seulement sous le pseudo **Sylverstart** ou le nom **Admin**. Son prénom réel ne doit pas apparaître sur Fortnite Gamer ni sur GTA 6 Gamer.
+
 ## Galerie et formulaires
 
 - La page d’accueil est `index.html`.
