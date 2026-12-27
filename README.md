@@ -37,7 +37,7 @@ https://fornite-gamer.github.io/Fornite-gamer/
 
 - `communaute.html` permet à tout le monde d’écrire un moment de jeu (pseudo, type, titre et message), sans compte.
 - Les messages sont inscrits dans `community_posts` avec le statut `pending`, puis approuvés ou refusés par l’équipe dans `admin.html`.
-- Seuls les messages `approved` apparaissent publiquement sur la page communauté.
+- Seuls les messages `approved` apparaissent publiquement sur la page communauté. Dans `admin.html`, la section « Messages publiés » permet de supprimer un commentaire déjà approuvé.
 - Le schéma et les règles RLS sont dans `supabase/community.sql`, à exécuter après `supabase/schema.sql`.
 
 ## Sécurité
