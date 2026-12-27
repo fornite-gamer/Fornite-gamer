@@ -70,3 +70,8 @@ La page d’accueil affiche les dix meilleurs joueurs approuvés de `public.lead
 ## Chat des membres
 
 La page `chat.html` permet aux membres de discuter en direct avec leur pseudo Fortnite. Les 50 derniers messages approuvés de `public.chat_messages` s’affichent et la conversation se rafraîchit toutes les cinq secondes. Les messages apparaissent immédiatement, mais l’équipe peut les supprimer et bannir un membre depuis la section « Chat des membres » de `admin.html`. Les membres bannis sont bloqués et l’IP des messages est visible seulement par l’équipe. Le schéma à installer une fois se trouve dans `supabase/chat.sql`.
+
+
+## Journal du serveur
+
+Dans `admin.html`, la section « Journal du serveur » est réservée à l’administrateur. Elle affiche les 200 activités les plus récentes du serveur Supabase : entrées reçues (photos, moments de jeu, candidatures, résultats de classement et messages du chat), sorties (publications, refus, retraits et suppressions) et actions de l’équipe (actualités, bannissements, débannissements et rôles). Des filtres Entrées / Sorties / Actions et une recherche par pseudo, titre ou IP sont offerts, avec rafraîchissement automatique toutes les 15 secondes. Le schéma à installer une fois se trouve dans `supabase/activity.sql`; il ajoute aussi l’activité déjà présente, sans doublon. Le journal ne montre pas les simples visites de pages sur GitHub Pages.

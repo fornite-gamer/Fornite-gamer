@@ -22,6 +22,7 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 .hidden{display:none!important}.queue{margin-top:24px}.queue-list{display:grid;gap:14px;margin-top:14px}.submission{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#04132b}.submission img{width:100%;height:170px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}.submission h3{margin:0 0 6px}.submission p{color:var(--muted);margin:5px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.approve{background:linear-gradient(110deg,#087a45,#12b76a)}.reject{background:linear-gradient(110deg,#8a1d2a,#c93444)}@media(max-width:650px){.submission{grid-template-columns:1fr}}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.card{padding:20px}}
 .ban-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.ban-form label{display:block;font-weight:800;margin-bottom:5px}.ban-form input,.ban-form select{width:100%;padding:11px;border-radius:10px;background:#03132b;color:white;border:1px solid #398dcc}.ban-form .wide{grid-column:1/-1}@media(max-width:700px){.ban-form{grid-template-columns:1fr}}
+.activity-tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:14px 0}.activity-tools input{flex:1 1 220px;width:auto}.activity-filter{background:#17345a}.activity-filter.active{background:linear-gradient(110deg,#0759c9,#00aeea)}.activity-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.activity-stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:#04132b;text-align:center}.activity-stat strong{display:block;font-size:26px}.activity-badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:13px;font-weight:900}.activity-badge.entree{background:#087a45}.activity-badge.sortie{background:#8a1d2a}.activity-badge.action{background:#0759c9}@media(max-width:650px){.activity-stats{grid-template-columns:1fr}}
 .news-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.news-form label{display:block;font-weight:800;margin-bottom:5px}.news-form input,.news-form select,.news-form textarea{width:100%;padding:11px;border-radius:10px;background:#03132b;color:white;border:1px solid #398dcc}.news-form textarea{min-height:130px;resize:vertical}.news-form .wide{grid-column:1/-1}.news-check{display:flex;gap:9px;align-items:center}.news-check input{width:auto}@media(max-width:700px){.news-form{grid-template-columns:1fr}}
 </style>
 </head>
@@ -45,8 +46,13 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <article class="action"><h2>🛡️ Modération</h2><p>Vérifie les photos de game proposées par la communauté avant leur publication.</p><a class="btn" href="#photoQueue">Voir les photos en attente</a></article>
 <article class="action"><h2>🎮 Galerie</h2><p>Consulte la galerie publique et ses catégories.</p><a class="btn" href="./#galerie">Ouvrir la galerie</a></article>
 <article class="action hidden" id="adminAction"><h2>👑 Administration du site</h2><p>Gère les fichiers du site et la galerie approuvée dans GitHub.</p><a class="btn" href="https://github.com/fornite-gamer/Fornite-gamer" target="_blank" rel="noopener">Ouvrir le dépôt</a></article>
+<article class="action hidden" id="activityAction"><h2>📡 Journal du serveur</h2><p>Vois les entrées reçues, les publications, les retraits et les actions de l’équipe.</p><a class="btn" href="#activityQueue">Ouvrir le journal</a></article>
 <article class="action hidden" id="databaseAction"><h2>🗄️ Base de données</h2><p>Gère les comptes et les rôles de l’équipe dans Supabase.</p><a class="btn" href="https://supabase.com/dashboard" target="_blank" rel="noopener">Ouvrir Supabase</a></article>
 </div>
+<div class="queue hidden" id="activityQueue"><div class="row"><div><h2>📡 Journal du serveur</h2><p class="sub">Tout ce qui entre et sort du serveur du site : photos, messages, candidatures, classement, chat, actualités, bannissements et rôles de l’équipe. Visible seulement par l’administrateur. Le journal se rafraîchit automatiquement toutes les 15 secondes.</p></div><button class="secondary" id="refreshActivity" type="button">Actualiser</button></div>
+<div class="activity-stats"><div class="activity-stat"><strong id="activityEntryCount">0</strong>⬇️ Entrées reçues</div><div class="activity-stat"><strong id="activityExitCount">0</strong>⬆️ Sorties et retraits</div><div class="activity-stat"><strong id="activityActionCount">0</strong>🛡️ Actions de l’équipe</div></div>
+<div class="activity-tools"><button class="activity-filter active" type="button" data-activity-filter="tout">Tout</button><button class="activity-filter" type="button" data-activity-filter="entree">⬇️ Entrées</button><button class="activity-filter" type="button" data-activity-filter="sortie">⬆️ Sorties</button><button class="activity-filter" type="button" data-activity-filter="action">🛡️ Actions</button><input id="activitySearch" type="search" placeholder="Rechercher un pseudo, un titre, une IP…"></div>
+<div class="queue-list" id="activityList"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="photoQueue"><div class="row"><div><h2>📸 Photos en attente</h2><p class="sub">Approuve seulement les photos appropriées pour la galerie publique.</p></div><button class="secondary" id="refreshPhotos" type="button">Actualiser</button></div><div class="queue-list" id="photoQueueList"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="publishedPhotoQueue"><div class="row"><div><h2>🖼️ Photos publiées</h2><p class="sub">Retire une photo déjà approuvée : elle disparaîtra de la galerie et le fichier sera supprimé.</p></div><button class="secondary" id="refreshPublishedPhotos" type="button">Actualiser</button></div><div class="queue-list" id="publishedPhotoList"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="postQueue"><div class="row"><div><h2>💬 Messages en attente</h2><p class="sub">Approuve seulement les moments de jeu appropriés pour la page communauté.</p></div><button class="secondary" id="refreshPosts" type="button">Actualiser</button></div><div class="queue-list" id="postQueueList"><p class="sub">Chargement…</p></div></div>
@@ -109,9 +115,13 @@ async function showSession(session){
   badge.classList.toggle('moderator',!isAdmin);
   document.getElementById('welcomeTitle').textContent='Bienvenue'+(profile.display_name?', '+profile.display_name:'');
   document.getElementById('profileLine').textContent=profile.email||session.user.email||'';
+  currentRole=profile.role;
   document.getElementById('adminAction').classList.toggle('hidden',!isAdmin);
+  document.getElementById('activityAction').classList.toggle('hidden',!isAdmin);
+  document.getElementById('activityQueue').classList.toggle('hidden',!isAdmin);
   document.getElementById('databaseAction').classList.toggle('hidden',!isAdmin);
   currentUserId=session.user.id;
+  if(isAdmin)await loadActivityLog();
   await loadPendingPhotos();
   await loadPublishedPhotos();
   await loadPendingPosts();
@@ -124,6 +134,9 @@ async function showSession(session){
 }
 
 let currentUserId=null;
+let currentRole=null;
+let activityItems=[];
+let activityFilter='tout';
 function photoUrl(path){return SUPABASE_URL+'/storage/v1/object/public/game-photos/'+path.split('/').map(encodeURIComponent).join('/')}
 async function reviewPhoto(item,decision,button){
   button.disabled=true;
@@ -522,6 +535,81 @@ async function loadChatAdmin(){
 }
 document.getElementById('refreshChat').addEventListener('click',loadChatAdmin);
 
+
+
+function activityDirectionLabel(direction){
+  if(direction==='entree')return '⬇️ Entrée';
+  if(direction==='sortie')return '⬆️ Sortie';
+  return '🛡️ Action';
+}
+function renderActivityLog(){
+  const list=document.getElementById('activityList');
+  const search=document.getElementById('activitySearch').value.trim().toLowerCase();
+  list.replaceChildren();
+  document.getElementById('activityEntryCount').textContent=activityItems.filter(item=>item.direction==='entree').length;
+  document.getElementById('activityExitCount').textContent=activityItems.filter(item=>item.direction==='sortie').length;
+  document.getElementById('activityActionCount').textContent=activityItems.filter(item=>item.direction==='action').length;
+  const visible=activityItems.filter(item=>{
+    if(activityFilter!=='tout'&&item.direction!==activityFilter)return false;
+    if(!search)return true;
+    return [item.title,item.details,item.actor_name,item.actor_role,item.ip_address,item.event_type,item.source_table]
+      .filter(Boolean).join(' ').toLowerCase().includes(search);
+  });
+  if(!visible.length){
+    const p=document.createElement('p');p.className='sub';
+    p.textContent=activityItems.length?'Aucune activité ne correspond à ce filtre.':'Aucune activité enregistrée pour le moment.';
+    list.append(p);return;
+  }
+  for(const item of visible){
+    const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
+    const body=document.createElement('div');
+    const top=document.createElement('div');top.className='row';
+    const h=document.createElement('h3');h.textContent=item.title;
+    const badge=document.createElement('span');badge.className='activity-badge '+item.direction;
+    badge.textContent=activityDirectionLabel(item.direction);
+    top.append(h,badge);
+    const meta=document.createElement('p');
+    meta.textContent=[
+      item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'',
+      item.actor_name?'Par : '+item.actor_name:'',
+      item.actor_role?'Rôle : '+item.actor_role:'',
+      item.ip_address?'IP : '+item.ip_address:''
+    ].filter(Boolean).join(' • ');
+    body.append(top,meta);
+    if(item.details){
+      const details=document.createElement('p');details.textContent=item.details;body.append(details);
+    }
+    card.append(body);list.append(card);
+  }
+}
+async function loadActivityLog(){
+  if(currentRole!=='admin')return;
+  const list=document.getElementById('activityList');
+  const {data,error}=await client.from('activity_log')
+    .select('id,direction,event_type,title,details,actor_name,actor_role,ip_address,source_table,created_at')
+    .order('created_at',{ascending:false}).limit(200);
+  if(error){
+    activityItems=[];
+    list.replaceChildren();
+    const p=document.createElement('p');p.className='sub';
+    p.textContent='Le journal est temporairement indisponible. Le script SQL du journal doit être installé dans Supabase.';
+    list.append(p);return;
+  }
+  activityItems=data||[];
+  renderActivityLog();
+}
+document.getElementById('refreshActivity').addEventListener('click',loadActivityLog);
+document.getElementById('activitySearch').addEventListener('input',renderActivityLog);
+document.querySelectorAll('[data-activity-filter]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    activityFilter=button.dataset.activityFilter;
+    document.querySelectorAll('[data-activity-filter]').forEach(item=>item.classList.toggle('active',item===button));
+    renderActivityLog();
+  });
+});
+setInterval(()=>{
+  if(currentRole==='admin'&&!dashboardCard.classList.contains('hidden'))loadActivityLog();
+},15000);
 
 document.getElementById('newsForm').addEventListener('submit',async event=>{
   event.preventDefault();
