@@ -13,7 +13,7 @@
 </style>
 </head>
 <body>
-<header><div class="head-wrap"><div class="topline"><a class="brand" href="#accueil">⚡ FORTNITE <span>GAMER</span></a><div class="top-actions"><a class="admin" href="admin.html">🔐 ADMIN</a><a class="moderator" href="admin.html">🛡️ MODÉRATEUR</a><a class="report-link" href="#signalement">🚨 SIGNALEMENT</a></div></div><nav aria-label="Navigation principale"><a href="#accueil">⌂ Accueil</a><a href="#actualites">📰 Actualités</a><a href="#classement">👑 Classement</a><a href="#evenements">🏆 Événements</a><a href="#galerie">🎮 Galerie</a><a href="#abonnement">⭐ Abonnement</a><a href="#medias">📸 Ajouter photo</a><a href="chat.html">💬 Chat</a><a href="communaute.html">👥 Communauté</a><a href="#equipe">🛡️ Équipe</a></nav></div></header>
+<header><div class="head-wrap"><div class="topline"><a class="brand" href="#accueil">⚡ FORTNITE <span>GAMER</span></a><div class="top-actions"><a class="admin" href="admin.html">🔐 ADMIN</a><a class="moderator" href="admin.html">🛡️ MODÉRATEUR</a><a class="report-link" href="#signalement">🚨 SIGNALEMENT</a></div></div><nav aria-label="Navigation principale"><a href="#accueil">⌂ Accueil</a><a href="#actualites">📰 Actualités</a><a href="#classement">👑 Classement</a><a href="#evenements">🏆 Événements</a><a href="#teams">🤝 Teams</a><a href="#galerie">🎮 Galerie</a><a href="#abonnement">⭐ Abonnement</a><a href="#medias">📸 Ajouter photo</a><a href="chat.html">💬 Chat</a><a href="communaute.html">👥 Communauté</a><a href="#equipe">🛡️ Équipe</a></nav></div></header>
 <main class="container">
 <section class="hero" id="accueil"><span class="eyebrow">LA COMMUNAUTÉ DES JOUEURS</span><h1>FORTNITE <span>GAMER</span></h1><div class="tagline">Joue • Gagne • Progresse</div><p>Partage tes meilleurs moments, découvre les créations des joueurs et rejoins une communauté passionnée.</p><a class="btn" href="communaute.html">🎮 Rejoindre la communauté&nbsp; ›</a><p class="disclaimer">Communauté indépendante de fans — non affiliée à Epic Games.</p></section>
 <section id="actualites"><div class="section-head"><div><h2>📰 Actualités <span class="accent">Fortnite</span></h2><p class="sub">Les annonces, nouveautés, événements et astuces publiés par l’équipe Fortnite Gamer.</p></div><span class="eyebrow">NOUVELLES</span></div><div class="grid two" id="newsGrid" aria-live="polite"><article class="card empty"><div class="slot">📰</div><h3>Chargement des actualités…</h3><p>Les dernières nouvelles arrivent.</p></article></div></section>
@@ -47,6 +47,38 @@
 <button class="btn" id="eventRegistrationSubmit" type="submit">🏆 Envoyer mon inscription</button>
 <p class="status" id="eventRegistrationStatus" role="status"></p>
 </form></div></section>
+<section id="teams"><div class="section-head"><div><h2>🤝 Teams <span class="accent">de joueurs</span></h2><p class="sub">Forme ta team ou rejoins d’autres membres pour jouer ensemble. Chaque team et chaque demande est vérifiée par l’équipe avant publication ou confirmation.</p></div><span class="eyebrow">JOUER ENSEMBLE</span></div>
+<div class="grid two" id="playerTeamsGrid" aria-live="polite"><article class="card empty"><div class="slot">🤝</div><h3>Chargement des teams…</h3><p>Les équipes de joueurs arrivent.</p></article></div>
+<div class="grid two" style="margin-top:18px">
+<div class="card form-card"><h3>👑 Créer ma team</h3><p class="sub">Deviens capitaine, choisis ton mode et invite d’autres membres à jouer avec toi.</p>
+<form id="playerTeamForm">
+<div class="field"><label for="ptName">Nom de la team</label><input id="ptName" maxlength="60" minlength="3" required placeholder="Ex. Les Victoires Royales"></div>
+<div class="field"><label for="ptCaptain">Ton pseudo Fortnite (capitaine)</label><input id="ptCaptain" maxlength="40" minlength="2" required autocomplete="nickname" placeholder="Ex. Joueur123"></div>
+<div class="field"><label for="ptEmail">Courriel du capitaine (optionnel)</label><input id="ptEmail" type="email" maxlength="120" autocomplete="email" placeholder="Pour te contacter au sujet de ta team"></div>
+<div class="field"><label for="ptMode">Mode principal</label><select id="ptMode" required><option value="duo">Duo</option><option value="trio">Trio</option><option value="escouade" selected>Escouade</option><option value="tous">Tous les modes</option></select></div>
+<div class="field"><label for="ptPlatform">Plateforme principale</label><select id="ptPlatform" required><option value="toutes">Toutes les plateformes</option><option value="playstation">PlayStation</option><option value="xbox">Xbox</option><option value="nintendo">Nintendo Switch</option><option value="pc">PC</option><option value="mobile">Mobile</option><option value="autre">Autre</option></select></div>
+<div class="field"><label for="ptMaxPlayers">Nombre maximum de joueurs</label><input id="ptMaxPlayers" type="number" min="2" max="100" step="1" value="4" required></div>
+<div class="field"><label for="ptAvailability">Disponibilités</label><input id="ptAvailability" maxlength="120" minlength="3" required placeholder="Ex. Les soirs et la fin de semaine"></div>
+<div class="field"><label for="ptDescription">Description de la team</label><textarea id="ptDescription" maxlength="800" minlength="10" required placeholder="Présente ta team, ton style de jeu et les joueurs que tu recherches…"></textarea></div>
+<div class="hide" aria-hidden="true"><label for="ptWebsite">Ne pas remplir</label><input id="ptWebsite" tabindex="-1" autocomplete="off"></div>
+<label class="check"><input id="ptConsent" type="checkbox" required><span>Je respecte les règles de la communauté. Je comprends que ma team sera vérifiée avant publication et que mon adresse IP peut être enregistrée pour la modération et la sécurité.</span></label>
+<button class="btn" id="playerTeamSubmit" type="submit">🤝 Envoyer ma team en modération</button>
+<p class="status" id="playerTeamStatus" role="status"></p>
+</form></div>
+<div class="card form-card"><h3>🎮 Rejoindre une team</h3><p class="sub">Choisis une team qui recrute et envoie ta demande. Elle sera confirmée après approbation par l’équipe.</p>
+<form id="playerTeamJoinForm">
+<div class="field"><label for="ptjTeam">Team</label><select id="ptjTeam" required><option value="">Chargement des teams ouvertes…</option></select></div>
+<div class="field"><label for="ptjPseudo">Ton pseudo Fortnite</label><input id="ptjPseudo" maxlength="40" minlength="2" required autocomplete="nickname" placeholder="Ex. Joueur123"></div>
+<div class="field"><label for="ptjEmail">Courriel (optionnel)</label><input id="ptjEmail" type="email" maxlength="120" autocomplete="email" placeholder="Pour te contacter au sujet de la team"></div>
+<div class="field"><label for="ptjPlatform">Plateforme</label><select id="ptjPlatform" required><option value="playstation">PlayStation</option><option value="xbox">Xbox</option><option value="nintendo">Nintendo Switch</option><option value="pc">PC</option><option value="mobile">Mobile</option><option value="autre" selected>Autre</option></select></div>
+<div class="field"><label for="ptjLevel">Niveau (optionnel)</label><input id="ptjLevel" type="number" min="1" max="10000" step="1" placeholder="Ex. 120"></div>
+<div class="field"><label for="ptjMessage">Message pour la team (optionnel)</label><textarea id="ptjMessage" maxlength="500" placeholder="Présente-toi et dis quand tu peux jouer…"></textarea></div>
+<div class="hide" aria-hidden="true"><label for="ptjWebsite">Ne pas remplir</label><input id="ptjWebsite" tabindex="-1" autocomplete="off"></div>
+<label class="check"><input id="ptjConsent" type="checkbox" required><span>Je respecte les règles de la communauté. Je comprends que ma demande sera vérifiée avant confirmation et que mon adresse IP peut être enregistrée pour la modération et la sécurité.</span></label>
+<button class="btn" id="playerTeamJoinSubmit" type="submit">🎮 Envoyer ma demande</button>
+<p class="status" id="playerTeamJoinStatus" role="status"></p>
+</form></div>
+</div></section>
 <section id="galerie"><div class="section-head"><div><h2>🎮 Galerie <span class="accent">Fortnite</span></h2><p class="sub">Les moments épiques et les créations approuvées de la communauté.</p></div><span class="eyebrow">HIGHLIGHTS</span></div><div class="filters" role="group" aria-label="Filtrer la galerie"><button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tout</button><button class="filter-btn" type="button" data-filter="moments" aria-pressed="false">⚡ Moments épiques</button><button class="filter-btn" type="button" data-filter="clips" aria-pressed="false">🏆 Meilleurs clips</button><button class="filter-btn" type="button" data-filter="creations" aria-pressed="false">🌌 Créations</button><button class="filter-btn" type="button" data-filter="vedette" aria-pressed="false">👑 Joueur vedette</button></div><div class="grid" id="galleryGrid" aria-live="polite"><article class="card feature empty"><div class="slot">⏳ Chargement de la galerie…</div></article></div><p class="note">Un média apparaît ici seulement après vérification et approbation par l’équipe.</p></section>
 <section id="abonnement"><div class="section-head"><div><h2>⭐ Abonnements</h2><p class="sub">Choisis ton niveau de participation à la communauté.</p></div></div><div class="grid two"><article class="card"><div class="icon">🆓</div><h3>Membre gratuit</h3><div class="price">Gratuit</div><p>Accès à la communauté et à la galerie publique.</p><span class="tag">Accès communautaire</span></article><article class="card vip"><div class="icon">💎</div><h3>Membre VIP</h3><div class="price">VIP</div><p>Badge VIP, mises en avant et événements — avantages à confirmer avant activation.</p><button type="button" onclick="alert('Les abonnements et paiements ne sont pas encore activés.')">Bientôt disponible</button><p class="small">Aucun paiement n'est collecté pour le moment.</p></article></div></section>
 <section id="medias"><div class="section-head"><div><h2>📸 Ajoute ta photo de game</h2><p class="sub">Tout le monde peut proposer une photo. Elle apparaîtra dans la galerie après approbation par l’équipe.</p></div><span class="eyebrow">COMMUNAUTÉ</span></div><div class="card form-card"><ol class="steps"><li>Écris ton pseudo Fortnite et le titre de ta photo.</li><li>Choisis ta capture de game.</li><li>Envoie-la : elle part en modération, sans compte GitHub.</li><li>Après approbation, elle apparaît automatiquement dans la galerie.</li></ol><form id="photoForm"><div class="field"><label for="pseudo">Ton pseudo Fortnite</label><input id="pseudo" name="pseudo" maxlength="40" minlength="2" required autocomplete="nickname" placeholder="Ex. Joueur123"></div><div class="field"><label for="category">Catégorie</label><select id="category" name="category" required><option value="moments">⚡ Moments épiques</option><option value="creations">🌌 Univers des joueurs</option><option value="vedette">👑 Joueur vedette</option></select></div><div class="field"><label for="mediaTitle">Titre de la photo</label><input id="mediaTitle" name="mediaTitle" maxlength="80" minlength="3" required placeholder="Ex. Victoire royale au dernier cercle"></div><div class="field"><label for="caption">Description (optionnel)</label><textarea id="caption" name="caption" maxlength="500" placeholder="Raconte ce qui se passe dans ta photo…"></textarea></div><div class="field"><label for="file">Ta photo de game</label><input id="file" name="file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" required><p class="note">Formats acceptés : JPG, PNG, WebP ou GIF. Maximum 10 Mo. La photo sera optimisée automatiquement avant l’envoi.</p></div><div class="preview" id="preview" aria-live="polite"></div><div class="hide" aria-hidden="true"><label for="website">Ne pas remplir</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div><label class="check"><input id="consent" type="checkbox" required><span>Je confirme que je peux partager cette photo, qu’elle ne contient pas d’information personnelle sensible et je comprends qu’elle sera vérifiée avant publication et que mon adresse IP peut être enregistrée pour la modération et la sécurité.</span></label><button class="btn" id="photoSubmit" type="submit">📸 Envoyer ma photo en modération</button><p class="status" id="mediaStatus" role="status"></p></form></div></section>
@@ -279,6 +311,123 @@ if(eventRegistrationForm){
 }
 loadEvents();
 
+
+
+const PLAYER_TEAM_PLATFORM_LABELS={toutes:'Toutes les plateformes',playstation:'PlayStation',xbox:'Xbox',nintendo:'Nintendo Switch',pc:'PC',mobile:'Mobile',autre:'Autre'};
+let openPlayerTeams=[];
+async function loadPlayerTeams(){
+  const grid=document.getElementById('playerTeamsGrid');
+  const choice=document.getElementById('ptjTeam');
+  if(!grid||!choice)return;
+  if(!supabaseClient){
+    grid.replaceChildren(placeholder('🤝','Teams bientôt disponibles','Reviens bientôt pour former ta team.'));
+    choice.replaceChildren(new Option('Aucune team ouverte pour le moment',''));
+    return;
+  }
+  const {data,error}=await supabaseClient.from('player_teams')
+    .select('id,name,captain_pseudo,mode,platform,max_players,availability,description,recruiting,created_at')
+    .eq('status','approved').order('recruiting',{ascending:false}).order('created_at',{ascending:false}).limit(24);
+  grid.replaceChildren();choice.replaceChildren();openPlayerTeams=[];
+  if(error||!data||!data.length){
+    const card=placeholder('🤝','Aucune team pour le moment','Crée la première team de joueurs Fortnite Gamer avec le formulaire ci-dessous!');
+    card.classList.add('empty');grid.append(card);
+    choice.append(new Option('Aucune team ouverte pour le moment',''));
+    return;
+  }
+  for(const item of data){
+    let memberCount=1;let members=[];
+    try{
+      const countResult=await supabaseClient.rpc('player_team_member_count',{check_team_id:item.id});
+      if(!countResult.error&&typeof countResult.data==='number')memberCount=countResult.data;
+      const membersResult=await supabaseClient.from('player_team_requests').select('pseudo').eq('team_id',item.id).eq('status','approved').order('created_at',{ascending:true}).limit(100);
+      if(!membersResult.error&&membersResult.data)members=membersResult.data.map(member=>member.pseudo);
+    }catch(error){}
+    const isFull=memberCount>=item.max_players;
+    const canJoin=item.recruiting&&!isFull;
+    if(canJoin)openPlayerTeams.push(item);
+    const card=document.createElement('article');card.className='card feature';
+    const tag=document.createElement('span');tag.className='tag';tag.textContent='🤝 '+(MODE_LABELS[item.mode]||item.mode);
+    const h=document.createElement('h3');h.textContent=item.name;
+    const meta=document.createElement('p');meta.className='meta';
+    meta.textContent='👑 Capitaine : '+item.captain_pseudo+' • '+(PLAYER_TEAM_PLATFORM_LABELS[item.platform]||item.platform)+' • Joueurs : '+memberCount+' / '+item.max_players;
+    const availability=document.createElement('p');availability.className='meta';availability.textContent='🕒 '+item.availability;
+    const description=document.createElement('p');description.textContent=item.description;description.style.whiteSpace='pre-wrap';
+    const roster=document.createElement('p');roster.className='meta';
+    roster.textContent='Membres : '+[item.captain_pseudo,...members].join(', ');
+    const status=document.createElement('p');status.className='status';
+    status.textContent=isFull?'🔒 Team complète':item.recruiting?'✅ Recrutement ouvert':'🔒 Recrutement fermé';
+    card.append(tag,h,meta,availability,description,roster,status);
+    if(canJoin){
+      const button=document.createElement('button');button.type='button';button.textContent='🎮 Rejoindre cette team';
+      button.addEventListener('click',()=>{
+        choice.value=item.id;
+        document.getElementById('playerTeamJoinForm').scrollIntoView({behavior:'smooth',block:'start'});
+        document.getElementById('ptjPseudo').focus();
+      });
+      card.append(button);
+    }
+    grid.append(card);
+  }
+  if(openPlayerTeams.length){
+    choice.append(new Option('Choisis une team',''));
+    for(const item of openPlayerTeams)choice.append(new Option(item.name+' — '+(MODE_LABELS[item.mode]||item.mode),item.id));
+  }else choice.append(new Option('Aucune team ouverte pour le moment',''));
+}
+const playerTeamForm=document.getElementById('playerTeamForm');
+if(playerTeamForm){
+  playerTeamForm.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const status=document.getElementById('playerTeamStatus');
+    const submit=document.getElementById('playerTeamSubmit');
+    if(document.getElementById('ptWebsite').value)return;
+    if(!supabaseClient){status.textContent='Les teams sont en préparation. Réessaie bientôt.';return}
+    submit.disabled=true;status.textContent='Envoi de ta team…';
+    const {error}=await supabaseClient.from('player_teams').insert({
+      name:document.getElementById('ptName').value.trim(),
+      captain_pseudo:document.getElementById('ptCaptain').value.trim(),
+      captain_email:document.getElementById('ptEmail').value.trim()||null,
+      mode:document.getElementById('ptMode').value,
+      platform:document.getElementById('ptPlatform').value,
+      max_players:Number(document.getElementById('ptMaxPlayers').value),
+      availability:document.getElementById('ptAvailability').value.trim(),
+      description:document.getElementById('ptDescription').value.trim(),
+      recruiting:true,
+      status:'pending'
+    });
+    submit.disabled=false;
+    if(error){status.textContent='Ta team n’a pas pu être envoyée. Le nom est peut-être déjà utilisé. Vérifie tes informations et réessaie.';return}
+    playerTeamForm.reset();document.getElementById('ptMaxPlayers').value='4';
+    status.textContent='✅ Team envoyée! Elle apparaîtra ici après approbation par l’équipe.';
+  });
+}
+const playerTeamJoinForm=document.getElementById('playerTeamJoinForm');
+if(playerTeamJoinForm){
+  playerTeamJoinForm.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const status=document.getElementById('playerTeamJoinStatus');
+    const submit=document.getElementById('playerTeamJoinSubmit');
+    if(document.getElementById('ptjWebsite').value)return;
+    if(!supabaseClient){status.textContent='Les teams sont en préparation. Réessaie bientôt.';return}
+    if(!document.getElementById('ptjTeam').value){status.textContent='Choisis d’abord une team ouverte.';return}
+    submit.disabled=true;status.textContent='Envoi de ta demande…';
+    const levelValue=document.getElementById('ptjLevel').value;
+    const {error}=await supabaseClient.from('player_team_requests').insert({
+      team_id:document.getElementById('ptjTeam').value,
+      pseudo:document.getElementById('ptjPseudo').value.trim(),
+      email:document.getElementById('ptjEmail').value.trim()||null,
+      platform:document.getElementById('ptjPlatform').value,
+      level:levelValue?Number(levelValue):null,
+      message:document.getElementById('ptjMessage').value.trim()||null,
+      status:'pending'
+    });
+    submit.disabled=false;
+    if(error){status.textContent='Ta demande n’a pas pu être envoyée. La team est peut-être complète ou tu as déjà une demande en attente.';await loadPlayerTeams();return}
+    playerTeamJoinForm.reset();
+    status.textContent='✅ Demande envoyée! Elle sera confirmée après approbation par l’équipe.';
+    await loadPlayerTeams();
+  });
+}
+loadPlayerTeams();
 
 const fileInput=document.getElementById('file'),preview=document.getElementById('preview'),mediaStatus=document.getElementById('mediaStatus');
 const ALLOWED_TYPES=new Set(['image/png','image/jpeg','image/gif','image/webp']);

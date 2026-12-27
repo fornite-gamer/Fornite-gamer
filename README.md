@@ -80,3 +80,8 @@ Dans `admin.html`, la section « Journal du serveur » est réservée à l’adm
 ## Événements et tournois
 
 La page d’accueil affiche les événements publiés dans `public.events` : tournois, parties communautaires et concours, avec date, mode, places, prix et règles. Tout le monde peut s’inscrire à un événement ouvert depuis le formulaire public; l’inscription est enregistrée dans `public.event_registrations` avec le statut `pending`, puis approuvée ou refusée par l’équipe dans `admin.html`, sous « Événements et tournois ». Les membres bannis sont bloqués, l’IP des inscriptions est visible seulement par l’équipe, et l’activité des événements et des inscriptions apparaît dans le Journal du serveur. Le schéma à installer une fois, après le journal, se trouve dans `supabase/events.sql`.
+
+
+## Teams de joueurs
+
+La page d’accueil affiche les teams de joueurs approuvées dans `public.player_teams`. Tout le monde peut proposer une team (nom, capitaine, mode, plateforme, nombre de joueurs, disponibilités et description) ou demander à rejoindre une team qui recrute; les teams et les demandes restent en attente jusqu’à l’approbation de l’équipe dans `admin.html`, sous « Teams de joueurs ». Le capitaine compte comme premier joueur, la capacité maximale est vérifiée avant l’ajout d’un membre, les membres bannis sont bloqués, les courriels et IP restent visibles seulement par l’équipe, et l’activité apparaît dans le Journal du serveur. Le schéma à installer une fois, après le journal, se trouve dans `supabase/player-teams.sql`.

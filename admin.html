@@ -104,6 +104,11 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <h3>📅 Événements créés</h3><div class="queue-list" id="eventList"><p class="sub">Chargement…</p></div>
 <h3>⏳ Inscriptions en attente</h3><div class="queue-list" id="eventRegistrationPending"><p class="sub">Chargement…</p></div>
 <h3>✅ Joueurs inscrits</h3><div class="queue-list" id="eventRegistrationApproved"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="playerTeamQueue"><div class="row"><div><h2>🤝 Teams de joueurs</h2><p class="sub">Vérifie les teams créées par les membres et les demandes pour les rejoindre avant confirmation.</p></div><button class="secondary" id="refreshPlayerTeams" type="button">Actualiser</button></div>
+<h3>⏳ Teams en attente</h3><div class="queue-list" id="playerTeamPending"><p class="sub">Chargement…</p></div>
+<h3>✅ Teams publiées</h3><div class="queue-list" id="playerTeamApproved"><p class="sub">Chargement…</p></div>
+<h3>⏳ Demandes pour rejoindre une team</h3><div class="queue-list" id="playerTeamRequestPending"><p class="sub">Chargement…</p></div>
+<h3>✅ Membres des teams</h3><div class="queue-list" id="playerTeamRequestApproved"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="chatQueue"><div class="row"><div><h2>💬 Chat des membres</h2><p class="sub">Surveille la conversation des membres. Tu peux supprimer un message ou bannir un membre indésirable.</p></div><button class="secondary" id="refreshChat" type="button">Actualiser</button></div>
 <div class="queue-list" id="chatList"><p class="sub">Chargement…</p></div></div>
 <p class="status" id="dashboardStatus" role="status"></p>
@@ -150,6 +155,7 @@ async function showSession(session){
   await loadNewsAdmin();
   await loadLeaderboardAdmin();
   await loadEventsAdmin();
+  await loadPlayerTeamsAdmin();
   await loadChatAdmin();
 }
 
@@ -678,6 +684,135 @@ document.getElementById('eventForm').addEventListener('submit',async event=>{
   dashboardStatus.textContent=payload.published?'🏆 Événement publié sur la page d’accueil.':'📝 Événement enregistré comme brouillon.';
   await loadEventsAdmin();
 });
+
+
+const PLAYER_TEAM_PLATFORM_LABELS={toutes:'Toutes les plateformes',playstation:'PlayStation',xbox:'Xbox',nintendo:'Nintendo Switch',pc:'PC',mobile:'Mobile',autre:'Autre'};
+async function reviewPlayerTeam(item,changes,button,message){
+  button.disabled=true;
+  const {error}=await client.from('player_teams').update({...changes,updated_at:new Date().toISOString(),reviewed_at:new Date().toISOString(),reviewed_by:currentUserId}).eq('id',item.id);
+  if(error){dashboardStatus.textContent='La modification de la team n’a pas fonctionné. Actualise et réessaie.';button.disabled=false;return}
+  dashboardStatus.textContent=message;
+  await loadPlayerTeamsAdmin();
+}
+async function deletePlayerTeam(item,button){
+  if(!confirm('Supprimer définitivement la team « '+item.name+' » et toutes ses demandes?'))return;
+  button.disabled=true;
+  const {error}=await client.from('player_teams').delete().eq('id',item.id);
+  if(error){dashboardStatus.textContent='La suppression de la team n’a pas fonctionné. Actualise et réessaie.';button.disabled=false;return}
+  dashboardStatus.textContent='🗑️ Team supprimée.';
+  await loadPlayerTeamsAdmin();
+}
+async function reviewPlayerTeamRequest(item,decision,button){
+  button.disabled=true;
+  const {error}=await client.from('player_team_requests').update({status:decision,reviewed_at:new Date().toISOString(),reviewed_by:currentUserId}).eq('id',item.id);
+  if(error){dashboardStatus.textContent=decision==='approved'?'La demande n’a pas pu être approuvée. La team est peut-être complète.':'La révision de la demande n’a pas fonctionné. Actualise et réessaie.';button.disabled=false;return}
+  dashboardStatus.textContent=decision==='approved'?'✅ Joueur ajouté à la team.':'❌ Demande refusée ou joueur retiré de la team.';
+  await loadPlayerTeamsAdmin();
+}
+function playerTeamCard(item,requests,approved){
+  const approvedRequests=requests.filter(request=>request.team_id===item.id&&request.status==='approved');
+  const pendingRequests=requests.filter(request=>request.team_id===item.id&&request.status==='pending');
+  const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
+  const body=document.createElement('div');
+  const h=document.createElement('h3');h.textContent='🤝 '+item.name;
+  const meta=document.createElement('p');
+  meta.textContent=[
+    '👑 Capitaine : '+item.captain_pseudo,
+    EVENT_MODE_LABELS[item.mode]||item.mode,
+    PLAYER_TEAM_PLATFORM_LABELS[item.platform]||item.platform,
+    'Joueurs : '+(approvedRequests.length+1)+' / '+item.max_players,
+    'Demandes en attente : '+pendingRequests.length,
+    item.recruiting?'Recrutement ouvert':'Recrutement fermé',
+    item.captain_email?'Courriel : '+item.captain_email:'',
+    item.submitter_ip?'IP : '+item.submitter_ip:'',
+    item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):''
+  ].filter(Boolean).join(' • ');
+  const availability=document.createElement('p');availability.textContent='🕒 '+item.availability;
+  const description=document.createElement('p');description.textContent=item.description;
+  const roster=document.createElement('p');roster.textContent='Membres : '+[item.captain_pseudo,...approvedRequests.map(request=>request.pseudo)].join(', ');
+  const actions=document.createElement('div');actions.className='actions';
+  if(!approved){
+    const approve=document.createElement('button');approve.type='button';approve.className='approve';approve.textContent='✅ Approuver la team';
+    approve.addEventListener('click',()=>reviewPlayerTeam(item,{status:'approved'},approve,'🤝 Team approuvée et publiée.'));
+    const reject=document.createElement('button');reject.type='button';reject.className='reject';reject.textContent='Refuser';
+    reject.addEventListener('click',()=>reviewPlayerTeam(item,{status:'rejected'},reject,'❌ Team refusée.'));
+    actions.append(approve,reject);
+  }else{
+    const recruiting=document.createElement('button');recruiting.type='button';recruiting.className='secondary';
+    recruiting.textContent=item.recruiting?'🔒 Fermer le recrutement':'✅ Ouvrir le recrutement';
+    recruiting.addEventListener('click',()=>reviewPlayerTeam(item,{recruiting:!item.recruiting},recruiting,item.recruiting?'🔒 Recrutement fermé.':'✅ Recrutement ouvert.'));
+    const hide=document.createElement('button');hide.type='button';hide.className='secondary';hide.textContent='🙈 Masquer la team';
+    hide.addEventListener('click',()=>reviewPlayerTeam(item,{status:'rejected'},hide,'🙈 Team masquée.'));
+    const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent='🗑️ Supprimer';
+    remove.addEventListener('click',()=>deletePlayerTeam(item,remove));
+    actions.append(recruiting,hide,remove);
+  }
+  addBanButton(actions,{pseudo:item.captain_pseudo,email:item.captain_email,submitter_ip:item.submitter_ip});
+  body.append(h,meta,availability,description,roster,actions);card.append(body);return card;
+}
+function playerTeamRequestCard(item,approved){
+  const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
+  const body=document.createElement('div');
+  const h=document.createElement('h3');h.textContent=item.pseudo;
+  const teamName=item.player_teams&&item.player_teams.name?item.player_teams.name:'Team';
+  const meta=document.createElement('p');
+  meta.textContent=[
+    '🤝 '+teamName,
+    PLAYER_TEAM_PLATFORM_LABELS[item.platform]||item.platform,
+    item.level?'Niveau '+item.level:'',
+    item.email?'Courriel : '+item.email:'',
+    item.submitter_ip?'IP : '+item.submitter_ip:'',
+    item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):''
+  ].filter(Boolean).join(' • ');
+  body.append(h,meta);
+  if(item.message){const message=document.createElement('p');message.textContent=item.message;body.append(message)}
+  const actions=document.createElement('div');actions.className='actions';
+  if(!approved){
+    const approve=document.createElement('button');approve.type='button';approve.className='approve';approve.textContent='✅ Approuver';
+    approve.addEventListener('click',()=>reviewPlayerTeamRequest(item,'approved',approve));
+    const reject=document.createElement('button');reject.type='button';reject.className='reject';reject.textContent='Refuser';
+    reject.addEventListener('click',()=>reviewPlayerTeamRequest(item,'rejected',reject));
+    actions.append(approve,reject);
+  }else{
+    const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent='🗑️ Retirer de la team';
+    remove.addEventListener('click',()=>reviewPlayerTeamRequest(item,'rejected',remove));
+    actions.append(remove);
+  }
+  addBanButton(actions,item);
+  body.append(actions);card.append(body);return card;
+}
+async function loadPlayerTeamsAdmin(){
+  const pending=document.getElementById('playerTeamPending');
+  const approved=document.getElementById('playerTeamApproved');
+  const requestPending=document.getElementById('playerTeamRequestPending');
+  const requestApproved=document.getElementById('playerTeamRequestApproved');
+  const [teamsResult,requestsResult]=await Promise.all([
+    client.from('player_teams').select('id,name,captain_pseudo,captain_email,mode,platform,max_players,availability,description,recruiting,status,submitter_ip,created_at').in('status',['pending','approved']).order('created_at',{ascending:false}).limit(100),
+    client.from('player_team_requests').select('id,team_id,pseudo,email,platform,level,message,status,submitter_ip,created_at,player_teams(name)').order('created_at',{ascending:false}).limit(200)
+  ]);
+  pending.replaceChildren();approved.replaceChildren();requestPending.replaceChildren();requestApproved.replaceChildren();
+  if(teamsResult.error||requestsResult.error){
+    const message='Les teams de joueurs sont temporairement indisponibles. Le script SQL des teams doit être installé dans Supabase.';
+    for(const target of [pending,approved,requestPending,requestApproved]){
+      const p=document.createElement('p');p.className='sub';p.textContent=message;target.append(p);
+    }
+    return;
+  }
+  const teams=teamsResult.data||[];const requests=requestsResult.data||[];
+  const pendingTeams=teams.filter(item=>item.status==='pending');
+  const approvedTeams=teams.filter(item=>item.status==='approved');
+  if(!pendingTeams.length){const p=document.createElement('p');p.className='sub';p.textContent='Aucune team en attente. Beau travail! 🎉';pending.append(p)}
+  else pendingTeams.forEach(item=>pending.append(playerTeamCard(item,requests,false)));
+  if(!approvedTeams.length){const p=document.createElement('p');p.className='sub';p.textContent='Aucune team publiée pour le moment.';approved.append(p)}
+  else approvedTeams.forEach(item=>approved.append(playerTeamCard(item,requests,true)));
+  const pendingRequests=requests.filter(item=>item.status==='pending');
+  const approvedRequests=requests.filter(item=>item.status==='approved');
+  if(!pendingRequests.length){const p=document.createElement('p');p.className='sub';p.textContent='Aucune demande en attente. Beau travail! 🎉';requestPending.append(p)}
+  else pendingRequests.forEach(item=>requestPending.append(playerTeamRequestCard(item,false)));
+  if(!approvedRequests.length){const p=document.createElement('p');p.className='sub';p.textContent='Aucun membre ajouté à une team pour le moment.';requestApproved.append(p)}
+  else approvedRequests.forEach(item=>requestApproved.append(playerTeamRequestCard(item,true)));
+}
+document.getElementById('refreshPlayerTeams').addEventListener('click',loadPlayerTeamsAdmin);
 
 async function deleteChatMessage(item,button){
   if(!confirm('Supprimer ce message du chat?'))return;
