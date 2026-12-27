@@ -30,7 +30,7 @@ https://fornite-gamer.github.io/Fornite-gamer/
 
 - Tout le monde peut proposer une photo depuis la section « Ajoute ta photo de game » du site, sans compte GitHub.
 - Les photos sont optimisées dans le navigateur, envoyées dans le bucket Supabase Storage `game-photos`, puis inscrites dans `photo_submissions` avec le statut `pending`.
-- Un admin ou un modérateur approuve ou refuse chaque photo dans `admin.html`. Seules les photos `approved` sont chargées dans la galerie publique; une photo refusée est supprimée du stockage.
+- Un admin ou un modérateur approuve ou refuse chaque photo dans `admin.html`. Seules les photos `approved` sont chargées dans la galerie publique; une photo refusée est supprimée du stockage. Dans `admin.html`, la section « Photos publiées » permet aussi de supprimer définitivement une photo déjà approuvée.
 - Le schéma, le bucket et les règles RLS sont dans `supabase/photos.sql`, à exécuter après `supabase/schema.sql`.
 
 ## Page communauté

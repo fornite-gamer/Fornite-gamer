@@ -46,6 +46,7 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <article class="action hidden" id="databaseAction"><h2>🗄️ Base de données</h2><p>Gère les comptes et les rôles de l’équipe dans Supabase.</p><a class="btn" href="https://supabase.com/dashboard" target="_blank" rel="noopener">Ouvrir Supabase</a></article>
 </div>
 <div class="queue" id="photoQueue"><div class="row"><div><h2>📸 Photos en attente</h2><p class="sub">Approuve seulement les photos appropriées pour la galerie publique.</p></div><button class="secondary" id="refreshPhotos" type="button">Actualiser</button></div><div class="queue-list" id="photoQueueList"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="publishedPhotoQueue"><div class="row"><div><h2>🖼️ Photos publiées</h2><p class="sub">Retire une photo déjà approuvée : elle disparaîtra de la galerie et le fichier sera supprimé.</p></div><button class="secondary" id="refreshPublishedPhotos" type="button">Actualiser</button></div><div class="queue-list" id="publishedPhotoList"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="postQueue"><div class="row"><div><h2>💬 Messages en attente</h2><p class="sub">Approuve seulement les moments de jeu appropriés pour la page communauté.</p></div><button class="secondary" id="refreshPosts" type="button">Actualiser</button></div><div class="queue-list" id="postQueueList"><p class="sub">Chargement…</p></div></div>
 <p class="status" id="dashboardStatus" role="status"></p>
 </section>
@@ -79,6 +80,7 @@ async function showSession(session){
   document.getElementById('databaseAction').classList.toggle('hidden',!isAdmin);
   currentUserId=session.user.id;
   await loadPendingPhotos();
+  await loadPublishedPhotos();
   await loadPendingPosts();
 }
 
@@ -96,6 +98,7 @@ async function reviewPhoto(item,decision,button){
     if(error)throw error;
     dashboardStatus.textContent=decision==='approved'?'✅ Photo approuvée et publiée dans la galerie.':'Photo refusée et retirée.';
     await loadPendingPhotos();
+    await loadPublishedPhotos();
   }catch(error){
     dashboardStatus.textContent='La modération n’a pas fonctionné. Actualise la liste et réessaie.';
     button.disabled=false;
@@ -129,6 +132,49 @@ async function loadPendingPhotos(){
   }
 }
 document.getElementById('refreshPhotos').addEventListener('click',loadPendingPhotos);
+
+async function deletePublishedPhoto(item,button){
+  button.disabled=true;
+  dashboardStatus.textContent='Suppression de la photo en cours…';
+  try{
+    const removed=await client.storage.from('game-photos').remove([item.image_path]);
+    if(removed.error)throw removed.error;
+    const {error}=await client.from('photo_submissions').update({status:'rejected',reviewed_at:new Date().toISOString(),reviewed_by:currentUserId}).eq('id',item.id).eq('status','approved');
+    if(error)throw error;
+    dashboardStatus.textContent='🗑️ Photo supprimée de la galerie.';
+    await loadPublishedPhotos();
+  }catch(error){
+    dashboardStatus.textContent='La suppression n’a pas fonctionné. Actualise la liste et réessaie.';
+    button.disabled=false;
+  }
+}
+async function loadPublishedPhotos(){
+  const list=document.getElementById('publishedPhotoList');
+  list.replaceChildren();
+  const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
+  const {data,error}=await client.from('photo_submissions').select('id,pseudo,title,category,description,image_path,created_at').eq('status','approved').order('created_at',{ascending:false}).limit(50);
+  list.replaceChildren();
+  if(error){
+    const p=document.createElement('p');p.className='sub';p.textContent='Les photos publiées sont temporairement indisponibles.';list.append(p);return;
+  }
+  if(!data||!data.length){
+    const p=document.createElement('p');p.className='sub';p.textContent='Aucune photo publiée pour le moment.';list.append(p);return;
+  }
+  for(const item of data){
+    const card=document.createElement('article');card.className='submission';
+    const img=document.createElement('img');img.src=photoUrl(item.image_path);img.alt=item.title||'Photo publiée';img.loading='lazy';
+    const body=document.createElement('div');
+    const h=document.createElement('h3');h.textContent=item.title||'Sans titre';
+    const meta=document.createElement('p');meta.textContent='Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'');
+    const desc=document.createElement('p');desc.textContent=item.description||'Aucune description.';
+    const actions=document.createElement('div');actions.className='actions';
+    const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent='🗑️ Supprimer de la galerie';
+    remove.addEventListener('click',()=>{if(confirm('Supprimer définitivement cette photo de la galerie?'))deletePublishedPhoto(item,remove)});
+    actions.append(remove);body.append(h,meta,desc,actions);card.append(img,body);list.append(card);
+  }
+}
+document.getElementById('refreshPublishedPhotos').addEventListener('click',loadPublishedPhotos);
+
 
 async function reviewPost(item,decision,button){
   button.disabled=true;
