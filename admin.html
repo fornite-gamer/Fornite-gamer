@@ -22,6 +22,7 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 .hidden{display:none!important}.queue{margin-top:24px}.queue-list{display:grid;gap:14px;margin-top:14px}.submission{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#04132b}.submission img{width:100%;height:170px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}.submission h3{margin:0 0 6px}.submission p{color:var(--muted);margin:5px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.approve{background:linear-gradient(110deg,#087a45,#12b76a)}.reject{background:linear-gradient(110deg,#8a1d2a,#c93444)}@media(max-width:650px){.submission{grid-template-columns:1fr}}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.card{padding:20px}}
 .ban-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.ban-form label{display:block;font-weight:800;margin-bottom:5px}.ban-form input,.ban-form select{width:100%;padding:11px;border-radius:10px;background:#03132b;color:white;border:1px solid #398dcc}.ban-form .wide{grid-column:1/-1}@media(max-width:700px){.ban-form{grid-template-columns:1fr}}
+.news-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.news-form label{display:block;font-weight:800;margin-bottom:5px}.news-form input,.news-form select,.news-form textarea{width:100%;padding:11px;border-radius:10px;background:#03132b;color:white;border:1px solid #398dcc}.news-form textarea{min-height:130px;resize:vertical}.news-form .wide{grid-column:1/-1}.news-check{display:flex;gap:9px;align-items:center}.news-check input{width:auto}@media(max-width:700px){.news-form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -61,6 +62,20 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <div class="wide"><button class="reject" id="banSubmit" type="submit">🚫 Bannir ce membre</button></div>
 </form>
 <div class="queue-list" id="banList"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="newsQueue"><div class="row"><div><h2>📰 Actualités Fortnite</h2><p class="sub">Publie des annonces, nouveautés, événements et astuces sur la page d’accueil.</p></div><button class="secondary" id="refreshNews" type="button">Actualiser</button></div>
+<form class="news-form" id="newsForm">
+<div class="wide"><label for="newsTitle">Titre de l’actualité</label><input id="newsTitle" maxlength="100" minlength="3" required placeholder="Ex. Nouvelle saison : ce qu’il faut savoir"></div>
+<div><label for="newsCategory">Catégorie</label><select id="newsCategory" required><option value="annonce">📣 Annonce</option><option value="mise-a-jour">🔄 Mise à jour</option><option value="evenement">🏆 Événement</option><option value="astuce">💡 Astuce</option></select></div>
+<div><label for="newsAuthor">Auteur affiché</label><input id="newsAuthor" maxlength="60" value="Sylvain" required></div>
+<div class="wide"><label for="newsSummary">Résumé court</label><input id="newsSummary" maxlength="240" minlength="10" required placeholder="Une phrase qui donne envie de lire la suite"></div>
+<div class="wide"><label for="newsContent">Texte complet</label><textarea id="newsContent" maxlength="5000" minlength="20" required placeholder="Écris ici la nouvelle, l’annonce ou l’astuce…"></textarea></div>
+<div><label for="newsImage">Lien de l’image (optionnel)</label><input id="newsImage" type="url" maxlength="500" placeholder="https://…"></div>
+<div><label for="newsSource">Lien source (optionnel)</label><input id="newsSource" type="url" maxlength="500" placeholder="https://…"></div>
+<label class="news-check"><input id="newsPinned" type="checkbox"> 📌 Épingler en haut des actualités</label>
+<label class="news-check"><input id="newsPublished" type="checkbox" checked> ✅ Publier immédiatement</label>
+<div class="wide"><button id="newsSubmit" type="submit">📰 Publier l’actualité</button></div>
+</form>
+<div class="queue-list" id="newsList"><p class="sub">Chargement…</p></div></div>
 <p class="status" id="dashboardStatus" role="status"></p>
 </section>
 </main>
@@ -98,6 +113,7 @@ async function showSession(session){
   await loadPublishedPosts();
   await loadTeamApplications();
   await loadBans();
+  await loadNewsAdmin();
 }
 
 let currentUserId=null;
@@ -366,6 +382,77 @@ async function loadBans(){
   }
 }
 document.getElementById('refreshBans').addEventListener('click',loadBans);
+
+const NEWS_LABELS={annonce:'📣 Annonce','mise-a-jour':'🔄 Mise à jour',evenement:'🏆 Événement',astuce:'💡 Astuce'};
+async function updateNews(item,changes,button,message){
+  button.disabled=true;
+  const {error}=await client.from('news_posts').update({...changes,updated_at:new Date().toISOString()}).eq('id',item.id);
+  if(error){dashboardStatus.textContent='L’actualité n’a pas pu être mise à jour. Actualise la liste et réessaie.';button.disabled=false;return}
+  dashboardStatus.textContent=message;
+  await loadNewsAdmin();
+}
+async function deleteNews(item,button){
+  if(!confirm('Supprimer définitivement cette actualité?'))return;
+  button.disabled=true;
+  const {error}=await client.from('news_posts').delete().eq('id',item.id);
+  if(error){dashboardStatus.textContent='La suppression n’a pas fonctionné. Actualise la liste et réessaie.';button.disabled=false;return}
+  dashboardStatus.textContent='🗑️ Actualité supprimée.';
+  await loadNewsAdmin();
+}
+async function loadNewsAdmin(){
+  const list=document.getElementById('newsList');
+  list.replaceChildren();
+  const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
+  const {data,error}=await client.from('news_posts').select('id,title,category,summary,pinned,published,author_name,created_at').order('pinned',{ascending:false}).order('created_at',{ascending:false}).limit(50);
+  list.replaceChildren();
+  if(error){
+    const p=document.createElement('p');p.className='sub';p.textContent='Les actualités sont temporairement indisponibles. Le script SQL des actualités doit être installé dans Supabase.';list.append(p);return;
+  }
+  if(!data||!data.length){
+    const p=document.createElement('p');p.className='sub';p.textContent='Aucune actualité publiée pour le moment.';list.append(p);return;
+  }
+  for(const item of data){
+    const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
+    const body=document.createElement('div');
+    const h=document.createElement('h3');h.textContent=(item.pinned?'📌 ':'')+item.title;
+    const meta=document.createElement('p');meta.textContent=(NEWS_LABELS[item.category]||item.category)+' • Par '+item.author_name+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'')+' • '+(item.published?'✅ Publiée':'📝 Brouillon');
+    const summary=document.createElement('p');summary.textContent=item.summary;
+    const actions=document.createElement('div');actions.className='actions';
+    const toggle=document.createElement('button');toggle.type='button';toggle.className=item.published?'reject':'approve';toggle.textContent=item.published?'Masquer':'Publier';
+    toggle.addEventListener('click',()=>updateNews(item,{published:!item.published},toggle,item.published?'Actualité masquée.':'✅ Actualité publiée.'));
+    const pin=document.createElement('button');pin.type='button';pin.className='secondary';pin.textContent=item.pinned?'Désépingler':'📌 Épingler';
+    pin.addEventListener('click',()=>updateNews(item,{pinned:!item.pinned},pin,item.pinned?'Actualité désépinglée.':'📌 Actualité épinglée.'));
+    const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent='🗑️ Supprimer';
+    remove.addEventListener('click',()=>deleteNews(item,remove));
+    actions.append(toggle,pin,remove);body.append(h,meta,summary,actions);card.append(body);list.append(card);
+  }
+}
+document.getElementById('refreshNews').addEventListener('click',loadNewsAdmin);
+document.getElementById('newsForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const submit=document.getElementById('newsSubmit');submit.disabled=true;
+  const payload={
+    title:document.getElementById('newsTitle').value.trim(),
+    category:document.getElementById('newsCategory').value,
+    author_name:document.getElementById('newsAuthor').value.trim(),
+    summary:document.getElementById('newsSummary').value.trim(),
+    content:document.getElementById('newsContent').value.trim(),
+    image_url:document.getElementById('newsImage').value.trim()||null,
+    source_url:document.getElementById('newsSource').value.trim()||null,
+    pinned:document.getElementById('newsPinned').checked,
+    published:document.getElementById('newsPublished').checked,
+    created_by:currentUserId
+  };
+  const {error}=await client.from('news_posts').insert(payload);
+  submit.disabled=false;
+  if(error){dashboardStatus.textContent='L’actualité n’a pas pu être publiée. Vérifie les liens et que le script SQL des actualités est installé.';return}
+  event.target.reset();
+  document.getElementById('newsAuthor').value='Sylvain';
+  document.getElementById('newsPublished').checked=true;
+  dashboardStatus.textContent=payload.published?'📰 Actualité publiée sur la page d’accueil.':'📝 Actualité enregistrée comme brouillon.';
+  await loadNewsAdmin();
+});
+
 document.getElementById('banForm').addEventListener('submit',async event=>{
   event.preventDefault();
   const pseudo=document.getElementById('banPseudo').value.trim()||null;

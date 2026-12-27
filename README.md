@@ -55,3 +55,8 @@ La section « Notre équipe » présente l’administrateur et les rôles recher
 ## Bannissement de membres
 
 Dans `admin.html`, la section « Membres bannis » permet de bloquer un pseudo, un courriel ou une adresse IP, temporairement ou de façon permanente, puis de débannir. Les nouveaux envois de photos, messages communautaires et candidatures enregistrent l’adresse IP de connexion dans `submitter_ip`, visible seulement par l’équipe; les boutons « Bannir » des files de modération utilisent le pseudo et l’IP de l’envoi. Le schéma à installer une fois se trouve dans `supabase/bans.sql`. Une IP peut être partagée ou changer, et un VPN peut la masquer : le bannissement par IP complète donc la modération, sans la remplacer.
+
+
+## Actualités Fortnite
+
+La page d’accueil affiche les six dernières actualités publiées dans `public.news_posts`, les épinglées d’abord. Dans `admin.html`, la section « Actualités Fortnite » permet à l’équipe de publier une annonce, une mise à jour, un événement ou une astuce, avec résumé, texte complet, image et lien source optionnels, épinglage, brouillon, masquage et suppression. Le schéma à installer une fois se trouve dans `supabase/news.sql`.
