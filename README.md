@@ -91,6 +91,10 @@ La page d’accueil affiche les teams de joueurs approuvées dans `public.player
 La section « Abonnement gratuit » présente les avantages du membre gratuit, sans membre payant pour le moment : chat, photos de game, moments de jeu, classement, événements, teams de joueurs et actualités. Tout le monde peut envoyer une inscription gratuite avec son pseudo Fortnite, son courriel et sa plateforme; elle est enregistrée dans `public.free_members` avec le statut `pending`, puis approuvée ou refusée par l’équipe dans `admin.html`, sous « Membres gratuits ». Après approbation, seuls le pseudo, la plateforme et la date d’inscription apparaissent publiquement; le courriel et l’IP restent visibles seulement par l’équipe. Les membres bannis sont bloqués et l’activité apparaît dans le Journal du serveur. Le schéma à installer une fois, après le journal, se trouve dans `supabase/free-members.sql`.
 
 
+## GTA 6 Gamer bientôt
+
+La page d’accueil annonce le futur site « GTA 6 Gamer » avec un bouton dans la section principale, un lien dans la navigation et une carte rouge, jaune et bleu à `#gta6-gamer`. Le nouveau site n’est pas encore construit; il s’agit seulement d’une annonce « bientôt ».
+
 ## Modérateurs
 
 Dans `admin.html`, la section « Modérateurs » est réservée à l’administrateur. Elle permet d’ajouter un modérateur directement depuis l’espace admin avec son nom ou pseudo, son courriel et un mot de passe temporaire, de voir l’équipe du site et de retirer l’accès d’un modérateur. La création du compte passe par la fonction Supabase Edge Function `manage-moderators`, dont le code se trouve dans `supabase/functions/manage-moderators/index.ts`; elle doit être déployée une fois dans Supabase avec ce nom exact. La fonction vérifie que la personne connectée est administratrice avant de créer ou réactiver le compte et d’assigner le rôle `moderator` dans `public.profiles`. La clé secrète Supabase reste dans la fonction et n’est jamais envoyée au navigateur. Chaque membre de l’équipe peut ensuite changer son propre mot de passe dans la section « Mon mot de passe » de `admin.html`.
