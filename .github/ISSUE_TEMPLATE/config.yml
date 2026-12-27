@@ -1,0 +1,9 @@
+blank_issues_enabled: true
+
+contact_links:
+
+  - name: Signalement privé
+
+    url: https://fornite-gamer.github.io/Fornite-gamer/#signalement
+
+    about: Utilise le formulaire du site pour envoyer un signalement par courriel plutôt que de publier les détails ici.

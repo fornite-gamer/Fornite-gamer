@@ -1,0 +1,97 @@
+name: Envoi média pour la galerie
+
+description: Proposer une photo ou une vidéo à vérifier avant publication.
+
+title: "[Envoi média] "
+
+body:
+
+  - type: markdown
+
+    attributes:
+
+      value: |
+
+        Merci de proposer un média pour Fortnite Gamer. Cette demande est publique.
+
+        **Glisse ton fichier image ou vidéo dans cette demande avant de la publier.**
+
+        L’équipe vérifiera le contenu avant de l’ajouter à la galerie.
+
+  - type: input
+
+    id: pseudo
+
+    attributes:
+
+      label: Pseudo Fortnite
+
+    validations:
+
+      required: true
+
+  - type: dropdown
+
+    id: categorie
+
+    attributes:
+
+      label: Catégorie
+
+      options:
+
+        - Moments épiques (moments)
+
+        - Meilleurs clips (clips)
+
+        - Univers des joueurs (creations)
+
+        - Joueur vedette (vedette)
+
+    validations:
+
+      required: true
+
+  - type: input
+
+    id: titre
+
+    attributes:
+
+      label: Titre du média
+
+    validations:
+
+      required: true
+
+  - type: textarea
+
+    id: description
+
+    attributes:
+
+      label: Description
+
+      placeholder: Raconte ce qui se passe dans ton image ou ton clip…
+
+    validations:
+
+      required: true
+
+  - type: checkboxes
+
+    id: confirmations
+
+    attributes:
+
+      label: Confirmations
+
+      options:
+
+        - label: J’ai joint le fichier image ou vidéo à cette demande.
+
+          required: true
+
+        - label: Je peux partager ce média et il ne contient pas d’information personnelle sensible.
+
+          required: true
