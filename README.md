@@ -26,6 +26,13 @@ https://fornite-gamer.github.io/Fornite-gamer/
 - Les inscriptions publiques doivent rester désactivées dans Supabase. L’administrateur crée les comptes de l’équipe manuellement, puis leur assigne un rôle dans `profiles`.
 - La clé Supabase présente dans `admin.html` est la clé publique publishable. Ne jamais ajouter de clé secrète ou `service_role` au dépôt.
 
+## Photos de game de la communauté
+
+- Tout le monde peut proposer une photo depuis la section « Ajoute ta photo de game » du site, sans compte GitHub.
+- Les photos sont optimisées dans le navigateur, envoyées dans le bucket Supabase Storage `game-photos`, puis inscrites dans `photo_submissions` avec le statut `pending`.
+- Un admin ou un modérateur approuve ou refuse chaque photo dans `admin.html`. Seules les photos `approved` sont chargées dans la galerie publique; une photo refusée est supprimée du stockage.
+- Le schéma, le bucket et les règles RLS sont dans `supabase/photos.sql`, à exécuter après `supabase/schema.sql`.
+
 ## Sécurité
 
 Ne publie jamais de mot de passe, de clé privée ou d’information personnelle dans ce dépôt. L’accès d’administration et de modération dépend des permissions GitHub.

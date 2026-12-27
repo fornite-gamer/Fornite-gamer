@@ -19,7 +19,7 @@ button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8p
 button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;cursor:wait}.secondary{background:#17345a}.status{min-height:26px;color:#baf5ff;font-weight:700}.error{color:#ffb3ba}
 .badge{display:inline-block;padding:6px 12px;border-radius:99px;border:1px solid var(--gold);color:#ffe58c;font-weight:900}.badge.moderator{border-color:var(--violet);color:#e1caff}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.action{padding:18px;border:1px solid var(--line);border-radius:16px;background:#04132b}.action h2{margin:0 0 8px;font-size:21px}.action p{color:var(--muted)}
-.hidden{display:none!important}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.hidden{display:none!important}.queue{margin-top:24px}.queue-list{display:grid;gap:14px;margin-top:14px}.submission{display:grid;grid-template-columns:220px 1fr;gap:16px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#04132b}.submission img{width:100%;height:170px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}.submission h3{margin:0 0 6px}.submission p{color:var(--muted);margin:5px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.approve{background:linear-gradient(110deg,#087a45,#12b76a)}.reject{background:linear-gradient(110deg,#8a1d2a,#c93444)}@media(max-width:650px){.submission{grid-template-columns:1fr}}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.card{padding:20px}}
 </style>
 </head>
@@ -40,11 +40,12 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <section class="card hidden" id="dashboardCard">
 <div class="row"><div><span class="badge" id="roleBadge">ÉQUIPE</span><h1 id="welcomeTitle">Bienvenue</h1><p class="sub" id="profileLine"></p></div><button class="secondary" id="logoutButton" type="button">Se déconnecter</button></div>
 <div class="grid">
-<article class="action"><h2>🛡️ Modération</h2><p>Vérifie les photos et vidéos proposées par la communauté.</p><a class="btn" href="https://github.com/fornite-gamer/Fornite-gamer/issues" target="_blank" rel="noopener">Voir les demandes</a></article>
+<article class="action"><h2>🛡️ Modération</h2><p>Vérifie les photos de game proposées par la communauté avant leur publication.</p><a class="btn" href="#photoQueue">Voir les photos en attente</a></article>
 <article class="action"><h2>🎮 Galerie</h2><p>Consulte la galerie publique et ses catégories.</p><a class="btn" href="./#galerie">Ouvrir la galerie</a></article>
 <article class="action hidden" id="adminAction"><h2>👑 Administration du site</h2><p>Gère les fichiers du site et la galerie approuvée dans GitHub.</p><a class="btn" href="https://github.com/fornite-gamer/Fornite-gamer" target="_blank" rel="noopener">Ouvrir le dépôt</a></article>
 <article class="action hidden" id="databaseAction"><h2>🗄️ Base de données</h2><p>Gère les comptes et les rôles de l’équipe dans Supabase.</p><a class="btn" href="https://supabase.com/dashboard" target="_blank" rel="noopener">Ouvrir Supabase</a></article>
 </div>
+<div class="queue" id="photoQueue"><div class="row"><div><h2>📸 Photos en attente</h2><p class="sub">Approuve seulement les photos appropriées pour la galerie publique.</p></div><button class="secondary" id="refreshPhotos" type="button">Actualiser</button></div><div class="queue-list" id="photoQueueList"><p class="sub">Chargement…</p></div></div>
 <p class="status" id="dashboardStatus" role="status"></p>
 </section>
 </main>
@@ -75,7 +76,57 @@ async function showSession(session){
   document.getElementById('profileLine').textContent=profile.email||session.user.email||'';
   document.getElementById('adminAction').classList.toggle('hidden',!isAdmin);
   document.getElementById('databaseAction').classList.toggle('hidden',!isAdmin);
+  currentUserId=session.user.id;
+  await loadPendingPhotos();
 }
+
+let currentUserId=null;
+function photoUrl(path){return SUPABASE_URL+'/storage/v1/object/public/game-photos/'+path.split('/').map(encodeURIComponent).join('/')}
+async function reviewPhoto(item,decision,button){
+  button.disabled=true;
+  dashboardStatus.textContent=decision==='approved'?'Approbation en cours…':'Refus en cours…';
+  try{
+    if(decision==='rejected'){
+      const removed=await client.storage.from('game-photos').remove([item.image_path]);
+      if(removed.error)throw removed.error;
+    }
+    const {error}=await client.from('photo_submissions').update({status:decision,reviewed_at:new Date().toISOString(),reviewed_by:currentUserId}).eq('id',item.id).eq('status','pending');
+    if(error)throw error;
+    dashboardStatus.textContent=decision==='approved'?'✅ Photo approuvée et publiée dans la galerie.':'Photo refusée et retirée.';
+    await loadPendingPhotos();
+  }catch(error){
+    dashboardStatus.textContent='La modération n’a pas fonctionné. Actualise la liste et réessaie.';
+    button.disabled=false;
+  }
+}
+async function loadPendingPhotos(){
+  const list=document.getElementById('photoQueueList');
+  list.replaceChildren();
+  const loading=document.createElement('p');loading.className='sub';loading.textContent='Chargement…';list.append(loading);
+  const {data,error}=await client.from('photo_submissions').select('id,pseudo,title,category,description,image_path,created_at').eq('status','pending').order('created_at',{ascending:true}).limit(50);
+  list.replaceChildren();
+  if(error){
+    const p=document.createElement('p');p.className='sub';p.textContent='La file de modération n’est pas encore installée dans Supabase, ou elle est temporairement indisponible.';list.append(p);return;
+  }
+  if(!data||!data.length){
+    const p=document.createElement('p');p.className='sub';p.textContent='Aucune photo en attente. Beau travail! 🎉';list.append(p);return;
+  }
+  for(const item of data){
+    const card=document.createElement('article');card.className='submission';
+    const img=document.createElement('img');img.src=photoUrl(item.image_path);img.alt=item.title||'Photo proposée';img.loading='lazy';
+    const body=document.createElement('div');
+    const h=document.createElement('h3');h.textContent=item.title||'Sans titre';
+    const meta=document.createElement('p');meta.textContent='Par '+item.pseudo+' • '+item.category+' • '+(item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):'');
+    const desc=document.createElement('p');desc.textContent=item.description||'Aucune description.';
+    const actions=document.createElement('div');actions.className='actions';
+    const approve=document.createElement('button');approve.type='button';approve.className='approve';approve.textContent='✅ Approuver';
+    approve.addEventListener('click',()=>reviewPhoto(item,'approved',approve));
+    const reject=document.createElement('button');reject.type='button';reject.className='reject';reject.textContent='Refuser';
+    reject.addEventListener('click',()=>{if(confirm('Refuser et supprimer cette photo?'))reviewPhoto(item,'rejected',reject)});
+    actions.append(approve,reject);body.append(h,meta,desc,actions);card.append(img,body);list.append(card);
+  }
+}
+document.getElementById('refreshPhotos').addEventListener('click',loadPendingPhotos);
 document.getElementById('loginForm').addEventListener('submit',async event=>{
   event.preventDefault();
   const button=document.getElementById('loginButton');
