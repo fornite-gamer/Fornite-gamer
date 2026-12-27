@@ -109,6 +109,9 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <h3>✅ Teams publiées</h3><div class="queue-list" id="playerTeamApproved"><p class="sub">Chargement…</p></div>
 <h3>⏳ Demandes pour rejoindre une team</h3><div class="queue-list" id="playerTeamRequestPending"><p class="sub">Chargement…</p></div>
 <h3>✅ Membres des teams</h3><div class="queue-list" id="playerTeamRequestApproved"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="freeMemberQueue"><div class="row"><div><h2>🆓 Membres gratuits</h2><p class="sub">Vérifie les inscriptions gratuites avant d’ajouter les membres à la liste publique. Les courriels et les IP restent visibles seulement par l’équipe.</p></div><button class="secondary" id="refreshFreeMembers" type="button">Actualiser</button></div>
+<h3>⏳ Inscriptions gratuites en attente</h3><div class="queue-list" id="freeMemberPending"><p class="sub">Chargement…</p></div>
+<h3>✅ Membres gratuits approuvés</h3><div class="queue-list" id="freeMemberApproved"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="chatQueue"><div class="row"><div><h2>💬 Chat des membres</h2><p class="sub">Surveille la conversation des membres. Tu peux supprimer un message ou bannir un membre indésirable.</p></div><button class="secondary" id="refreshChat" type="button">Actualiser</button></div>
 <div class="queue-list" id="chatList"><p class="sub">Chargement…</p></div></div>
 <p class="status" id="dashboardStatus" role="status"></p>
@@ -156,6 +159,7 @@ async function showSession(session){
   await loadLeaderboardAdmin();
   await loadEventsAdmin();
   await loadPlayerTeamsAdmin();
+  await loadFreeMembersAdmin();
   await loadChatAdmin();
 }
 
@@ -813,6 +817,72 @@ async function loadPlayerTeamsAdmin(){
   else approvedRequests.forEach(item=>requestApproved.append(playerTeamRequestCard(item,true)));
 }
 document.getElementById('refreshPlayerTeams').addEventListener('click',loadPlayerTeamsAdmin);
+
+
+async function reviewFreeMember(item,decision,button){
+  button.disabled=true;
+  const {error}=await client.from('free_members').update({status:decision,reviewed_at:new Date().toISOString(),reviewed_by:currentUserId}).eq('id',item.id);
+  if(error){dashboardStatus.textContent='La révision du membre gratuit n’a pas fonctionné. Actualise et réessaie.';button.disabled=false;return}
+  dashboardStatus.textContent=decision==='approved'?'✅ Membre gratuit approuvé.':'❌ Inscription refusée ou membre retiré.';
+  await loadFreeMembersAdmin();
+}
+function freeMemberCard(item,approved){
+  const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
+  const body=document.createElement('div');
+  const h=document.createElement('h3');h.textContent='🆓 '+item.pseudo;
+  const meta=document.createElement('p');
+  meta.textContent=[
+    PLAYER_TEAM_PLATFORM_LABELS[item.platform]||item.platform,
+    item.email?'Courriel : '+item.email:'',
+    item.submitter_ip?'IP : '+item.submitter_ip:'',
+    item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):''
+  ].filter(Boolean).join(' • ');
+  body.append(h,meta);
+  const actions=document.createElement('div');actions.className='actions';
+  if(item.email){
+    const contact=document.createElement('a');contact.className='btn secondary';contact.href='mailto:'+encodeURIComponent(item.email);contact.textContent='✉️ Contacter';
+    actions.append(contact);
+  }
+  if(!approved){
+    const approve=document.createElement('button');approve.type='button';approve.className='approve';approve.textContent='✅ Approuver le membre';
+    approve.addEventListener('click',()=>reviewFreeMember(item,'approved',approve));
+    const reject=document.createElement('button');reject.type='button';reject.className='reject';reject.textContent='Refuser';
+    reject.addEventListener('click',()=>reviewFreeMember(item,'rejected',reject));
+    actions.append(approve,reject);
+  }else{
+    const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent='🗑️ Retirer le membre';
+    remove.addEventListener('click',()=>reviewFreeMember(item,'rejected',remove));
+    actions.append(remove);
+  }
+  addBanButton(actions,item);
+  body.append(actions);card.append(body);return card;
+}
+async function loadFreeMembersAdmin(){
+  const pending=document.getElementById('freeMemberPending');
+  const approved=document.getElementById('freeMemberApproved');
+  const {data,error}=await client.from('free_members')
+    .select('id,pseudo,email,platform,status,submitter_ip,created_at')
+    .in('status',['pending','approved'])
+    .order('created_at',{ascending:false})
+    .limit(200);
+  pending.replaceChildren();approved.replaceChildren();
+  if(error){
+    const message='Les membres gratuits sont temporairement indisponibles. Le script SQL des membres gratuits doit être installé dans Supabase.';
+    for(const target of [pending,approved]){
+      const p=document.createElement('p');p.className='sub';p.textContent=message;target.append(p);
+    }
+    return;
+  }
+  const items=data||[];
+  const pendingItems=items.filter(item=>item.status==='pending');
+  const approvedItems=items.filter(item=>item.status==='approved');
+  if(!pendingItems.length){const p=document.createElement('p');p.className='sub';p.textContent='Aucune inscription gratuite en attente. Beau travail! 🎉';pending.append(p)}
+  else pendingItems.forEach(item=>pending.append(freeMemberCard(item,false)));
+  if(!approvedItems.length){const p=document.createElement('p');p.className='sub';p.textContent='Aucun membre gratuit approuvé pour le moment.';approved.append(p)}
+  else approvedItems.forEach(item=>approved.append(freeMemberCard(item,true)));
+}
+document.getElementById('refreshFreeMembers').addEventListener('click',loadFreeMembersAdmin);
+
 
 async function deleteChatMessage(item,button){
   if(!confirm('Supprimer ce message du chat?'))return;

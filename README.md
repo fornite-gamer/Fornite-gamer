@@ -85,3 +85,8 @@ La page d’accueil affiche les événements publiés dans `public.events` : tou
 ## Teams de joueurs
 
 La page d’accueil affiche les teams de joueurs approuvées dans `public.player_teams`. Tout le monde peut proposer une team (nom, capitaine, mode, plateforme, nombre de joueurs, disponibilités et description) ou demander à rejoindre une team qui recrute; les teams et les demandes restent en attente jusqu’à l’approbation de l’équipe dans `admin.html`, sous « Teams de joueurs ». Le capitaine compte comme premier joueur, la capacité maximale est vérifiée avant l’ajout d’un membre, les membres bannis sont bloqués, les courriels et IP restent visibles seulement par l’équipe, et l’activité apparaît dans le Journal du serveur. Le schéma à installer une fois, après le journal, se trouve dans `supabase/player-teams.sql`.
+
+## Membres gratuits
+
+La section « Abonnements » présente les avantages du membre gratuit : chat, photos de game, moments de jeu, classement, événements, teams de joueurs et actualités. Tout le monde peut envoyer une inscription gratuite avec son pseudo Fortnite, son courriel et sa plateforme; elle est enregistrée dans `public.free_members` avec le statut `pending`, puis approuvée ou refusée par l’équipe dans `admin.html`, sous « Membres gratuits ». Après approbation, seuls le pseudo, la plateforme et la date d’inscription apparaissent publiquement; le courriel et l’IP restent visibles seulement par l’équipe. Les membres bannis sont bloqués et l’activité apparaît dans le Journal du serveur. Le schéma à installer une fois, après le journal, se trouve dans `supabase/free-members.sql`.
+
