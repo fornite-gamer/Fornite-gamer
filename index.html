@@ -13,7 +13,7 @@
 </style>
 </head>
 <body>
-<header><div class="head-wrap"><div class="topline"><a class="brand" href="#accueil">⚡ FORTNITE <span>GAMER</span></a><div class="top-actions"><a class="admin" href="admin.html">🔐 ADMIN</a><a class="moderator" href="admin.html">🛡️ MODÉRATEUR</a><a class="report-link" href="#signalement">🚨 SIGNALEMENT</a></div></div><nav aria-label="Navigation principale"><a href="#accueil">⌂ Accueil</a><a href="#actualites">📰 Actualités</a><a href="#classement">👑 Classement</a><a href="#galerie">🎮 Galerie</a><a href="#abonnement">⭐ Abonnement</a><a href="#medias">📸 Ajouter photo</a><a href="chat.html">💬 Chat</a><a href="communaute.html">👥 Communauté</a><a href="#equipe">🛡️ Équipe</a></nav></div></header>
+<header><div class="head-wrap"><div class="topline"><a class="brand" href="#accueil">⚡ FORTNITE <span>GAMER</span></a><div class="top-actions"><a class="admin" href="admin.html">🔐 ADMIN</a><a class="moderator" href="admin.html">🛡️ MODÉRATEUR</a><a class="report-link" href="#signalement">🚨 SIGNALEMENT</a></div></div><nav aria-label="Navigation principale"><a href="#accueil">⌂ Accueil</a><a href="#actualites">📰 Actualités</a><a href="#classement">👑 Classement</a><a href="#evenements">🏆 Événements</a><a href="#galerie">🎮 Galerie</a><a href="#abonnement">⭐ Abonnement</a><a href="#medias">📸 Ajouter photo</a><a href="chat.html">💬 Chat</a><a href="communaute.html">👥 Communauté</a><a href="#equipe">🛡️ Équipe</a></nav></div></header>
 <main class="container">
 <section class="hero" id="accueil"><span class="eyebrow">LA COMMUNAUTÉ DES JOUEURS</span><h1>FORTNITE <span>GAMER</span></h1><div class="tagline">Joue • Gagne • Progresse</div><p>Partage tes meilleurs moments, découvre les créations des joueurs et rejoins une communauté passionnée.</p><a class="btn" href="communaute.html">🎮 Rejoindre la communauté&nbsp; ›</a><p class="disclaimer">Communauté indépendante de fans — non affiliée à Epic Games.</p></section>
 <section id="actualites"><div class="section-head"><div><h2>📰 Actualités <span class="accent">Fortnite</span></h2><p class="sub">Les annonces, nouveautés, événements et astuces publiés par l’équipe Fortnite Gamer.</p></div><span class="eyebrow">NOUVELLES</span></div><div class="grid two" id="newsGrid" aria-live="polite"><article class="card empty"><div class="slot">📰</div><h3>Chargement des actualités…</h3><p>Les dernières nouvelles arrivent.</p></article></div></section>
@@ -31,6 +31,21 @@
 <label class="check"><input id="lbConsent" type="checkbox" required><span>Je confirme que ces statistiques sont vraies et je comprends qu’elles seront vérifiées avant publication et que mon adresse IP peut être enregistrée pour la modération et la sécurité.</span></label>
 <button class="btn" id="leaderboardSubmit" type="submit">👑 Envoyer mon résultat en modération</button>
 <p class="status" id="leaderboardStatus" role="status"></p>
+</form></div></section>
+<section id="evenements"><div class="section-head"><div><h2>🏆 Événements <span class="accent">et tournois</span></h2><p class="sub">Participe aux tournois, parties communautaires et concours de Fortnite Gamer. Chaque inscription est vérifiée par l’équipe.</p></div><span class="eyebrow">À VENIR</span></div>
+<div class="grid two" id="eventsGrid" aria-live="polite"><article class="card empty"><div class="slot">🏆</div><h3>Chargement des événements…</h3><p>Les prochains tournois arrivent.</p></article></div>
+<div class="card form-card" style="margin-top:18px"><h3>🎮 S’inscrire à un événement</h3><p class="sub">Choisis un événement ouvert et écris ton pseudo Fortnite. Ton inscription sera confirmée après approbation par l’équipe.</p>
+<form id="eventRegistrationForm">
+<div class="field"><label for="eventChoice">Événement</label><select id="eventChoice" required><option value="">Chargement des événements ouverts…</option></select></div>
+<div class="field"><label for="eventPseudo">Ton pseudo Fortnite</label><input id="eventPseudo" maxlength="40" minlength="2" required autocomplete="nickname" placeholder="Ex. Joueur123"></div>
+<div class="field"><label for="eventEmail">Courriel (optionnel)</label><input id="eventEmail" type="email" maxlength="120" autocomplete="email" placeholder="Pour te contacter au sujet de l’événement"></div>
+<div class="field"><label for="eventPlatform">Plateforme</label><select id="eventPlatform" required><option value="playstation">PlayStation</option><option value="xbox">Xbox</option><option value="nintendo">Nintendo Switch</option><option value="pc">PC</option><option value="mobile">Mobile</option><option value="autre" selected>Autre</option></select></div>
+<div class="field"><label for="eventTeammate">Pseudo de ton coéquipier (optionnel)</label><input id="eventTeammate" maxlength="40" minlength="2" placeholder="Pour les modes Duo, Trio ou Escouade"></div>
+<div class="field"><label for="eventMessage">Message pour l’équipe (optionnel)</label><textarea id="eventMessage" maxlength="500" placeholder="Une précision sur ta participation…"></textarea></div>
+<div class="hide" aria-hidden="true"><label for="eventWebsite">Ne pas remplir</label><input id="eventWebsite" tabindex="-1" autocomplete="off"></div>
+<label class="check"><input id="eventConsent" type="checkbox" required><span>Je respecte les règles de l’événement et de la communauté. Je comprends que mon inscription sera vérifiée par l’équipe et que mon adresse IP peut être enregistrée pour la modération et la sécurité.</span></label>
+<button class="btn" id="eventRegistrationSubmit" type="submit">🏆 Envoyer mon inscription</button>
+<p class="status" id="eventRegistrationStatus" role="status"></p>
 </form></div></section>
 <section id="galerie"><div class="section-head"><div><h2>🎮 Galerie <span class="accent">Fortnite</span></h2><p class="sub">Les moments épiques et les créations approuvées de la communauté.</p></div><span class="eyebrow">HIGHLIGHTS</span></div><div class="filters" role="group" aria-label="Filtrer la galerie"><button class="filter-btn" type="button" data-filter="all" aria-pressed="true">Tout</button><button class="filter-btn" type="button" data-filter="moments" aria-pressed="false">⚡ Moments épiques</button><button class="filter-btn" type="button" data-filter="clips" aria-pressed="false">🏆 Meilleurs clips</button><button class="filter-btn" type="button" data-filter="creations" aria-pressed="false">🌌 Créations</button><button class="filter-btn" type="button" data-filter="vedette" aria-pressed="false">👑 Joueur vedette</button></div><div class="grid" id="galleryGrid" aria-live="polite"><article class="card feature empty"><div class="slot">⏳ Chargement de la galerie…</div></article></div><p class="note">Un média apparaît ici seulement après vérification et approbation par l’équipe.</p></section>
 <section id="abonnement"><div class="section-head"><div><h2>⭐ Abonnements</h2><p class="sub">Choisis ton niveau de participation à la communauté.</p></div></div><div class="grid two"><article class="card"><div class="icon">🆓</div><h3>Membre gratuit</h3><div class="price">Gratuit</div><p>Accès à la communauté et à la galerie publique.</p><span class="tag">Accès communautaire</span></article><article class="card vip"><div class="icon">💎</div><h3>Membre VIP</h3><div class="price">VIP</div><p>Badge VIP, mises en avant et événements — avantages à confirmer avant activation.</p><button type="button" onclick="alert('Les abonnements et paiements ne sont pas encore activés.')">Bientôt disponible</button><p class="small">Aucun paiement n'est collecté pour le moment.</p></article></div></section>
@@ -155,6 +170,114 @@ if(leaderboardForm){
   });
 }
 loadLeaderboard();
+
+
+const EVENT_TYPE_LABELS={tournoi:'🏆 Tournoi',partie:'🎮 Partie communautaire',concours:'🎁 Concours'};
+let openEvents=[];
+async function loadEvents(){
+  const grid=document.getElementById('eventsGrid');
+  const choice=document.getElementById('eventChoice');
+  if(!grid||!choice)return;
+  if(!supabaseClient){
+    grid.replaceChildren(placeholder('🏆','Événements bientôt disponibles','Reviens bientôt pour les prochains tournois.'));
+    choice.replaceChildren(new Option('Aucun événement ouvert pour le moment',''));
+    return;
+  }
+  const since=new Date(Date.now()-6*60*60*1000).toISOString();
+  const {data,error}=await supabaseClient.from('events')
+    .select('id,title,event_type,description,starts_at,ends_at,mode,max_players,prize,rules,registration_open,pinned,created_at')
+    .eq('published',true).gte('starts_at',since)
+    .order('pinned',{ascending:false}).order('starts_at',{ascending:true}).limit(12);
+  grid.replaceChildren();
+  choice.replaceChildren();
+  openEvents=[];
+  if(error||!data||!data.length){
+    const card=placeholder('🏆','Aucun événement à venir pour le moment','L’équipe annoncera bientôt le prochain tournoi ou la prochaine partie communautaire.');
+    card.classList.add('empty');grid.append(card);
+    choice.append(new Option('Aucun événement ouvert pour le moment',''));
+    return;
+  }
+  for(const item of data){
+    let approvedCount=0;
+    try{
+      const countResult=await supabaseClient.rpc('event_approved_count',{check_event_id:item.id});
+      if(!countResult.error&&typeof countResult.data==='number')approvedCount=countResult.data;
+    }catch(error){}
+    const isFuture=new Date(item.starts_at)>new Date();
+    const isFull=item.max_players!==null&&approvedCount>=item.max_players;
+    const canRegister=item.registration_open&&isFuture&&!isFull;
+    if(canRegister)openEvents.push(item);
+
+    const card=document.createElement('article');card.className='card feature';
+    const tag=document.createElement('span');tag.className='tag';
+    tag.textContent=(item.pinned?'📌 ':'')+(EVENT_TYPE_LABELS[item.event_type]||'Événement');
+    const h=document.createElement('h3');h.textContent=item.title;
+    const date=document.createElement('p');date.className='meta';
+    date.textContent='📅 '+new Date(item.starts_at).toLocaleString('fr-CA',{dateStyle:'full',timeStyle:'short'})
+      +(item.ends_at?' → '+new Date(item.ends_at).toLocaleString('fr-CA',{dateStyle:'medium',timeStyle:'short'}):'');
+    const meta=document.createElement('p');meta.className='meta';
+    meta.textContent='Mode : '+(MODE_LABELS[item.mode]||item.mode)
+      +(item.max_players?' • Places : '+approvedCount+' / '+item.max_players:' • Places illimitées')
+      +(item.prize?' • 🎁 '+item.prize:'');
+    const description=document.createElement('p');description.textContent=item.description;
+    description.style.whiteSpace='pre-wrap';
+    card.append(tag,h,date,meta,description);
+    if(item.rules){
+      const details=document.createElement('details');
+      const toggle=document.createElement('summary');toggle.textContent='Voir les règles';
+      toggle.style.cursor='pointer';toggle.style.fontWeight='800';
+      const rules=document.createElement('p');rules.textContent=item.rules;rules.style.whiteSpace='pre-wrap';
+      details.append(toggle,rules);card.append(details);
+    }
+    const status=document.createElement('p');status.className='status';
+    status.textContent=!isFuture?'⏳ Événement en cours ou terminé':isFull?'🔒 Complet':item.registration_open?'✅ Inscriptions ouvertes':'🔒 Inscriptions fermées';
+    card.append(status);
+    if(canRegister){
+      const button=document.createElement('button');button.type='button';button.textContent='🎮 Je m’inscris';
+      button.addEventListener('click',()=>{
+        choice.value=item.id;
+        document.getElementById('eventRegistrationForm').scrollIntoView({behavior:'smooth',block:'start'});
+        document.getElementById('eventPseudo').focus();
+      });
+      card.append(button);
+    }
+    grid.append(card);
+  }
+  if(openEvents.length){
+    choice.append(new Option('Choisis un événement',''));
+    for(const item of openEvents){
+      choice.append(new Option(item.title+' — '+new Date(item.starts_at).toLocaleString('fr-CA',{dateStyle:'medium',timeStyle:'short'}),item.id));
+    }
+  }else{
+    choice.append(new Option('Aucun événement ouvert pour le moment',''));
+  }
+}
+const eventRegistrationForm=document.getElementById('eventRegistrationForm');
+if(eventRegistrationForm){
+  eventRegistrationForm.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const status=document.getElementById('eventRegistrationStatus');
+    const submit=document.getElementById('eventRegistrationSubmit');
+    if(document.getElementById('eventWebsite').value)return;
+    if(!supabaseClient){status.textContent='Les inscriptions sont en préparation. Réessaie bientôt.';return}
+    if(!document.getElementById('eventChoice').value){status.textContent='Choisis d’abord un événement ouvert.';return}
+    submit.disabled=true;status.textContent='Envoi de ton inscription…';
+    const {error}=await supabaseClient.from('event_registrations').insert({
+      event_id:document.getElementById('eventChoice').value,
+      pseudo:document.getElementById('eventPseudo').value.trim(),
+      email:document.getElementById('eventEmail').value.trim()||null,
+      platform:document.getElementById('eventPlatform').value,
+      teammate_pseudo:document.getElementById('eventTeammate').value.trim()||null,
+      message:document.getElementById('eventMessage').value.trim()||null,
+      status:'pending'
+    });
+    submit.disabled=false;
+    if(error){status.textContent='Ton inscription n’a pas pu être envoyée. L’événement est peut-être complet ou fermé. Vérifie tes informations et réessaie.';await loadEvents();return}
+    eventRegistrationForm.reset();
+    status.textContent='✅ Inscription envoyée! Elle sera confirmée après approbation par l’équipe.';
+  });
+}
+loadEvents();
 
 
 const fileInput=document.getElementById('file'),preview=document.getElementById('preview'),mediaStatus=document.getElementById('mediaStatus');

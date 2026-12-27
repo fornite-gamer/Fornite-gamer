@@ -85,6 +85,25 @@ button:hover,.btn:hover{filter:brightness(1.15)}button:disabled{opacity:.6;curso
 <div class="queue" id="leaderboardQueue"><div class="row"><div><h2>👑 Classement des joueurs</h2><p class="sub">Vérifie les résultats proposés avant leur publication dans le classement. Points = victoires × 10 + éliminations.</p></div><button class="secondary" id="refreshLeaderboard" type="button">Actualiser</button></div>
 <h3>⏳ Résultats en attente</h3><div class="queue-list" id="leaderboardPending"><p class="sub">Chargement…</p></div>
 <h3>✅ Joueurs classés</h3><div class="queue-list" id="leaderboardApproved"><p class="sub">Chargement…</p></div></div>
+<div class="queue" id="eventQueue"><div class="row"><div><h2>🏆 Événements et tournois</h2><p class="sub">Crée un tournoi, une partie communautaire ou un concours. Les inscriptions des joueurs arrivent en modération avant confirmation.</p></div><button class="secondary" id="refreshEvents" type="button">Actualiser</button></div>
+<form class="news-form" id="eventForm">
+<div class="wide"><label for="eventTitle">Titre de l’événement</label><input id="eventTitle" maxlength="100" minlength="3" required placeholder="Ex. Tournoi Solo du samedi"></div>
+<div><label for="eventType">Type</label><select id="eventType" required><option value="tournoi">🏆 Tournoi</option><option value="partie">🎮 Partie communautaire</option><option value="concours">🎁 Concours</option></select></div>
+<div><label for="eventMode">Mode</label><select id="eventMode" required><option value="solo">Solo</option><option value="duo">Duo</option><option value="trio">Trio</option><option value="escouade">Escouade</option><option value="tous">Tous les modes</option></select></div>
+<div><label for="eventStarts">Date et heure de début</label><input id="eventStarts" type="datetime-local" required></div>
+<div><label for="eventEnds">Date et heure de fin (optionnel)</label><input id="eventEnds" type="datetime-local"></div>
+<div><label for="eventMaxPlayers">Nombre maximum de joueurs (optionnel)</label><input id="eventMaxPlayers" type="number" min="2" max="10000" step="1" placeholder="Ex. 100"></div>
+<div><label for="eventPrize">Prix ou récompense (optionnel)</label><input id="eventPrize" maxlength="200" placeholder="Ex. Badge Champion Fortnite Gamer"></div>
+<div class="wide"><label for="eventDescription">Description</label><textarea id="eventDescription" maxlength="2000" minlength="10" required placeholder="Explique l’événement, le déroulement et comment participer…"></textarea></div>
+<div class="wide"><label for="eventRules">Règles (optionnel)</label><textarea id="eventRules" maxlength="2000" placeholder="Ex. Aucune triche. Respecte les autres joueurs. Sois présent 15 minutes avant le début."></textarea></div>
+<label class="news-check"><input id="eventPinned" type="checkbox"> 📌 Épingler en haut des événements</label>
+<label class="news-check"><input id="eventRegistrationOpen" type="checkbox" checked> ✅ Ouvrir les inscriptions</label>
+<label class="news-check"><input id="eventPublished" type="checkbox" checked> ✅ Publier immédiatement</label>
+<div class="wide"><button id="eventSubmit" type="submit">🏆 Publier l’événement</button></div>
+</form>
+<h3>📅 Événements créés</h3><div class="queue-list" id="eventList"><p class="sub">Chargement…</p></div>
+<h3>⏳ Inscriptions en attente</h3><div class="queue-list" id="eventRegistrationPending"><p class="sub">Chargement…</p></div>
+<h3>✅ Joueurs inscrits</h3><div class="queue-list" id="eventRegistrationApproved"><p class="sub">Chargement…</p></div></div>
 <div class="queue" id="chatQueue"><div class="row"><div><h2>💬 Chat des membres</h2><p class="sub">Surveille la conversation des membres. Tu peux supprimer un message ou bannir un membre indésirable.</p></div><button class="secondary" id="refreshChat" type="button">Actualiser</button></div>
 <div class="queue-list" id="chatList"><p class="sub">Chargement…</p></div></div>
 <p class="status" id="dashboardStatus" role="status"></p>
@@ -130,6 +149,7 @@ async function showSession(session){
   await loadBans();
   await loadNewsAdmin();
   await loadLeaderboardAdmin();
+  await loadEventsAdmin();
   await loadChatAdmin();
 }
 
@@ -500,6 +520,164 @@ async function loadLeaderboardAdmin(){
   else approvedItems.forEach(item=>approved.append(leaderboardCard(item,true)));
 }
 document.getElementById('refreshLeaderboard').addEventListener('click',loadLeaderboardAdmin);
+
+
+const EVENT_TYPE_LABELS={tournoi:'🏆 Tournoi',partie:'🎮 Partie communautaire',concours:'🎁 Concours'};
+const EVENT_MODE_LABELS={solo:'Solo',duo:'Duo',trio:'Trio',escouade:'Escouade',tous:'Tous les modes'};
+const EVENT_PLATFORM_LABELS={playstation:'PlayStation',xbox:'Xbox',nintendo:'Nintendo Switch',pc:'PC',mobile:'Mobile',autre:'Autre'};
+async function updateEvent(item,changes,button,message){
+  button.disabled=true;
+  const {error}=await client.from('events').update({...changes,updated_at:new Date().toISOString()}).eq('id',item.id);
+  if(error){dashboardStatus.textContent='La modification de l’événement n’a pas fonctionné. Actualise et réessaie.';button.disabled=false;return}
+  dashboardStatus.textContent=message;
+  await loadEventsAdmin();
+}
+async function deleteEvent(item,button){
+  if(!confirm('Supprimer définitivement « '+item.title+' » et toutes ses inscriptions?'))return;
+  button.disabled=true;
+  const {error}=await client.from('events').delete().eq('id',item.id);
+  if(error){dashboardStatus.textContent='La suppression de l’événement n’a pas fonctionné. Actualise et réessaie.';button.disabled=false;return}
+  dashboardStatus.textContent='🗑️ Événement supprimé.';
+  await loadEventsAdmin();
+}
+async function reviewEventRegistration(item,decision,button){
+  button.disabled=true;
+  const {error}=await client.from('event_registrations').update({
+    status:decision,reviewed_at:new Date().toISOString(),reviewed_by:currentUserId
+  }).eq('id',item.id);
+  if(error){dashboardStatus.textContent='La révision de l’inscription n’a pas fonctionné. Actualise et réessaie.';button.disabled=false;return}
+  dashboardStatus.textContent=decision==='approved'?'✅ Inscription approuvée.':'❌ Inscription refusée ou retirée.';
+  await loadEventsAdmin();
+}
+function eventRegistrationCard(item,approved){
+  const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
+  const body=document.createElement('div');
+  const h=document.createElement('h3');h.textContent=item.pseudo;
+  const eventTitle=item.events&&item.events.title?item.events.title:'Événement';
+  const meta=document.createElement('p');
+  meta.textContent=[
+    '🏆 '+eventTitle,
+    EVENT_PLATFORM_LABELS[item.platform]||item.platform,
+    item.teammate_pseudo?'Coéquipier : '+item.teammate_pseudo:'',
+    item.email?'Courriel : '+item.email:'',
+    item.submitter_ip?'IP : '+item.submitter_ip:'',
+    item.created_at?new Date(item.created_at).toLocaleString('fr-CA'):''
+  ].filter(Boolean).join(' • ');
+  body.append(h,meta);
+  if(item.message){const message=document.createElement('p');message.textContent=item.message;body.append(message)}
+  const actions=document.createElement('div');actions.className='actions';
+  if(!approved){
+    const approve=document.createElement('button');approve.type='button';approve.className='approve';approve.textContent='✅ Approuver';
+    approve.addEventListener('click',()=>reviewEventRegistration(item,'approved',approve));
+    const reject=document.createElement('button');reject.type='button';reject.className='reject';reject.textContent='Refuser';
+    reject.addEventListener('click',()=>reviewEventRegistration(item,'rejected',reject));
+    actions.append(approve,reject);
+  }else{
+    const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent='🗑️ Retirer l’inscription';
+    remove.addEventListener('click',()=>reviewEventRegistration(item,'rejected',remove));
+    actions.append(remove);
+  }
+  addBanButton(actions,item);
+  body.append(actions);card.append(body);
+  return card;
+}
+async function loadEventsAdmin(){
+  const list=document.getElementById('eventList');
+  const pending=document.getElementById('eventRegistrationPending');
+  const approved=document.getElementById('eventRegistrationApproved');
+  const [eventsResult,registrationsResult]=await Promise.all([
+    client.from('events').select('id,title,event_type,description,starts_at,ends_at,mode,max_players,prize,rules,registration_open,published,pinned,created_at').order('starts_at',{ascending:true}).limit(50),
+    client.from('event_registrations').select('id,event_id,pseudo,email,platform,teammate_pseudo,message,status,submitter_ip,created_at,events(title,starts_at)').order('created_at',{ascending:false}).limit(200)
+  ]);
+  list.replaceChildren();pending.replaceChildren();approved.replaceChildren();
+  if(eventsResult.error||registrationsResult.error){
+    const message='Les événements sont temporairement indisponibles. Le script SQL des événements doit être installé dans Supabase.';
+    for(const target of [list,pending,approved]){
+      const p=document.createElement('p');p.className='sub';p.textContent=message;target.append(p);
+    }
+    return;
+  }
+  const registrations=registrationsResult.data||[];
+  const events=eventsResult.data||[];
+  if(!events.length){
+    const p=document.createElement('p');p.className='sub';p.textContent='Aucun événement créé pour le moment.';list.append(p);
+  }
+  for(const item of events){
+    const eventRegistrations=registrations.filter(registration=>registration.event_id===item.id);
+    const approvedCount=eventRegistrations.filter(registration=>registration.status==='approved').length;
+    const pendingCount=eventRegistrations.filter(registration=>registration.status==='pending').length;
+    const card=document.createElement('article');card.className='submission';card.style.gridTemplateColumns='1fr';
+    const body=document.createElement('div');
+    const h=document.createElement('h3');h.textContent=(item.pinned?'📌 ':'')+item.title;
+    const meta=document.createElement('p');
+    meta.textContent=[
+      EVENT_TYPE_LABELS[item.event_type]||item.event_type,
+      EVENT_MODE_LABELS[item.mode]||item.mode,
+      new Date(item.starts_at).toLocaleString('fr-CA'),
+      item.published?'Publié':'Brouillon / masqué',
+      item.registration_open?'Inscriptions ouvertes':'Inscriptions fermées',
+      'Joueurs confirmés : '+approvedCount+(item.max_players?' / '+item.max_players:''),
+      'En attente : '+pendingCount
+    ].join(' • ');
+    const description=document.createElement('p');description.textContent=item.description;
+    const actions=document.createElement('div');actions.className='actions';
+    const publish=document.createElement('button');publish.type='button';publish.className='secondary';
+    publish.textContent=item.published?'🙈 Masquer':'✅ Publier';
+    publish.addEventListener('click',()=>updateEvent(item,{published:!item.published},publish,item.published?'🙈 Événement masqué.':'🏆 Événement publié.'));
+    const registration=document.createElement('button');registration.type='button';registration.className='secondary';
+    registration.textContent=item.registration_open?'🔒 Fermer les inscriptions':'✅ Ouvrir les inscriptions';
+    registration.addEventListener('click',()=>updateEvent(item,{registration_open:!item.registration_open},registration,item.registration_open?'🔒 Inscriptions fermées.':'✅ Inscriptions ouvertes.'));
+    const pin=document.createElement('button');pin.type='button';pin.className='secondary';
+    pin.textContent=item.pinned?'📌 Désépingler':'📌 Épingler';
+    pin.addEventListener('click',()=>updateEvent(item,{pinned:!item.pinned},pin,item.pinned?'📌 Événement désépinglé.':'📌 Événement épinglé.'));
+    const remove=document.createElement('button');remove.type='button';remove.className='reject';remove.textContent='🗑️ Supprimer';
+    remove.addEventListener('click',()=>deleteEvent(item,remove));
+    actions.append(publish,registration,pin,remove);
+    body.append(h,meta,description,actions);card.append(body);list.append(card);
+  }
+  const pendingItems=registrations.filter(item=>item.status==='pending');
+  const approvedItems=registrations.filter(item=>item.status==='approved');
+  if(!pendingItems.length){const p=document.createElement('p');p.className='sub';p.textContent='Aucune inscription en attente. Beau travail! 🎉';pending.append(p)}
+  else pendingItems.forEach(item=>pending.append(eventRegistrationCard(item,false)));
+  if(!approvedItems.length){const p=document.createElement('p');p.className='sub';p.textContent='Aucun joueur inscrit pour le moment.';approved.append(p)}
+  else approvedItems.forEach(item=>approved.append(eventRegistrationCard(item,true)));
+}
+document.getElementById('refreshEvents').addEventListener('click',loadEventsAdmin);
+document.getElementById('eventForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const submit=document.getElementById('eventSubmit');submit.disabled=true;
+  const startsValue=document.getElementById('eventStarts').value;
+  const endsValue=document.getElementById('eventEnds').value;
+  const maxValue=document.getElementById('eventMaxPlayers').value;
+  const payload={
+    title:document.getElementById('eventTitle').value.trim(),
+    event_type:document.getElementById('eventType').value,
+    mode:document.getElementById('eventMode').value,
+    starts_at:new Date(startsValue).toISOString(),
+    ends_at:endsValue?new Date(endsValue).toISOString():null,
+    max_players:maxValue?Number(maxValue):null,
+    prize:document.getElementById('eventPrize').value.trim()||null,
+    description:document.getElementById('eventDescription').value.trim(),
+    rules:document.getElementById('eventRules').value.trim()||null,
+    pinned:document.getElementById('eventPinned').checked,
+    registration_open:document.getElementById('eventRegistrationOpen').checked,
+    published:document.getElementById('eventPublished').checked,
+    created_by:currentUserId
+  };
+  if(payload.ends_at&&new Date(payload.ends_at)<=new Date(payload.starts_at)){
+    submit.disabled=false;
+    dashboardStatus.textContent='La date de fin doit être après la date de début.';
+    return;
+  }
+  const {error}=await client.from('events').insert(payload);
+  submit.disabled=false;
+  if(error){dashboardStatus.textContent='L’événement n’a pas pu être créé. Vérifie les dates et que le script SQL des événements est installé.';return}
+  event.target.reset();
+  document.getElementById('eventRegistrationOpen').checked=true;
+  document.getElementById('eventPublished').checked=true;
+  dashboardStatus.textContent=payload.published?'🏆 Événement publié sur la page d’accueil.':'📝 Événement enregistré comme brouillon.';
+  await loadEventsAdmin();
+});
 
 async function deleteChatMessage(item,button){
   if(!confirm('Supprimer ce message du chat?'))return;

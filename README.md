@@ -75,3 +75,8 @@ La page `chat.html` permet aux membres de discuter en direct avec leur pseudo Fo
 ## Journal du serveur
 
 Dans `admin.html`, la section « Journal du serveur » est réservée à l’administrateur. Elle affiche les 200 activités les plus récentes du serveur Supabase : entrées reçues (photos, moments de jeu, candidatures, résultats de classement et messages du chat), sorties (publications, refus, retraits et suppressions) et actions de l’équipe (actualités, bannissements, débannissements et rôles). Des filtres Entrées / Sorties / Actions et une recherche par pseudo, titre ou IP sont offerts, avec rafraîchissement automatique toutes les 15 secondes. Le schéma à installer une fois se trouve dans `supabase/activity.sql`; il ajoute aussi l’activité déjà présente, sans doublon. Le journal ne montre pas les simples visites de pages sur GitHub Pages.
+
+
+## Événements et tournois
+
+La page d’accueil affiche les événements publiés dans `public.events` : tournois, parties communautaires et concours, avec date, mode, places, prix et règles. Tout le monde peut s’inscrire à un événement ouvert depuis le formulaire public; l’inscription est enregistrée dans `public.event_registrations` avec le statut `pending`, puis approuvée ou refusée par l’équipe dans `admin.html`, sous « Événements et tournois ». Les membres bannis sont bloqués, l’IP des inscriptions est visible seulement par l’équipe, et l’activité des événements et des inscriptions apparaît dans le Journal du serveur. Le schéma à installer une fois, après le journal, se trouve dans `supabase/events.sql`.
