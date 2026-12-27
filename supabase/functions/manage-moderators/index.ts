@@ -36,9 +36,20 @@ function readKeyFromJson(value: string | undefined) {
 }
 
 function getSecretKey() {
+  // Les nouvelles clés secrètes passent avant l'ancienne clé service_role,
+  // qui peut encore exister dans l'environnement même si elle est désactivée.
   return (
+    readKeyFromJson(Deno.env.get("SUPABASE_SECRET_KEYS")) ||
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ||
-    readKeyFromJson(Deno.env.get("SUPABASE_SECRET_KEYS"))
+    ""
+  );
+}
+
+function getPublishableKey() {
+  return (
+    readKeyFromJson(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS")) ||
+    Deno.env.get("SUPABASE_ANON_KEY") ||
+    ""
   );
 }
 
@@ -71,17 +82,29 @@ Deno.serve(async (req) => {
       auth: { persistSession: false, autoRefreshToken: false },
     });
 
+    // Vérifier la personne connectée avec son propre jeton et la clé
+    // publique : les règles RLS laissent chaque membre de l'équipe lire
+    // son propre profil, donc le rôle admin est confirmé sans dépendre
+    // de la clé secrète pour cette étape.
+    const publishableKey = getPublishableKey();
+    const callerClient = publishableKey
+      ? createClient(supabaseUrl, publishableKey, {
+          auth: { persistSession: false, autoRefreshToken: false },
+          global: { headers: { Authorization: `Bearer ${token}` } },
+        })
+      : adminClient;
+
     const {
       data: { user: caller },
       error: callerError,
-    } = await adminClient.auth.getUser(token);
+    } = await callerClient.auth.getUser(token);
 
     if (callerError || !caller) {
       return jsonResponse({ error: "Session administrateur invalide." }, 401);
     }
 
     const { data: callerProfile, error: callerProfileError } =
-      await adminClient
+      await callerClient
         .from("profiles")
         .select("role")
         .eq("id", caller.id)
