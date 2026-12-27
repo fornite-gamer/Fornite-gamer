@@ -124,11 +124,12 @@ Deno.serve(async (req) => {
       );
     }
 
+    const emailPattern = email.replace(/[\\%_]/g, "\\$&");
     const { data: existingProfile, error: existingProfileError } =
       await adminClient
         .from("profiles")
         .select("id,email,display_name,role")
-        .ilike("email", email)
+        .ilike("email", emailPattern)
         .maybeSingle();
 
     if (existingProfileError) {
